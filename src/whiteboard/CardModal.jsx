@@ -1,5 +1,6 @@
 import React from 'react';
 import { getTemplate, EMOJI_CHOICES } from './templates.jsx';
+import { setupModalFocus } from '../lib/modalA11y.js';
 
 const INTRO_COLORS = ['#F4D758', '#2B7FD8', '#FFF9EC', '#756F64', '#211E1A'];
 
@@ -37,6 +38,20 @@ export default function CardModal({
   const [website, setWebsite] = React.useState('');
   const [formStartedAt, setFormStartedAt] = React.useState(0);
   const [submitting, setSubmitting] = React.useState(false);
+  const dialogRef = React.useRef(null);
+  const closeRef = React.useRef(onClose);
+
+  React.useEffect(() => {
+    closeRef.current = onClose;
+  });
+
+  React.useEffect(() => {
+    if (!open || !dialogRef.current) return undefined;
+    return setupModalFocus({
+      container: dialogRef.current,
+      onEscape: () => closeRef.current(),
+    });
+  }, [open]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -107,8 +122,15 @@ export default function CardModal({
 
   return (
     <div className="wb-modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="wb-modal">
-        <div className="wb-modal-title">
+      <div
+        ref={dialogRef}
+        className="wb-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wb-card-modal-title"
+        tabIndex={-1}
+      >
+        <div className="wb-modal-title" id="wb-card-modal-title">
           {isEdit ? '✏️ 编辑' : reviewMode ? '＋ 投稿' : '＋ 新建'}{t.icon} {t.name}
         </div>
         {reviewMode && (
@@ -138,8 +160,8 @@ export default function CardModal({
                 </button>
               ))}
             </div>
-            <input className="wb-modal-input" maxLength={12} placeholder="昵称 *" value={name}
-              onChange={(e) => setName(e.target.value)} autoFocus />
+            <input className="wb-modal-input" maxLength={12} placeholder="昵称 *" aria-label="昵称" data-autofocus value={name}
+              onChange={(e) => setName(e.target.value)} />
             <input className="wb-modal-input" maxLength={40} placeholder="一句话介绍自己（选填）" value={bio}
               onChange={(e) => setBio(e.target.value)} />
             <input className="wb-modal-input" placeholder="兴趣标签，逗号分隔，最多 3 个（选填）" value={tags}
@@ -192,8 +214,8 @@ export default function CardModal({
 
         {tpl === 'vote' && (
           <>
-            <input className="wb-modal-input" maxLength={30} placeholder="想问大家什么？ *" value={question}
-              onChange={(e) => setQuestion(e.target.value)} autoFocus />
+            <input className="wb-modal-input" maxLength={30} placeholder="想问大家什么？ *" aria-label="投票问题" data-autofocus value={question}
+              onChange={(e) => setQuestion(e.target.value)} />
             {options.map((op, i) => (
               <div key={i} className="wb-vote-opt-row">
                 <input
@@ -226,8 +248,9 @@ export default function CardModal({
               rows={4}
               maxLength={300}
               placeholder={t.editField === 'body' ? "写点内容…（支持换行）" : "写点什么吧…"}
+              aria-label="卡片正文"
+              data-autofocus
               value={genericText}
-              autoFocus
               onChange={(e) => setGenericText(e.target.value)}
             />
             {(tpl === 'darkquote' || tpl === 'narrative') && (

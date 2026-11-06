@@ -12,7 +12,7 @@
 - 已移除的私人页面和历史实验页面保存在本地 `archive/`，不会进入构建产物，也不应提交回仓库。
 - 首页通过 `/whiteboard.html` 加载产品工作台 iframe，因此 `whiteboard.html` 必须和 `index.html` 一起部署
 - 当前生产白板通过 Supabase 匿名登录、RLS 和 Realtime 共享数据；未配置 Supabase 或显式使用 `local` 模式时才回退到浏览器 `localStorage`
-- 当前页面引用了 Google Fonts；如果服务器或访客网络无法访问 Google Fonts，页面仍可显示，但会回退到系统字体
+- 页面字体已自托管在 `public/fonts/`（Latin 子集），中文使用系统字体栈；不依赖 Google Fonts 或其他第三方字体 CDN
 
 推荐架构：
 
@@ -144,7 +144,7 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://nfadcwmzchtbmizyllbd.supabase.co wss://nfadcwmzchtbmizyllbd.supabase.co" always;
+    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://nfadcwmzchtbmizyllbd.supabase.co wss://nfadcwmzchtbmizyllbd.supabase.co" always;
 
     gzip on;
     gzip_vary on;

@@ -5,6 +5,7 @@ import TemplatePicker from './TemplatePicker.jsx';
 import CardModal from './CardModal.jsx';
 import DoodleLayer from './DoodleLayer.jsx';
 import { getTemplate, editableText, withEditedText } from './templates.jsx';
+import { setupModalFocus } from '../lib/modalA11y.js';
 import { seedCards } from './seedCards.js';
 import {
   getMyToken,
@@ -113,6 +114,25 @@ export default function WhiteboardApp() {
   cardsRef.current = cards;
   const statusTimer = React.useRef(null);
   const mobileViewInitializedRef = React.useRef(false);
+  const qrRef = React.useRef(null);
+  const cardDrawerRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!cardNavOpen || !cardDrawerRef.current) return undefined;
+    return setupModalFocus({
+      container: cardDrawerRef.current,
+      onEscape: () => setCardNavOpen(false),
+    });
+  }, [cardNavOpen]);
+
+  React.useEffect(() => {
+    if (!qrSrc || !qrRef.current) return undefined;
+    return setupModalFocus({
+      container: qrRef.current,
+      initialFocus: qrRef,
+      onEscape: () => setQrSrc(null),
+    });
+  }, [qrSrc]);
 
   // ---------- persistence ----------
   const persist = React.useCallback((nextCards) => {
@@ -639,10 +659,10 @@ export default function WhiteboardApp() {
   return (
     <div className="wb-app">
       <div className="wb-toolbar">
-        <div className="wb-logo">
-          <div className="wb-logo-icon" aria-label="Hresh赫什">赫</div>
+        <a className="wb-logo" href="/" target="_top" title="返回 Hresh赫什首页" aria-label="返回 Hresh赫什首页">
+          <div className="wb-logo-icon" aria-hidden="true">赫</div>
           <span>Hresh赫什 · 产品工作台</span>
-        </div>
+        </a>
         <button
           className="wb-tb-btn wb-tb-primary"
           onClick={() => {
@@ -755,7 +775,7 @@ export default function WhiteboardApp() {
             if (event.target === event.currentTarget) setCardNavOpen(false);
           }}
         >
-          <section id="wb-mobile-card-drawer" className="wb-card-drawer" aria-label="卡片导航" role="dialog" aria-modal="true">
+          <section ref={cardDrawerRef} id="wb-mobile-card-drawer" className="wb-card-drawer" aria-label="卡片导航" role="dialog" aria-modal="true" tabIndex={-1}>
             <div className="wb-card-drawer-head">
               <div>
                 <span className="wb-card-drawer-kicker">工作台导航</span>
@@ -846,7 +866,15 @@ export default function WhiteboardApp() {
 
       {qrSrc && (
         <div className="wb-modal-backdrop" onClick={() => setQrSrc(null)}>
-          <div className="wb-modal wb-qr-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={qrRef}
+            className="wb-modal wb-qr-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="微信二维码"
+            tabIndex={-1}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="wb-modal-title">📮 来加个微信吧</div>
             <img className="wb-qr-img" src={qrSrc} alt="联系二维码" draggable={false} />
             <div className="wb-qr-tip">微信扫码或长按识别</div>
@@ -865,7 +893,14 @@ function layerLabel(c) {
   if (c.tpl === 'sticker') return `${c.data?.emoji || '😆'} 贴纸`;
   if (c.tpl === 'polaroid') return `📸 ${c.data?.caption || '拍立得'}`;
   if (c.tpl === 'vote') return `🗳️ ${c.data?.question || '投票'}`;
-  if (c.kind === 'seed') return c.data?.title || c.data?.name || '卡片';
+  if (c.kind === 'seed') {
+    const title = c.data?.title || c.data?.name;
+    if (title) return title;
+    const t = getTemplate(c.tpl);
+    const text = String(c.data?.text || c.data?.body || c.data?.caption || '').replace(/\s+/g, ' ').trim();
+    const excerpt = text.length > 16 ? `${text.slice(0, 16)}…` : text;
+    return `${t.icon} ${t.name}${excerpt ? ` · ${excerpt}` : ''}`;
+  }
   return c.name ? `💬 ${c.name}` : '💬 匿名';
 }
 

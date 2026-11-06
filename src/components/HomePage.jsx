@@ -11,6 +11,11 @@ import { setupModalFocus } from '../lib/modalA11y';
 
 const wallpaperStarGlyphs = ['·', '·', '·', '·', '✦', '·', '·', '·'];
 const publicPortfolioProducts = portfolioProducts.filter((product) => product.status !== '已完成 · 暂未上线');
+const portfolioPlatformCount = new Set(portfolioProducts.map((product) => {
+  const platform = product.category.split('·')[0].trim();
+  return platform === 'Web/PWA' ? 'Web' : platform;
+})).size;
+const portfolioPendingCount = portfolioProducts.filter((product) => product.status.includes('暂未上线')).length;
 
 function productExtension(product) {
   if (product.category.startsWith('Chrome')) return '.ext';
@@ -61,6 +66,11 @@ function IconGlyph({ kind }) {
   return <svg className={`dicon-glyph glyph-${kind}`} {...common} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{glyphs[kind] || glyphs.works}</svg>;
 }
 
+function optimizedCover(cover, width) {
+  if (!cover || !cover.startsWith('/works/portfolio/')) return cover;
+  return cover.replace('/works/portfolio/', '/works/portfolio/optimized/').replace(/\.png$/, `-${width}.webp`);
+}
+
 function ProductIndexItem({ product }) {
   const href = getProductPage(product.name)?.path || product.links?.[0]?.href || '/products/';
   const isInternal = href.startsWith('#');
@@ -68,7 +78,7 @@ function ProductIndexItem({ product }) {
   return (
     <a className="product-index-item" href={href} target={isInternal ? undefined : '_blank'} rel={isInternal ? undefined : 'noreferrer'}>
       <span className="product-index-thumb">
-        {product.cover ? <img src={product.cover} alt="" loading="lazy" /> : <span>{productExtension(product)}</span>}
+        {product.cover ? <img src={optimizedCover(product.cover, 480)} alt="" loading="lazy" width="480" height="270" /> : <span>{productExtension(product)}</span>}
       </span>
       <span className="product-index-copy">
         <strong>{product.name}</strong>
@@ -317,6 +327,7 @@ const productScreenshots = {
 
 function ProductDossier({ product, index, onClose, restoreFocus }) {
   const screenshot = productScreenshots[product.name];
+  const screenshotWebp = screenshot?.replace('/works/', '/works/optimized/').replace(/\.png$/, '.webp');
   const highlights = product.highlights || ['产品结构待持续整理', '作品档案持续补全'];
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -349,7 +360,7 @@ function ProductDossier({ product, index, onClose, restoreFocus }) {
             </div>
             {product.qr?.src && <ProductInlineQr product={product} />}
           </div>
-          <ProductCover product={product} className="product-dossier-artwork" />
+          <ProductCover product={product} className="product-dossier-artwork" sizes="(max-width: 768px) calc(100vw - 32px), 560px" />
         </div>
         <div className="product-dossier-notes">
           <div><span>01 / 产品定位</span><p>{product.category}</p></div>
@@ -358,7 +369,7 @@ function ProductDossier({ product, index, onClose, restoreFocus }) {
         </div>
         {screenshot && <section className="product-dossier-proof" aria-label={`${product.name} 的实际界面截图`}>
           <div className="product-dossier-proof-heading"><span>PRODUCT EVIDENCE</span><p>实际界面 / 公开页面截图</p></div>
-          <div className="product-dossier-proof-media"><img src={screenshot} alt={`${product.name} 的公开页面截图`} /><span>LIVE PAGE CAPTURE</span></div>
+          <div className="product-dossier-proof-media"><img src={screenshotWebp} alt={`${product.name} 的公开页面截图`} loading="lazy" width="1200" height="953" /><span>LIVE PAGE CAPTURE</span></div>
         </section>}
       </div>
     </section>
@@ -372,10 +383,16 @@ function ProductInlineQr({ product }) {
   </aside>;
 }
 
-function ProductCover({ product, className = '' }) {
+function ProductCover({ product, className = '', sizes = '(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 46vw, 340px' }) {
   if (!product.cover) return null;
+  const webpSmall = optimizedCover(product.cover, 480);
+  const webpLarge = optimizedCover(product.cover, 960);
+  const hasWebp = webpLarge !== product.cover;
   return <figure className={`product-cover ${className}`.trim()}>
-    <img src={product.cover} alt={`${product.name} 功能插图`} loading="lazy" />
+    <picture>
+      {hasWebp && <source type="image/webp" srcSet={`${webpSmall} 480w, ${webpLarge} 960w`} sizes={sizes} />}
+      <img src={product.cover} alt={`${product.name} 功能插图`} loading="lazy" width="1200" height="675" />
+    </picture>
     {product.visualCaption && <figcaption>{product.visualCaption}</figcaption>}
   </figure>;
 }
@@ -412,14 +429,16 @@ function WorksTab() {
   return (
     <main className="tab-page" id="page-works">
       <div className="works-page" id="works">
-        <div className="workflow-screen">
-          <h2 className="workflow-headline">1 Person + AI = 1 Team</h2>
-          <p className="workflow-subtitle">Hresh赫什 · 用 AI 把想法做成产品的独立开发者</p>
-          <div className="workflow-columns">
-            {workflowColumns.map((column) => <div className="workflow-col" key={column.title}><div className="workflow-col-title">{column.title}</div><div className="workflow-col-line"></div>{column.items.map(([label, description]) => <div className="workflow-item" key={label}><span className="workflow-item-label">{label}</span><span className="workflow-item-desc">{description}</span></div>)}</div>)}
+        <div className="works-head">
+          <div>
+            <div className="section-label">ls works/</div><h2 className="section-heading">作品集</h2>
           </div>
+          <dl className="works-summary" aria-label="作品集索引摘要">
+            <div><dt>total</dt><dd>{portfolioProducts.length}<span>个作品</span></dd></div>
+            <div><dt>platforms</dt><dd>{portfolioPlatformCount}<span>种平台</span></dd></div>
+            <div><dt>pending</dt><dd>{portfolioPendingCount}<span>暂未上线</span></dd></div>
+          </dl>
         </div>
-        <div className="section-label" style={{ marginTop: '64px' }}>ls works/</div><h2 className="section-heading">作品集</h2>
         <div className="works-grid">
           {portfolioProducts.map((product, index) => <article className="work-dim" key={product.name}>
             <button className="product-card-cover" type="button" onClick={(event) => openProduct(product, index, event)} aria-label={`查看${product.name}作品档案`}>
@@ -431,6 +450,13 @@ function WorksTab() {
             <div className="product-footer"><span className="product-status">{product.status}</span><div className="product-footer-actions">{getProductPage(product.name) && <a className="product-seo-link" href={getProductPage(product.name).path}>产品介绍 <span aria-hidden="true">↗</span></a>}<button className="product-detail-trigger" type="button" onClick={(event) => openProduct(product, index, event)}>查看作品档案 <span aria-hidden="true">→</span></button></div></div></div>
           </article>)}
         </div>
+        <section className="workflow-screen" aria-labelledby="workflow-heading">
+          <h2 className="workflow-headline" id="workflow-heading">1 Person + AI = 1 Team</h2>
+          <p className="workflow-subtitle">Hresh赫什 · 用 AI 把想法做成产品的独立开发者</p>
+          <div className="workflow-columns">
+            {workflowColumns.map((column) => <div className="workflow-col" key={column.title}><div className="workflow-col-title">{column.title}</div><div className="workflow-col-line"></div>{column.items.map(([label, description]) => <div className="workflow-item" key={label}><span className="workflow-item-label">{label}</span><span className="workflow-item-desc">{description}</span></div>)}</div>)}
+          </div>
+        </section>
         {selectedProduct && <ProductDossier product={selectedProduct.product} index={selectedProduct.index} onClose={closeProduct} restoreFocus={restoreFocus} />}
       </div>
     </main>

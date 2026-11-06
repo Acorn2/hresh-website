@@ -12,6 +12,7 @@ const FOCUSABLE_SELECTOR = [
 
 export function getFocusableElements(container) {
   return [...container.querySelectorAll(FOCUSABLE_SELECTOR)].filter((element) => {
+    if (element.tabIndex < 0) return false;
     const style = window.getComputedStyle(element);
     return style.visibility !== 'hidden' && style.display !== 'none';
   });
@@ -52,7 +53,10 @@ export function setupModalFocus({ container, initialFocus, onEscape, restoreFocu
   }
 
   const focusFirst = () => {
-    const target = initialFocus?.current || initialFocus || getFocusableElements(container)[0];
+    const target = initialFocus?.current
+      || initialFocus
+      || container.querySelector('[data-autofocus]')
+      || getFocusableElements(container)[0];
     target?.focus({ preventScroll: true });
   };
 

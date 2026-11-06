@@ -54,7 +54,9 @@ export default function CardView({
           {!editing && (editable || isMessage) && (
             <button
               className="wb-card-act"
+              type="button"
               title="编辑"
+              aria-label="编辑卡片"
               onClick={(e) => {
                 e.stopPropagation();
                 onStartEdit(card);
@@ -65,7 +67,9 @@ export default function CardView({
           )}
           <button
             className="wb-card-act wb-card-del"
+            type="button"
             title="删除"
+            aria-label="删除卡片"
             onClick={(e) => {
               e.stopPropagation();
               onDelete(card);

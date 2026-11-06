@@ -28,6 +28,13 @@ function primaryLink(product) {
   return product.links?.[0]?.href;
 }
 
+function optimizedWebp(path) {
+  if (path.startsWith('/works/portfolio/')) {
+    return path.replace('/works/portfolio/', '/works/portfolio/optimized/').replace(/\.png$/, '-960.webp');
+  }
+  return path.replace('/works/', '/works/optimized/').replace(/\.png$/, '.webp');
+}
+
 function renderProductPage(page, product) {
   const canonical = pageUrl(page.path);
   const image = `${siteUrl}${product.cover}`;
@@ -97,6 +104,7 @@ function renderProductPage(page, product) {
     <script type="application/ld+json">${escapeJson(structuredData)}</script>
     <title>${escapeHtml(page.title)}</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
   <body>
@@ -114,7 +122,7 @@ function renderProductPage(page, product) {
           <p class="audience"><strong>适合谁：</strong>${escapeHtml(page.audience)}</p>
           <div class="actions">${links}</div>
         </div>
-        <figure><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 功能插图`)}" width="1440" height="900" fetchpriority="high" /><figcaption>${escapeHtml(product.visualCaption || product.category)}</figcaption></figure>
+        <figure><picture><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 功能插图`)}" width="1200" height="675" fetchpriority="high" /></picture><figcaption>${escapeHtml(product.visualCaption || product.category)}</figcaption></figure>
       </section>
       <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2><ul class="capabilities">${capabilities}</ul></section>
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>
@@ -180,83 +188,10 @@ function renderWorkbenchPage() {
         border: 0;
       }
 
-      .pill-nav {
-        position: fixed;
-        bottom: max(24px, env(safe-area-inset-bottom));
-        left: 50%;
-        z-index: 10;
-        display: flex;
-        gap: 4px;
-        padding: 5px;
-        border: 1px solid rgba(255, 249, 236, 0.16);
-        border-radius: 999px;
-        background: #17191d;
-        box-shadow: 0 8px 32px rgba(33, 30, 26, 0.18);
-        transform: translateX(-50%);
-      }
-
-      .pill-nav a {
-        min-height: 42px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0 18px;
-        border-radius: 999px;
-        color: #9ca0a8;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-
-      .pill-nav a:hover,
-      .pill-nav a:focus-visible {
-        color: #f5f0e6;
-      }
-
-      .pill-nav a:focus-visible {
-        outline: 2px solid #f5d84c;
-        outline-offset: 3px;
-      }
-
-      .pill-nav a.active {
-        background: #303338;
-        color: #f5d84c;
-      }
-
-      .pill-num {
-        margin-right: 5px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 10px;
-        opacity: 0.75;
-      }
-
-      @media (max-width: 760px) {
-        .pill-nav {
-          bottom: max(12px, env(safe-area-inset-bottom));
-          padding: 4px;
-        }
-
-        .pill-nav a {
-          min-height: 44px;
-          padding: 0 14px;
-          font-size: 13px;
-        }
-
-        .pill-num {
-          display: none;
-        }
-      }
     </style>
   </head>
   <body>
     <iframe src="/whiteboard.html" title="Hresh赫什的产品工作台"></iframe>
-    <nav class="pill-nav" aria-label="主要导航">
-      <a href="/"><span class="pill-num">01</span>主页</a>
-      <a href="/products/"><span class="pill-num">02</span>产品</a>
-      <a href="/workbench/" class="active" aria-current="page"><span class="pill-num">03</span>工作台</a>
-    </nav>
   </body>
 </html>`;
 }

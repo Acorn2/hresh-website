@@ -1,4 +1,5 @@
 import React from 'react';
+import { setupModalFocus } from '../lib/modalA11y.js';
 
 export default function MessageModal({ open, onClose, onSubmit, status, reviewMode }) {
   const [name, setName] = React.useState('');
@@ -8,6 +9,22 @@ export default function MessageModal({ open, onClose, onSubmit, status, reviewMo
   const [formStartedAt, setFormStartedAt] = React.useState(0);
   const [submitting, setSubmitting] = React.useState(false);
   const colors = ['#F4D758', '#2B7FD8', '#FFF9EC', '#756F64', '#211E1A'];
+  const dialogRef = React.useRef(null);
+  const textareaRef = React.useRef(null);
+  const closeRef = React.useRef(onClose);
+
+  React.useEffect(() => {
+    closeRef.current = onClose;
+  });
+
+  React.useEffect(() => {
+    if (!open || !dialogRef.current) return undefined;
+    return setupModalFocus({
+      container: dialogRef.current,
+      initialFocus: textareaRef,
+      onEscape: () => closeRef.current(),
+    });
+  }, [open]);
 
   React.useEffect(() => {
     if (open) {
@@ -37,8 +54,15 @@ export default function MessageModal({ open, onClose, onSubmit, status, reviewMo
 
   return (
     <div className="wb-modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="wb-modal">
-        <div className="wb-modal-title">✍️ {reviewMode ? '提交一张访客留言' : '贴一张留言到白板'}</div>
+      <div
+        ref={dialogRef}
+        className="wb-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wb-message-modal-title"
+        tabIndex={-1}
+      >
+        <div className="wb-modal-title" id="wb-message-modal-title">✍️ {reviewMode ? '提交一张访客留言' : '贴一张留言到白板'}</div>
         {reviewMode && (
           <div className="wb-review-note">留言会先进入审核区，通过后才会显示在公开白板。</div>
         )}
@@ -47,6 +71,7 @@ export default function MessageModal({ open, onClose, onSubmit, status, reviewMo
           className="wb-modal-input"
           maxLength={12}
           placeholder="你的昵称（选填，默认「匿名」）"
+          aria-label="昵称，选填"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -55,8 +80,9 @@ export default function MessageModal({ open, onClose, onSubmit, status, reviewMo
           className="wb-modal-input wb-modal-textarea"
           maxLength={140}
           placeholder="想对 Hresh赫什 和大家说什么？"
+          aria-label="留言内容"
           value={text}
-          autoFocus
+          ref={textareaRef}
           onChange={(e) => setText(e.target.value)}
         />
         {reviewMode && (

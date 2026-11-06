@@ -80,6 +80,9 @@ export function initializeSite() {
   var pillNav = document.getElementById('pillNav');
   var canvasFrame = document.getElementById('canvasFrame');
   var canvasLoaded = false;
+  var lastNavY = 0;
+  var navScrollPending = false;
+  var navIdleTimer = null;
 
   function currentTab() {
     var h = location.hash.replace('#', '');
@@ -114,6 +117,9 @@ export function initializeSite() {
       canvasFrame.src = canvasFrame.dataset.src;
       canvasLoaded = true;
     }
+    pillNav.classList.remove('is-hidden');
+    pillNav.classList.toggle('is-app-hidden', tab === 'system');
+    lastNavY = 0;
     // Force top: immediately and after layout settles (defeats scroll anchoring)
     window.scrollTo(0, 0);
     requestAnimationFrame(function() {
@@ -127,6 +133,34 @@ export function initializeSite() {
     var btn = e.target.closest('button');
     if (btn) location.hash = btn.dataset.tab;
   });
+
+  // Keep the floating nav out of the reading path while scrolling down.
+  var navReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  window.addEventListener('scroll', function() {
+    if (navScrollPending || navReducedMotion.matches) return;
+    navScrollPending = true;
+    requestAnimationFrame(function() {
+      navScrollPending = false;
+      var y = window.scrollY;
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      var delta = y - lastNavY;
+      clearTimeout(navIdleTimer);
+      if (y <= 32 || y >= maxY - 24) {
+        pillNav.classList.remove('is-hidden');
+      } else {
+        if (delta > 6) pillNav.classList.add('is-hidden');
+        else if (delta < -6) pillNav.classList.remove('is-hidden');
+        if (!pillNav.classList.contains('is-hidden')) {
+          navIdleTimer = setTimeout(function() {
+            if (window.scrollY > 32 && window.scrollY < document.documentElement.scrollHeight - window.innerHeight - 24) {
+              pillNav.classList.add('is-hidden');
+            }
+          }, 1400);
+        }
+      }
+      lastNavY = y;
+    });
+  }, { passive: true });
   window.addEventListener('hashchange', function() {
     switchTab(currentTab());
   });
@@ -349,6 +383,28 @@ export function initializeSite() {
   var surface = document.getElementById('desktopSurface');
   var winZ = 100;
   var openCount = 0;
+  var windowReturnFocus = new WeakMap();
+
+  function setupWindow(win, label, trigger) {
+    win.tabIndex = -1;
+    win.setAttribute('role', 'dialog');
+    if (label) win.setAttribute('aria-label', label);
+    windowReturnFocus.set(win, trigger || document.activeElement);
+  }
+
+  function focusWindow(win) {
+    if (!win) return;
+    win.style.zIndex = ++winZ;
+    win.focus({ preventScroll: true });
+  }
+
+  function closeWindow(win) {
+    if (!win) return;
+    var target = windowReturnFocus.get(win);
+    windowReturnFocus.delete(win);
+    win.remove();
+    if (target && target.isConnected && !target.disabled) target.focus({ preventScroll: true });
+  }
 
   function addResize(win) {
     var handle = document.createElement('div');
@@ -381,10 +437,10 @@ export function initializeSite() {
     return tpl.content ? tpl.content.firstElementChild : tpl.firstElementChild;
   }
 
-  function openWindow(tplId) {
+  function openWindow(tplId, trigger) {
     // If already open, bring to front
     var existing = surface.querySelector('.os-window[data-from="' + tplId + '"]');
-    if (existing) { existing.style.zIndex = ++winZ; return; }
+    if (existing) { focusWindow(existing); return; }
 
     var tpl = document.getElementById(tplId);
     if (!tpl) return;
@@ -392,6 +448,7 @@ export function initializeSite() {
     if (!sourceWindow) return;
     var win = sourceWindow.cloneNode(true);
     win.dataset.from = tplId;
+    setupWindow(win, sourceWindow.dataset.title || '工作台窗口', trigger);
 
     // Build chrome: macOS traffic lights + invisible drag bar
     var dragbar = document.createElement('div');
@@ -400,7 +457,7 @@ export function initializeSite() {
 
     var traffic = document.createElement('div');
     traffic.className = 'os-traffic';
-    traffic.innerHTML = '<span class="tl-close"></span><span class="tl-min"></span><span class="tl-max"></span>';
+    traffic.innerHTML = '<button class="tl-close" type="button" aria-label="关闭窗口"></button><span class="tl-min" aria-hidden="true"></span><span class="tl-max" aria-hidden="true"></span>';
     win.insertBefore(traffic, win.firstChild);
 
     var closeBtn = traffic.querySelector('.tl-close');
@@ -414,7 +471,7 @@ export function initializeSite() {
 
     closeBtn.addEventListener('click', function(e) {
       e.stopPropagation();
-      win.remove();
+      closeWindow(win);
     });
 
     // Bring to front on any press
@@ -456,16 +513,18 @@ export function initializeSite() {
     var baseY = isSmall ? 60 : Math.max(60, (surfH - winH) / 2 - 40);
     win.style.left = Math.max(8, baseX + offset) + 'px';
     win.style.top = Math.max(8, baseY + offset) + 'px';
+    win.focus({ preventScroll: true });
   }
 
-  function openIframeWindow(url, title) {
+  function openIframeWindow(url, title, trigger) {
     // If already open, bring to front
     var existing = surface.querySelector('.os-window[data-href-src="' + url + '"]');
-    if (existing) { existing.style.zIndex = ++winZ; return; }
+    if (existing) { focusWindow(existing); return; }
 
     var win = document.createElement('div');
     win.className = 'os-window';
     win.dataset.hrefSrc = url;
+    setupWindow(win, title || '工作台窗口', trigger);
 
     var dragbar = document.createElement('div');
     dragbar.className = 'os-dragbar';
@@ -473,13 +532,14 @@ export function initializeSite() {
 
     var traffic = document.createElement('div');
     traffic.className = 'os-traffic';
-    traffic.innerHTML = '<span class="tl-close"></span><span class="tl-min"></span><span class="tl-max"></span>';
+    traffic.innerHTML = '<button class="tl-close" type="button" aria-label="关闭窗口"></button><span class="tl-min" aria-hidden="true"></span><span class="tl-max" aria-hidden="true"></span>';
     win.appendChild(traffic);
 
     var body = document.createElement('div');
     body.className = 'os-body os-body-iframe';
     var iframe = document.createElement('iframe');
     iframe.src = url;
+    iframe.title = title || '工作台窗口';
     iframe.style.cssText = 'width:100%;height:100%;border:none;border-radius:0 0 10px 10px;overscroll-behavior:contain;';
     body.appendChild(iframe);
     win.appendChild(body);
@@ -499,7 +559,7 @@ export function initializeSite() {
 
     traffic.querySelector('.tl-close').addEventListener('click', function(e) {
       e.stopPropagation();
-      win.remove();
+      closeWindow(win);
     });
     win.addEventListener('pointerdown', function() { win.style.zIndex = ++winZ; });
     dragbar.addEventListener('pointerdown', function(e) {
@@ -531,18 +591,19 @@ export function initializeSite() {
 
     addResize(win);
     surface.appendChild(win);
+    win.focus({ preventScroll: true });
   }
 
-  function openLinkDossier(url, title, category, summary, actionLabel) {
+  function openLinkDossier(url, title, category, summary, actionLabel, trigger) {
     var existing = Array.from(surface.querySelectorAll('.os-window[data-link-dossier]')).find(function(windowEl) {
       return windowEl.dataset.linkDossier === url;
     });
-    if (existing) { existing.style.zIndex = ++winZ; existing.focus(); return; }
+    if (existing) { focusWindow(existing); return; }
 
     var win = document.createElement('section');
     win.className = 'os-window os-link-dossier';
     win.dataset.linkDossier = url;
-    win.tabIndex = -1;
+    setupWindow(win, title || '公开链接', trigger);
 
     var dragbar = document.createElement('div');
     dragbar.className = 'os-dragbar';
@@ -581,7 +642,7 @@ export function initializeSite() {
     win.style.zIndex = ++winZ;
     openCount++;
 
-    traffic.querySelector('.tl-close').addEventListener('click', function(e) { e.stopPropagation(); win.remove(); });
+    traffic.querySelector('.tl-close').addEventListener('click', function(e) { e.stopPropagation(); closeWindow(win); });
     win.addEventListener('pointerdown', function() { win.style.zIndex = ++winZ; });
     dragbar.addEventListener('pointerdown', function(e) {
       e.preventDefault();
@@ -592,7 +653,7 @@ export function initializeSite() {
     });
     addResize(win);
     surface.appendChild(win);
-    win.focus();
+    win.focus({ preventScroll: true });
   }
 
   // A portfolio is explored with one click. Dragging was removed because it made the primary action ambiguous, especially on touch screens.
@@ -601,9 +662,9 @@ export function initializeSite() {
       if (icon.dataset.goto) {
         location.hash = icon.dataset.goto;
       } else if (icon.dataset.href) {
-        openLinkDossier(icon.dataset.href, icon.querySelector('.dicon-label').textContent, icon.dataset.category, icon.dataset.summary, icon.dataset.actionLabel);
+        openLinkDossier(icon.dataset.href, icon.querySelector('.dicon-label').textContent, icon.dataset.category, icon.dataset.summary, icon.dataset.actionLabel, icon);
       } else if (icon.dataset.win) {
-        openWindow(icon.dataset.win);
+        openWindow(icon.dataset.win, icon);
       }
     });
   });
@@ -612,7 +673,7 @@ export function initializeSite() {
     if (e.key !== 'Escape') return;
     var windows = surface.querySelectorAll('.os-window');
     var topWindow = Array.from(windows).sort(function(a, b) { return Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0); })[0];
-    if (topWindow) topWindow.remove();
+    if (topWindow) closeWindow(topWindow);
   });
 
   /* ============================================
@@ -993,9 +1054,9 @@ export function initializeSite() {
 
   surface.addEventListener('click', function(e) {
     var closeAction = e.target.closest('[data-close-window]');
-    if (closeAction) closeAction.closest('.os-window').remove();
+    if (closeAction) closeWindow(closeAction.closest('.os-window'));
     var windowAction = e.target.closest('[data-win]');
-    if (windowAction && windowAction.closest('.os-window')) openWindow(windowAction.dataset.win);
+    if (windowAction && windowAction.closest('.os-window')) openWindow(windowAction.dataset.win, windowAction);
   });
 
   // Folder icon dblclick → open iframe window on desktop
@@ -1003,14 +1064,14 @@ export function initializeSite() {
     // Handle data-win (open template window)
     var fiWin = e.target.closest('.folder-icon[data-win]');
     if (fiWin) {
-      openWindow(fiWin.dataset.win);
+      openWindow(fiWin.dataset.win, fiWin);
       return;
     }
     var fi = e.target.closest('.folder-icon[data-href]');
     if (!fi) return;
     var url = fi.dataset.href;
     var label = fi.querySelector('.folder-icon-label').textContent;
-    openIframeWindow(url, label);
+    openIframeWindow(url, label, fi);
   });
 
   /* ============================================
