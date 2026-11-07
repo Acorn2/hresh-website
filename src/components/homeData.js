@@ -27,11 +27,64 @@ function createStarField(count, seed) {
       '--op': (0.35 + random() * 0.5).toFixed(2),
       '--dur': `${(2.2 + random() * 1.9).toFixed(2)}s`,
       '--delay': `${(random() * 2.8).toFixed(2)}s`,
+      '--depth': (0.35 + ((size - 5) / 13) * 0.75).toFixed(2),
     };
   });
 }
 
-export const wallpaperStars = createStarField(97, 0x5EED2026);
+// 金色入口星要避开姓名区、图标栏和两个角色，否则会被更高层元素挡住点击。
+const entryStarExclusions = [
+  [0, 0, 42, 38],
+  [78, 0, 100, 78],
+  [4, 50, 27, 100],
+  [74, 66, 98, 100],
+  [0, 94, 100, 100],
+];
+
+function isInsideExclusion(x, y) {
+  return entryStarExclusions.some(([left, top, right, bottom]) => (
+    x >= left && x <= right && y >= top && y <= bottom
+  ));
+}
+
+function createEntryStars(count, seed, field) {
+  let state = seed >>> 0;
+  const random = () => {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+  const points = [];
+  const nextPoint = () => {
+    for (let attempt = 0; attempt < 400; attempt += 1) {
+      const point = { x: 28 + random() * 50, y: 3 + random() * 90 };
+      const clearOfEntries = points.every((item) => Math.hypot(item.x - point.x, item.y - point.y) > 8.5);
+      const clearOfField = field.every((star) => (
+        Math.hypot(parseFloat(star.left) - point.x, parseFloat(star.top) - point.y) > 4)
+      );
+      if (!isInsideExclusion(point.x, point.y) && clearOfEntries && clearOfField) return point;
+    }
+    return { x: 28 + random() * 50, y: 3 + random() * 90 };
+  };
+  return Array.from({ length: count }, () => {
+    const point = nextPoint();
+    points.push(point);
+    const size = 8 + Math.pow(random(), 1.2) * 9;
+    return {
+      top: `${point.y.toFixed(2)}%`,
+      left: `${point.x.toFixed(2)}%`,
+      '--size': `${size.toFixed(1)}px`,
+      '--op': (0.72 + random() * 0.28).toFixed(2),
+      '--dur': `${(2.4 + random() * 1.6).toFixed(2)}s`,
+      '--delay': `${(random() * 2.8).toFixed(2)}s`,
+      '--depth': (0.55 + ((size - 8) / 9) * 0.55).toFixed(2),
+    };
+  });
+}
+
+export const wallpaperStars = createStarField(85, 0x5EED2026);
 
 export const desktopIcons = [
   // 首页是精选入口；完整项目档案集中在“产品”页，避免两处重复陈列。
@@ -68,3 +121,6 @@ export const portfolioProducts = [
   { name: 'TabNest', category: 'Chrome 扩展 · 浏览器工作台', description: '把 Chrome 新标签页变成本地优先的浏览器工作台：按域名或窗口管理正在打开的标签，将阶段书签、可重复启动的资料组合、长期常用入口和可恢复工作会话分层安放。', status: '已上架', cover: '/works/portfolio/tabnest-cover.png', visualCaption: '从当前标签，到可复用工作现场', highlights: ['标签按域名 / 窗口管理', '书签工作台与资料组合', '会话收纳恢复 · 全部本地保存'], links: [{ type: 'website', href: 'https://www.hreshhao.org/tabnest/' }, { type: 'store', href: 'https://chromewebstore.google.com/detail/tabnest/oghchmagammlcniikanbgcebphcdogjf' }, { type: 'github', href: 'https://github.com/Acorn2/tab-next' }] },
   { name: '云上花火 / 云烟花', category: 'Web · 互动烟花体验', description: '基于 Canvas 粒子引擎的线上烟花互动平台：可定制花型、颜色、大小与祝福文字，在城市地图中选择地点进入共享夜空，并通过热度和实时互动感受全国各地同时点亮的节日仪式感。', status: '产品作品', cover: '/works/portfolio/cloud-fireworks-cover.png', visualCaption: '点亮一座城，共享一片夜空', highlights: ['多花型粒子烟花与自定义祝福', '城市热度与共享夜空', '移动端适配与性能分级'], links: [{ type: 'website', href: 'https://www.yunyanhua.top' }] },
 ];
+
+// 一颗金星对应一份作品档案，数量随产品列表自动同步。
+export const wallpaperEntryStars = createEntryStars(portfolioProducts.length, 0x60D5A7, wallpaperStars);

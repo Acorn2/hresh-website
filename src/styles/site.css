@@ -332,6 +332,8 @@ body {
   /* The sticky menubar occupies 30px above this surface. */
   height: max(760px, calc(100svh - 30px));
   overflow: hidden;
+  --star-shift-x: 0px;
+  --star-shift-y: 0px;
   background:
     radial-gradient(ellipse 72% 58% at 78% 14%, rgba(54, 79, 120, 0.18), transparent 68%),
     radial-gradient(ellipse 58% 52% at 16% 84%, rgba(38, 60, 96, 0.14), transparent 72%),
@@ -473,7 +475,13 @@ body {
   --push: translate(0, 0) scale(1);
   animation: wp-twinkle calc(var(--dur, 3s) * 1.5) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
-  transform: var(--push);
+  transform:
+    translate3d(
+      calc(var(--star-shift-x, 0px) * var(--depth, 1)),
+      calc(var(--star-shift-y, 0px) * var(--depth, 1)),
+      0
+    )
+    var(--push);
   transition: transform 0.3s ease-out;
   pointer-events: none;
   z-index: 0;
@@ -513,8 +521,81 @@ body {
 .wp-star.disturbed {
   animation-play-state: paused;
   opacity: 1 !important;
-  transform: var(--push);
   transition: transform 0.1s ease-out;
+}
+.wp-star-product {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-family: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 1;
+  opacity: 1;
+  animation: none;
+}
+.wp-star-product::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+}
+.wp-star-glyph {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  animation: wp-sparkle calc(var(--dur, 3s) * 1.1) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transition: transform 0.2s var(--ease-out);
+}
+.wp-star-product:hover .wp-star-glyph,
+.wp-star-product:focus-visible .wp-star-glyph {
+  transform: scale(1.4);
+}
+.wp-star-product:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 6px;
+}
+.wp-star-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  z-index: 2;
+  width: max-content;
+  max-width: 16rem;
+  padding: 5px 8px;
+  border: 1px solid rgba(243, 213, 127, 0.35);
+  border-radius: 6px;
+  background: rgba(8, 9, 12, 0.94);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  color: #F5E5B0;
+  font: 11px/1.45 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  white-space: normal;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+.wp-star-product.is-start .wp-star-label {
+  left: 0;
+  transform: none;
+}
+.wp-star-product.is-end .wp-star-label {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.wp-star-product.is-below .wp-star-label {
+  top: calc(100% + 9px);
+  bottom: auto;
+}
+.wp-star-product:hover .wp-star-label,
+.wp-star-product:focus-visible .wp-star-label {
+  opacity: 1;
 }
 @keyframes wp-twinkle {
   0%, 100% { opacity: max(0.55, var(--op, 0.7)); }
@@ -546,10 +627,12 @@ body {
   position: absolute;
   inset: 0;
   z-index: 2;
+  pointer-events: none;
 }
 .dicon {
   position: absolute;
   width: 82px;
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2201,6 +2284,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .desktop.entered .desktop-intro, .term-line.visible, .cursor, .hero-cta .cta-arrow, .back-to-top .back-arrow { animation: none; }
   .term-line.visible { opacity: 1; transform: none; }
-  .wp-star, .click-star, .desktop-character img, .story-call-ring, .story-call-ray, .story-paw, .story-spark, .story-heart, .character-greeting-trigger::before { animation: none !important; }
+  .wp-star, .wp-star-glyph, .click-star, .desktop-character img, .story-call-ring, .story-call-ray, .story-paw, .story-spark, .story-heart, .character-greeting-trigger::before { animation: none !important; }
   .os-window { animation: none; }
 }

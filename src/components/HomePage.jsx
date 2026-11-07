@@ -3,19 +3,47 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   desktopIcons,
   wallpaperStars,
+  wallpaperEntryStars,
   workflowColumns,
   portfolioProducts,
 } from './homeData';
 import { getProductPage } from '../seo/productPages';
 import { setupModalFocus } from '../lib/modalA11y';
 
-const wallpaperStarGlyphs = ['·', '·', '·', '·', '✦', '·', '·', '·'];
+const wallpaperStarVariants = [0, 1, 2, 3, 5, 6, 7];
+const orderedEntryStars = wallpaperEntryStars
+  .map((style, index) => ({ style, index }))
+  .sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)
+    || parseFloat(a.style.left) - parseFloat(b.style.left));
 const publicPortfolioProducts = portfolioProducts.filter((product) => product.status !== '已完成 · 暂未上线');
 const portfolioPlatformCount = new Set(portfolioProducts.map((product) => {
   const platform = product.category.split('·')[0].trim();
   return platform === 'Web/PWA' ? 'Web' : platform;
 })).size;
 const portfolioPendingCount = portfolioProducts.filter((product) => product.status.includes('暂未上线')).length;
+
+function starLabelPlacement(style) {
+  const top = parseFloat(style.top);
+  const left = parseFloat(style.left);
+  return [
+    top < 14 ? 'is-below' : '',
+    left < 12 ? 'is-start' : left > 68 ? 'is-end' : '',
+  ].filter(Boolean).join(' ');
+}
+
+function useStarEntriesEnabled() {
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1101px)');
+    const sync = () => setEnabled(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  return enabled;
+}
 
 function productExtension(product) {
   if (product.category.startsWith('Chrome')) return '.ext';
@@ -211,6 +239,17 @@ function WindowTemplates() {
 }
 
 function HomeTab() {
+  const [selectedStarProduct, setSelectedStarProduct] = useState(null);
+  const starRestoreFocus = useRef(null);
+  const entriesEnabled = useStarEntriesEnabled();
+
+  const openStarProduct = useCallback((product, index, event) => {
+    starRestoreFocus.current = event.currentTarget;
+    setSelectedStarProduct({ product, index });
+  }, []);
+
+  const closeStarProduct = useCallback(() => setSelectedStarProduct(null), []);
+
   return (
     <main className="tab-page active" id="page-home" aria-labelledby="site-heading">
       <header className="semantic-summary">
@@ -245,9 +284,24 @@ function HomeTab() {
             <p className="desktop-tagline">用 AI 把想法做成产品。</p>
             <a className="desktop-works-link" href="/products/">探索我的作品 <span aria-hidden="true">↗</span></a>
           </div>
-          {wallpaperStars.map((style, index) => {
-            const glyphIndex = index % wallpaperStarGlyphs.length;
-            return <span key={index} className={`wp-star wp-star-${glyphIndex}`} style={style} aria-hidden="true">{wallpaperStarGlyphs[glyphIndex]}</span>;
+          {wallpaperStars.map((style, index) => <span key={`star-${index}`} className={`wp-star wp-star-${wallpaperStarVariants[index % wallpaperStarVariants.length]}`} style={style} aria-hidden="true" />)}
+          {orderedEntryStars.map(({ style, index }) => {
+            const product = portfolioProducts[index];
+            if (!entriesEnabled) {
+              return <span key={`entry-${product.name}`} className="wp-star wp-star-4" style={style} aria-hidden="true">✦</span>;
+            }
+            return <button
+              key={`entry-${product.name}`}
+              type="button"
+              className={`wp-star wp-star-4 wp-star-product ${starLabelPlacement(style)}`.trim()}
+              style={style}
+              aria-label={`打开${product.name}作品档案`}
+              aria-haspopup="dialog"
+              onClick={(event) => openStarProduct(product, index, event)}
+            >
+              <span className="wp-star-glyph" aria-hidden="true">✦</span>
+              <span className="wp-star-label" aria-hidden="true">{product.name}</span>
+            </button>;
           })}
           <div className="desktop-character desktop-character-person" data-character="person" role="group" aria-label="Hresh赫什与柯基互动">
             <img id="desktopCharacterPerson" src="/optimized/hresh-person-idle.png" alt="" loading="lazy" />
@@ -305,6 +359,7 @@ function HomeTab() {
         </div>
         <div className="back-to-top"><a href="#" id="backToTopLink"><span className="back-arrow">↑</span>回到开始 · Back to Start</a></div>
       </section>
+      {selectedStarProduct && <ProductDossier product={selectedStarProduct.product} index={selectedStarProduct.index} onClose={closeStarProduct} restoreFocus={starRestoreFocus} />}
     </main>
   );
 }

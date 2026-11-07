@@ -1079,22 +1079,37 @@ export function initializeSite() {
      ============================================ */
   (function() {
     var wpStars = surface.querySelectorAll('.wp-star');
+    if (!wpStars.length) return;
     var mx = -9999, my = -9999;
+    var pointerInside = false;
     var radius = 130;
     var starFrame = null;
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    surface.addEventListener('mousemove', function(e) {
-      mx = e.clientX;
-      my = e.clientY;
-    });
+    function resetStars() {
+      surface.style.setProperty('--star-shift-x', '0px');
+      surface.style.setProperty('--star-shift-y', '0px');
+      wpStars.forEach(function(star) {
+        star.style.setProperty('--push', 'translate(0, 0) scale(1)');
+        star.classList.remove('disturbed');
+      });
+    }
 
     function updateStars() {
-      if (document.hidden || currentTab() !== 'home' || reducedMotion.matches) {
-        starFrame = null;
+      starFrame = null;
+      if (!pointerInside || document.hidden || currentTab() !== 'home' || reducedMotion.matches) {
+        resetStars();
         return;
       }
+      var surfaceRect = surface.getBoundingClientRect();
+      var nx = Math.max(-0.5, Math.min(0.5, (mx - surfaceRect.left) / surfaceRect.width - 0.5));
+      var ny = Math.max(-0.5, Math.min(0.5, (my - surfaceRect.top) / surfaceRect.height - 0.5));
+      surface.style.setProperty('--star-shift-x', (nx * 16).toFixed(2) + 'px');
+      surface.style.setProperty('--star-shift-y', (ny * 12).toFixed(2) + 'px');
+
       wpStars.forEach(function(star) {
+        // Product stars stay steady so hover labels and clicks remain predictable.
+        if (star.classList.contains('wp-star-product')) return;
         var rect = star.getBoundingClientRect();
         var sx = rect.left + rect.width / 2;
         var sy = rect.top + rect.height / 2;
@@ -1115,19 +1130,36 @@ export function initializeSite() {
           star.classList.remove('disturbed');
         }
       });
-      starFrame = requestAnimationFrame(updateStars);
     }
-    function resumeStars() {
+
+    function scheduleStars() {
+      if (!pointerInside || document.hidden || currentTab() !== 'home' || reducedMotion.matches) return;
       if (!starFrame) starFrame = requestAnimationFrame(updateStars);
     }
-    document.addEventListener('visibilitychange', resumeStars);
-    window.addEventListener('hashchange', resumeStars);
-    resumeStars();
+
+    function resetWhenInactive() {
+      if (document.hidden || currentTab() !== 'home' || reducedMotion.matches) resetStars();
+    }
+
+    surface.addEventListener('mousemove', function(e) {
+      pointerInside = true;
+      mx = e.clientX;
+      my = e.clientY;
+      scheduleStars();
+    });
+    surface.addEventListener('mouseleave', function() {
+      pointerInside = false;
+      resetStars();
+    });
+    document.addEventListener('visibilitychange', resetWhenInactive);
+    window.addEventListener('hashchange', resetWhenInactive);
+    window.addEventListener('scroll', scheduleStars, { passive: true });
+    reducedMotion.addEventListener('change', resetWhenInactive);
 
     // Click to spawn a star
     surface.addEventListener('click', function(e) {
       // Don't spawn on icon/window interactions
-      if (e.target.closest('.dicon, .os-window, .desktop-character, .desktop-intro, .character-greeting-trigger')) return;
+      if (e.target.closest('.dicon, .os-window, .desktop-character, .desktop-intro, .character-greeting-trigger, .wp-star-product')) return;
       var star = document.createElement('span');
       star.className = 'click-star';
       star.textContent = '\u2726';
