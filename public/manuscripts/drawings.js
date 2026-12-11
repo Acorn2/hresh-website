@@ -113,9 +113,12 @@ export function createManuscriptDrawing(canvas, onReady) {
     const scale=Math.min(width/availableWidth,height/574,1.26);
     pen.translate(width/2-320*scale,height/2-278*scale);pen.scale(scale,scale);
     pen.lineCap='round';
-    pen.save();pen.globalAlpha=.30*(1-ramp(.58,.95,p));
-    for(let x=60;x<607;x+=18)for(let y=65;y<516;y+=18)circle(x,y,.72,'#59899d');
-    pen.restore();
+    const gridAlpha = .30*(1-ramp(.58,.95,p));
+    if (gridAlpha > .005) {
+      pen.save();pen.globalAlpha=gridAlpha;pen.fillStyle='#6f7682';pen.beginPath();
+      for(let x=60;x<607;x+=18)for(let y=65;y<516;y+=18){pen.moveTo(x+.72,y);pen.arc(x,y,.72,0,Math.PI*2);}
+      pen.fill();pen.restore();
+    }
     drawFrame(p);
     if(phone.naturalWidth){
       pen.save();pen.globalAlpha=ramp(.58,.95,p);
@@ -141,10 +144,16 @@ export function createManuscriptDrawing(canvas, onReady) {
     }
   }
   const drawingTools = { pen, ramp, mix, circle, line, rounded, text, cn, script, curve };
+  let width = canvas.clientWidth || 640;
+  let height = canvas.clientHeight || 480;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width) {
+      width = entry.contentRect.width;
+      height = entry.contentRect.height;
+    }
+  }).observe(canvas);
   return function paint({ linkProgress = 0, archiveProgress = 0, turn = 0 }) {
-    const rect=canvas.getBoundingClientRect();
-    const { width, height } = rect;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
     const w=Math.round(width*ratio),h=Math.round(height*ratio);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     pen.setTransform(ratio,0,0,ratio,0,0);

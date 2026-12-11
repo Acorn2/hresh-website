@@ -6,7 +6,7 @@
     <meta name="description" content="Hresh赫什的个人产品网站：用 AI 把想法做成产品，持续分享 AI 开发、独立产品、效率工具与产品冷启动。" />
     <meta name="author" content="Hresh赫什" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="theme-color" content="#090d12" />
+    <meta name="theme-color" content="#0c0d10" />
     <link rel="canonical" href="https://www.hreshhao.com/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.hreshhao.com/" />
     <link rel="alternate" hreflang="x-default" href="https://www.hreshhao.com/" />
@@ -80,6 +80,7 @@
     <title>Hresh赫什｜独立开发者 · 用 AI 把想法做成产品</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hresh-display-sc.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/studio.css">
@@ -103,7 +104,7 @@
           <h1 id="name">Hresh<span>.</span><small>赫什</small></h1>
           <h2>用 AI，把想法做成产品。</h2>
           <p class="intro-text">我是赫什，独立开发者。我做自己会用的工具，也把喜欢的视频、故事和知识，做成可以探索的网站。</p>
-          <div class="intro-actions"><a class="primary-action" href="/products/">浏览全部 __PRODUCT_COUNT__ 件作品 <span>→</span></a><a class="text-action" href="#journal">读构建记录 <span>↗</span></a></div>
+          <div class="intro-actions"><a class="primary-action" href="/products/">浏览全部 __PRODUCT_COUNT__ 件作品 <span>→</span></a><a class="text-action" href="#journal">读构建记录 <span>↓</span></a></div>
         </div>
         <fieldset class="product-showcase">
           <legend class="visually-hidden">选择要体验的产品</legend>
@@ -113,18 +114,14 @@
           <label for="pick-links">LinkBox</label>
           <input class="visually-hidden" type="radio" name="featured-product" id="pick-ports">
           <label for="pick-ports">DevNook</label>
-          <button class="motion-switch" type="button" hidden aria-label="暂停首页动效"><i aria-hidden="true"></i><span>暂停</span></button>
+          <button class="motion-switch" type="button" hidden title="暂停首页动效" aria-label="暂停首页动效"><i aria-hidden="true"></i><span class="visually-hidden">暂停</span></button>
 
-          <a class="product-scene scene-atlas" aria-label="通辽宇宙知识库，沿人物与地点打开科摩罗档案" href="https://www.tongliaouniverse.cn/country/union-of-the-comoros/" target="_blank" rel="noopener">
-            <div class="scene-heading"><div><h2>通辽宇宙知识库</h2><p>从人物和地名，找回那一集视频。</p></div><span class="scene-action">打开科摩罗档案 ↗</span></div>
+          <a class="product-scene scene-atlas" aria-label="通辽宇宙知识库，认识通辽这座网友口中的「世界中心」" href="https://www.tongliaouniverse.cn/tongliao/" target="_blank" rel="noopener">
+            <div class="scene-heading"><div><h2>通辽宇宙知识库</h2><p>从人物和地名，找回那一集视频。</p></div><span class="scene-action">认识通辽 ↗</span></div>
             <div class="scene-art atlas-art" aria-hidden="true"><div class="travel-slot atlas-slot"><div class="travel-object"><div class="atlas-globe">
-              <img src="/works/showcase/comoros-globe.webp" alt="" width="800" height="800" fetchpriority="high">
+              <img src="/works/showcase/tongliao-globe.webp" alt="" width="800" height="800" fetchpriority="high" decoding="async">
               <canvas class="live-earth" hidden></canvas>
-              <i class="trace trace-city"></i><i class="trace trace-person"></i><i class="trace trace-video"></i>
-              <span class="atlas-node city-node"><small>首都</small>莫罗尼</span>
-              <span class="atlas-node person-node"><small>曾任总统</small>乔哈尔</span>
-              <span class="atlas-node video-node"><small>视频出处</small>《奇葩小国》第三集</span>
-              <span class="country-pin"><b></b>科摩罗</span>
+              <span class="place-pin"><span class="place-label"><strong>通辽</strong><small>网友口中的「世界中心」</small></span></span>
             </div></div></div></div>
           </a>
 
@@ -155,28 +152,35 @@
       <section id="journal" class="frame band journal">
         <header class="section-head"><div><p class="section-id">BUILD NOTES</p><h2>构建记录</h2></div><a href="/manuscripts/">所有产品拆解 ↗</a></header>
         <div class="journal-grid">
-          <article class="case-note" data-case="atlas">
-            <div class="case-dock"><img src="/works/showcase/comoros-globe.webp" width="800" height="800" alt=""></div>
-            <p class="case-label">通辽宇宙知识库</p><h3>从一句梗，<br>找回一集视频。</h3><p>做通辽宇宙时，我想解决一个小问题：记得某个人的名字，却想不起他出现在哪一期。于是我把人物、国家和视频出处连在了一起。</p><a href="/manuscripts/demo.html#tongliao">看关系图怎样连起来 →</a>
-            <details class="build-history"><summary>查看更新记录</summary><ol><li><b>串联内容</b>地图、人物和组织档案都能追到相关视频。</li><li><b>跟进反馈</b>把催更请求和梗反馈整理到进展页面。</li><li><b>补全出处</b>在视频档案旁收录配乐与观众热评。</li></ol></details></article>
-          <article class="case-note" data-case="links">
-            <p class="case-label">收链 / LinkBox</p><h3>先收下，<br>回头再整理。</h3>
-            <div class="flow-dock inbox-dock" aria-hidden="true">
-              <div class="dock-heading"><strong>收件箱</strong><span class="saved-state">✓ 已收下</span></div>
-              <div class="inbox-target"><div class="link-slip"><strong>B站高分悬疑剧片单整理</strong><span>bilibili.com</span></div></div>
+          <div class="case-panel">
+            <div class="case-switcher" role="group" aria-label="切换构建记录">
+              <label for="pick-atlas">通辽宇宙</label>
+              <label for="pick-links">LinkBox</label>
+              <label for="pick-ports">DevNook</label>
             </div>
-            <p>在别的 App 里看到一条好链接，打开分享面板就能存进收链。挑文件夹、加标签这些事，留到下次打开收件箱时再做。</p>
-            <a href="/manuscripts/demo.html#linkbox">看一条链接怎样进入收件箱 →</a>
-          </article>
-          <article class="case-note" data-case="ports">
-            <p class="case-label">DevNook</p><h3>从一个端口，<br>找到服务日志。</h3>
-            <div class="flow-dock log-dock" aria-hidden="true">
-              <div class="dock-heading"><strong>Meridian API</strong><span>服务日志 <i class="log-socket"></i></span></div>
-              <div class="log-line"><b>›</b> GET /api/products</div>
-            </div>
-            <p>端口 3001 被谁占着？在 DevNook 的端口列表里找到 node 进程，顺着工作目录回到 Meridian Shop，就能接着看这个服务的输出。</p>
-            <a href="/manuscripts/#devnook">看端口、进程和项目怎样对应 →</a>
-          </article>
+            <article class="case-note" data-case="atlas">
+              <div class="case-dock"><img src="/works/showcase/tongliao-globe.webp" width="800" height="800" alt=""></div>
+              <p class="case-label">通辽宇宙知识库</p><h3>从一句梗，<br>找回一集视频。</h3><p>做通辽宇宙时，我想解决一个小问题：记得某个人的名字，却想不起他出现在哪一期。于是我把人物、国家和视频出处连在了一起。</p><a href="/manuscripts/demo.html#tongliao">看关系图怎样连起来 →</a>
+              <details class="build-history"><summary>查看更新记录</summary><ol><li><b>串联内容</b>地图、人物和组织档案都能追到相关视频。</li><li><b>跟进反馈</b>把催更请求和梗反馈整理到进展页面。</li><li><b>补全出处</b>在视频档案旁收录配乐与观众热评。</li></ol></details></article>
+            <article class="case-note" data-case="links">
+              <p class="case-label">收链 / LinkBox</p><h3>先收下，<br>回头再整理。</h3>
+              <div class="flow-dock inbox-dock" aria-hidden="true">
+                <div class="dock-heading"><strong>收件箱</strong><span class="saved-state">✓ 已收下</span></div>
+                <div class="inbox-target"><div class="link-slip"><strong>B站高分悬疑剧片单整理</strong><span>bilibili.com</span></div></div>
+              </div>
+              <p>在别的 App 里看到一条好链接，打开分享面板就能存进收链。挑文件夹、加标签这些事，留到下次打开收件箱时再做。</p>
+              <a href="/manuscripts/demo.html#linkbox">看一条链接怎样进入收件箱 →</a>
+            </article>
+            <article class="case-note" data-case="ports">
+              <p class="case-label">DevNook</p><h3>从一个端口，<br>找到服务日志。</h3>
+              <div class="flow-dock log-dock" aria-hidden="true">
+                <div class="dock-heading"><strong>Meridian API</strong><span>服务日志 <i class="log-socket"></i></span></div>
+                <div class="log-line"><b>›</b> GET /api/products</div>
+              </div>
+              <p>端口 3001 被谁占着？在 DevNook 的端口列表里找到 node 进程，顺着工作目录回到 Meridian Shop，就能接着看这个服务的输出。</p>
+              <a href="/manuscripts/#devnook">看端口、进程和项目怎样对应 →</a>
+            </article>
+          </div>
           <div class="note-list">
             <a href="https://zhuanlan.zhihu.com/p/2053590182176225236" target="_blank" rel="noopener"><small>实践文章 · 云锦人物志</small><strong>从小说原文里，找出人物的衣着描写</strong><span>↗</span></a>
             <a href="/manuscripts/#frame-loom"><small>创作工具 · FrameLoom</small><strong>把一份讲稿拆成可以修改的分镜</strong><span>↗</span></a>
@@ -219,8 +223,8 @@
           </a>
         </div>
       </section>
-      <section id="about" class="frame band about"><div><p class="section-id">ELSEWHERE</p><h2>在别处找到我</h2><p>在知乎记录做产品的取舍，在掘金写开发实践，也在 B 站做通辽宇宙相关的视频。</p></div><nav aria-label="我的公开账号"><a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a><a href="https://juejin.cn/user/2664871918047063" target="_blank" rel="noopener">掘金 ↗</a><a href="https://space.bilibili.com/58333954" target="_blank" rel="noopener">哔哩哔哩 ↗</a><a href="https://github.com/Acorn2" target="_blank" rel="noopener">GitHub ↗</a></nav></section>
+      <section id="about" class="frame band about"><div class="about-profile"><img class="about-avatar" src="/optimized/hresh-avatar-256.png" width="64" height="64" alt="Hresh赫什头像" loading="lazy"><div><p class="section-id">ELSEWHERE</p><h2>在别处找到我</h2><p>在知乎记录做产品的取舍，在掘金写开发实践，也在 B 站做通辽宇宙相关的视频。</p></div></div><nav aria-label="我的公开账号"><a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a><a href="https://juejin.cn/user/2664871918047063" target="_blank" rel="noopener">掘金 ↗</a><a href="https://space.bilibili.com/58333954" target="_blank" rel="noopener">哔哩哔哩 ↗</a><a href="https://github.com/Acorn2" target="_blank" rel="noopener">GitHub ↗</a></nav></section>
     </main>
-    <footer class="studio-footer frame"><span>© Hresh赫什</span><div><a href="https://github.com/esthersjw/esther-design-system" target="_blank" rel="noopener">参考 Esther Design System，已二次开发</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></div></footer>
+    <footer class="studio-footer frame"><span>© Hresh赫什 · 用 AI 把想法做成产品</span><div><a href="/products/">作品集</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
   </body>
 </html>

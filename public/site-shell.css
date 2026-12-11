@@ -1,7 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #090d12; --panel: #10171e; --ink: #eef4f8; --muted: #a4b4bd;
-  --line: #28353d; --accent: #7bf7d4; --cool: #84ceff;
+  --bg: #0c0d10; --panel: #14161b; --panel-soft: rgba(20, 22, 27, 0.72);
+  --ink: #f2f0eb; --muted: #9b9fa8;
+  --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #e5b869; --accent-hover: #f2cd89; --accent-ink: #171208;
+  --accent-soft: rgba(229, 184, 105, 0.12); --accent-border: rgba(229, 184, 105, 0.34);
+  --radius-sm: 8px; --radius-md: 12px; --radius-pill: 999px;
   --brand-paper: var(--bg); --brand-ink: var(--ink); --brand-link: var(--accent);
   --shell-width: min(1280px, calc(100% - clamp(36px,10vw,160px)));
   --sans: 'Space Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
@@ -10,18 +14,23 @@
 }
 * { box-sizing: border-box; }
 h1,h2,h3,.site-wordmark { font-synthesis-weight:none; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); }
+h1,h2,h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 var(--sans); }
 a { color:inherit; text-underline-offset:4px; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-::selection { background:#29786d; color:white; }
-.site-masthead { border-bottom:1px solid #233038; background:#090d12; }
+::selection { background:#6b5226; color:#fffdf8; }
+.site-masthead { border-bottom:1px solid var(--line); background:var(--bg); }
 .masthead-inner { width:var(--shell-width); min-height:72px; margin:auto; display:flex; gap:26px; align-items:center; }
-.site-wordmark { display:inline-flex; align-items:center; gap:8px; color:#f3f9fa; font:700 25px/1 var(--display); letter-spacing:-.045em; text-decoration:none; }
-.site-wordmark span { color:#a5b5bd; font:400 15px/1 var(--display); letter-spacing:.025em; }
+.site-wordmark { display:inline-flex; align-items:center; gap:8px; color:var(--ink); font:700 25px/1 var(--display); letter-spacing:-.045em; text-decoration:none; }
+.site-wordmark span { color:var(--muted); font:400 15px/1 var(--display); letter-spacing:.025em; }
 .site-wordmark i { width:25px; height:24px; transform:skew(-16deg); background:linear-gradient(var(--accent),var(--accent)) center / 90% 4px no-repeat; border-inline:6px solid var(--accent); margin-right:3px; }
 .masthead-inner nav { display:flex; gap:clamp(14px,3.5vw,48px); margin:auto; }
-.masthead-inner nav a,.source-link { display:inline-flex; min-height:44px; align-items:center; text-decoration:none; color:#bac7cd; font-size:14px; }
+.masthead-inner nav a,.source-link { display:inline-flex; min-height:44px; align-items:center; text-decoration:none; color:#b7bac2; font-size:14px; transition:color .16s ease; }
 .masthead-inner nav a:hover,.masthead-inner nav [aria-current],.source-link:hover { color:var(--accent); }
 .source-link { font:13px var(--mono); }
+.site-footer { width:var(--shell-width); margin:24px auto 0; border-top:1px solid var(--line); padding:22px 0 32px; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; align-items:center; color:var(--muted); font-size:12px; }
+.site-footer a { text-decoration:none; color:#c8c6c0; transition:color .16s ease; }
+.site-footer a:hover { color:var(--accent); }
 @media(max-width:650px){.masthead-inner{min-height:58px;gap:12px}.masthead-inner nav{margin-left:auto;margin-right:0}.source-link{display:none}.site-wordmark{font-size:21px}.site-wordmark i{width:20px;height:20px;border-inline-width:5px}.site-wordmark span{display:none}.masthead-inner nav a{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.site-masthead{view-transition-name:masthead}.directory-item picture,.hero picture{view-transition-name:var(--cover-transition,none)}::view-transition-group(*){animation-duration:.32s}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}details[open] > :is(.brief-spread,.directory-item-detail),.faq details[open]>p{animation:reveal-info .22s ease-out}@keyframes reveal-info{from{opacity:.35;transform:translateY(-5px)}}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@view-transition{navigation:auto}.site-masthead{view-transition-name:masthead}.directory-item picture,.hero picture{view-transition-name:var(--cover-transition,none)}::view-transition-group(*){animation-duration:.32s}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}details[open] > :is(.brief-spread,.directory-item-detail),.faq details[open]>p{animation:reveal-info .22s ease-out}@keyframes reveal-info{from{opacity:.35;transform:translateY(-5px)}}}

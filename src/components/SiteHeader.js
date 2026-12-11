@@ -4,7 +4,7 @@ export default function SiteHeader({ section }) {
   const nav = [
     ['/products/', '作品', section === 'directory' || section === 'product'],
     ['/manuscripts/', '产品拆解', section === 'manuscripts'],
-    [section === 'home' ? '#journal' : '/#journal', '构建记录', false],
+    [section === 'home' ? '#about' : '/#about', '关于', false],
   ];
   return h('header', { className: 'site-masthead' }, h('div', { className: 'masthead-inner' },
     h('a', { className: 'site-wordmark', href: '/', 'aria-label': 'Hresh赫什，返回首页' },

@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--sans)}
 .scroll-track{height:640vh;height:640svh}
-.sheet{position:sticky;top:0;height:100vh;height:100svh;min-height:320px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 clamp(20px,5vw,88px);isolation:isolate;background:radial-gradient(ellipse at 72% 48%,#112932,transparent 64%),var(--bg)}
+.sheet{position:sticky;top:0;height:100vh;height:100svh;min-height:320px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 clamp(20px,5vw,88px);isolation:isolate;background:radial-gradient(ellipse at 72% 48%,#241e15,transparent 64%),var(--bg)}
 .mast,footer{display:flex;align-items:center;gap:18px;height:clamp(58px,9vh,84px)}
 .mast{border-bottom:1px solid var(--line)}
 .signature{font:italic 700 27px/1 var(--sans);letter-spacing:-1.5px}
@@ -46,7 +46,7 @@ button:hover,a:hover{color:var(--blue)}:focus-visible{outline:2px solid var(--bl
 .mast .folio{display:flex;align-items:center;gap:10px}
 .folio a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-size:13px}
 .folio a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-.sheet[data-act="archive"]{--blue:#90cfff}
+.sheet[data-act="archive"]{--blue:#90cfff;background:radial-gradient(ellipse at 72% 48%,#13252d,transparent 64%),var(--bg)}
 .sources{display:flex;flex-wrap:wrap;gap:0 18px}
 .caption p{max-width:29em}
 @media(max-width:700px) and (orientation:portrait){.mast{gap:10px}.mast .folio{gap:4px}.folio a{font-size:12px}.series{padding-left:10px;font-size:11px}.caption p{max-width:25em}}

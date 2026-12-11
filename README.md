@@ -17,7 +17,7 @@ npm run build
 
 ## Project Structure
 
-- `index.html`、`src/homeMotion.js`、`public/studio.css` 与 `public/product-showcase.css`：个人首页、响应式布局和首屏可切换的产品体验。通辽宇宙的地球用知识库地图纹理实时投影，同一组视角参数定位科摩罗和连线端点。收链与 DevNook 使用真实产品界面做分层动效。原生滚动把地球送入通辽宇宙的记录，把网页存进收链的收件箱，并沿 DevNook 的端口与进程追到服务日志。作品区用滚动位置驱动蝴蝶标本翻面、ReadCover 翻页和组局记照片入册。路径和进度计算在 `src/lib/sectionTransitions.js`。
+- `index.html`、`src/homeMotion.js`、`public/studio.css` 与 `public/product-showcase.css`：个人首页、响应式布局和首屏可切换的产品体验。通辽宇宙的地球用知识库地图纹理实时投影，默认面向通辽，标记随视角移动。收链与 DevNook 使用真实产品界面做分层动效。原生滚动把地球送入通辽宇宙的记录，把网页存进收链的收件箱，并沿 DevNook 的端口与进程追到服务日志。作品区用滚动位置驱动蝴蝶标本翻面、ReadCover 翻页和组局记照片入册。路径和进度计算在 `src/lib/sectionTransitions.js`。
 - `src/components/homeData.js` 与 `src/seo/portfolioDirectory.js`：产品信息和目录生成。
 - `src/components/SiteHeader.js` 与 `public/site-shell.css`：站点导航与视觉基础。
 - `src/seo/manuscripts.js` 与 `public/manuscripts/`：产品拆解与互动演示。

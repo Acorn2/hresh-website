@@ -1,8 +1,9 @@
 // Orthographic projection. The HTML pin and the sampled map share the same camera.
 const radius = 0.4425;
 const radians = Math.PI / 180;
-const pinLongitude = 43.35 * radians;
-const pinLatitude = -11.7 * radians;
+// Tongliao city coordinates from the UNGEGN gazetteer.
+const pinLongitude = 122.27 * radians;
+const pinLatitude = 43.62 * radians;
 
 const vertex = `
 attribute vec2 point;
@@ -12,7 +13,7 @@ void main() {
   gl_Position = vec4(point, 0.0, 1.0);
 }`;
 const fragment = `
-precision highp float;
+precision mediump float;
 varying vec2 screen;
 uniform sampler2D surface;
 uniform vec2 camera;
@@ -84,17 +85,21 @@ export async function createGlobe(canvas) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.generateMipmap(gl.TEXTURE_2D);
   const camera = gl.getUniformLocation(program,'camera');
-  const frame = canvas.parentElement;
-  return (time, pointerX, pointerY) => {
-    const longitude = (28 + 28*Math.sin(time*.32-.38) + 6*pointerX) * radians;
-    const latitude = (5 + 6*Math.sin(time*.24) - 3*pointerY) * radians;
+  const pin = canvas.parentElement.querySelector('.place-pin');
+
+  return (time, pointerX, pointerY, displaySize) => {
+    const longitude = pinLongitude + (14 * Math.sin(time * .32) + 6 * pointerX) * radians;
+    const latitude = pinLatitude + (5 * Math.sin(time * .24) - 3 * pointerY) * radians;
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.uniform2f(camera,longitude,latitude);
     gl.drawArrays(gl.TRIANGLES,0,3);
     const delta = pinLongitude - longitude;
     const east = Math.cos(pinLatitude)*Math.sin(delta);
     const north = Math.cos(latitude)*Math.sin(pinLatitude) - Math.sin(latitude)*Math.cos(pinLatitude)*Math.cos(delta);
-    frame.style.setProperty('--pin-x', ((.5+radius*east)*100).toFixed(2)+'%');
-    frame.style.setProperty('--pin-y', ((.5-radius*north)*100).toFixed(2)+'%');
+    if (pin) {
+      const x = (.5 + radius * east) * displaySize;
+      const y = (.5 - radius * north) * displaySize;
+      pin.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    }
   };
 }

@@ -79,7 +79,7 @@ function renderProductsIndexPage() {
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#090d12" />
+    <meta name="theme-color" content="#0c0d10" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -114,6 +114,7 @@ function renderProductsIndexPage() {
 ${directorySections}
       </div>
     </main>
+    <footer class="site-footer"><span>© Hresh赫什 · 用 AI 把想法做成产品</span><div><a href="/">返回首页</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
   </body>
 </html>`;
 }
@@ -174,7 +175,7 @@ function renderProductPage(page, product) {
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#090d12" />
+    <meta name="theme-color" content="#0c0d10" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -215,7 +216,7 @@ function renderProductPage(page, product) {
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>
       <section class="content-block related" aria-labelledby="related-heading"><p class="eyebrow">MORE PRODUCTS</p><h2 id="related-heading">继续探索</h2><div>${related}</div></section>
     </main>
-    <footer>Hresh赫什 · 用 AI 把想法做成产品</footer>
+    <footer class="site-footer"><span>© Hresh赫什 · 用 AI 把想法做成产品</span><div><a href="/">返回首页</a> · <a href="/products/">全部作品</a></div></footer>
   </body>
 </html>`;
 }

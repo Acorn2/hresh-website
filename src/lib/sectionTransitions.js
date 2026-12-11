@@ -11,6 +11,12 @@ function setNumber(element, name, value) {
   if (element.style.getPropertyValue(name) !== next) element.style.setProperty(name, next);
 }
 
+function setOpacity(element, value) {
+  if (!element) return;
+  const next = value.toFixed(3);
+  if (element.style.opacity !== next) element.style.opacity = next;
+}
+
 function svgElement(tag, attrs = {}) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
@@ -47,10 +53,32 @@ function createRoute(layer) {
 
 export function bindSectionTransitions(main) {
   const hero = main.querySelector('.intro');
+  const introCopy = hero.querySelector('.intro-copy');
+  const atlasSlot = hero.querySelector('.atlas-slot');
+  const atlasPin = hero.querySelector('.place-pin');
+  const processTarget = hero.querySelector('.process-target');
   const journal = main.querySelector('#journal');
+  const caseDockImg = journal.querySelector('.case-dock img');
+  const inboxSlip = journal.querySelector('.inbox-target .link-slip');
+  const savedState = journal.querySelector('.saved-state');
+  const logLine = journal.querySelector('.log-line');
   const works = main.querySelector('#selected');
   const grid = works.querySelector('.feature-grid');
   const cards = [...grid.querySelectorAll('.feature')];
+  const specimenModel = cards[0]?.querySelector('.specimen-model');
+  if (specimenModel) {
+    const spriteLoader = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          specimenModel.classList.add('is-loaded');
+          spriteLoader.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    spriteLoader.observe(works);
+  }
+  const cardVisuals = cards.map((card) => card.querySelector('.feature-visual'));
   const wire = svgElement('svg', { class: 'port-wire', 'aria-hidden': 'true', focusable: 'false' });
   hero.append(wire);
   const processWire = createRoute(wire);
@@ -58,11 +86,12 @@ export function bindSectionTransitions(main) {
   let enabled = false;
   let pending = 0;
   let needsMeasure = true;
+  let lastSpecimenFrame = -1;
   let scene, object, flight, cardRanges;
 
   function measurePortWire(source, destination) {
     const bounds = hero.getBoundingClientRect();
-    const proc = hero.querySelector('.process-target').getBoundingClientRect();
+    const proc = processTarget.getBoundingClientRect();
     const sx = source.right - bounds.left, sy = source.top + source.height / 2 - bounds.top;
     const px = proc.left - bounds.left, py = proc.top + proc.height / 2 - bounds.top;
     const right = proc.right - bounds.left;
@@ -98,31 +127,28 @@ export function bindSectionTransitions(main) {
     object = slot.querySelector('.travel-object');
     if (scene === 'ports') measurePortWire(origin, dock);
 
-    // Each exhibit plays through while its subject is in view. Stacked works
-    // use their own row, while works on the same row overlap in reading order.
     cardRanges = cards.map((card, i) => {
       const top = card.getBoundingClientRect().top + window.scrollY;
-      const height = card.querySelector('.feature-visual').offsetHeight;
+      const height = cardVisuals[i].offsetHeight;
       const first = limit(top + height * .45 - viewport * .90);
       const last = limit(top + height * .45 - viewport * .21);
       const order = card.offsetTop === cards[0].offsetTop ? i : 0;
       const stagger = (last - first) * .13;
-      return { start:first + order * stagger, end:last - (2 - order) * stagger };
+      return { start: first + order * stagger, end: last - (2 - order) * stagger };
     });
     needsMeasure = false;
   }
 
   function moveObject(t) {
+    if (!object) return;
     const lift = Math.sin(Math.PI * t);
     const isLink = scene === 'links';
     const scale = 1 + (flight.size - 1) * t + (isLink ? .12 : .32) * lift;
-    // The object passes closer to the viewer, arcs outward, then settles in
-    // the note. Its final scale and position match the static evidence image.
     const center = flight.ox + flight.x * t - flight.arc * lift * (isLink ? -.55 : 1);
     const margin = flight.width * scale / 2 + 5;
     const shift = Math.max(margin, Math.min(flight.viewportWidth - margin, center)) - flight.ox;
     object.style.transform = t > 0 && t < 1
-      ? `translate(${shift}px,${flight.y * t - 38 * lift}px) perspective(780px) rotateY(${-21 * lift}deg) rotateZ(${isLink ? -7 * lift : 0}deg) scale(${scale})`
+      ? `translate3d(${shift.toFixed(1)}px,${(flight.y * t - 38 * lift).toFixed(1)}px,0) perspective(780px) rotateY(${(-21 * lift).toFixed(2)}deg) rotateZ(${(isLink ? -7 * lift : 0).toFixed(2)}deg) scale(${scale.toFixed(4)})`
       : '';
   }
 
@@ -132,27 +158,42 @@ export function bindSectionTransitions(main) {
     if (needsMeasure) measure();
     const y = window.scrollY;
     const t = progress(y, flight.start, flight.end);
-    hero.toggleAttribute('data-flying', t > 0 && t < 1);
-    setNumber(hero, '--exit', t);
+    const flying = t > 0 && t < 1;
+    hero.toggleAttribute('data-flying', flying);
+
+    if (introCopy) {
+      introCopy.style.transform = t > 0 ? `perspective(900px) translateZ(${(-180 * t).toFixed(1)}px)` : '';
+    }
+    if (atlasSlot) setNumber(atlasSlot, '--exit', t);
+
     if (scene === 'ports') {
       processWire.draw(progress(t, 0, .28));
       logWire.draw(progress(t, .28, .84));
-      setNumber(hero, '--process-on', progress(t, .2, .3));
-      setNumber(journal, '--log-output', progress(t, .81, .97));
+      if (processTarget) setNumber(processTarget, '--process-on', progress(t, .2, .3));
+      if (logLine) setNumber(logLine, '--log-output', progress(t, .81, .97));
     } else {
       moveObject(t);
-      setNumber(hero, '--annotation-opacity', 1 - progress(t, .02, .32));
+      setOpacity(atlasPin, 1 - progress(t, .02, .32));
       const landed = progress(t, scene === 'links' ? .95 : .86, 1);
-      setNumber(hero, '--object-opacity', 1 - landed);
-      setNumber(journal, '--dock-opacity', landed);
+      setOpacity(object, 1 - landed);
+      if (scene === 'atlas') {
+        setOpacity(caseDockImg, landed);
+      } else {
+        setOpacity(inboxSlip, landed);
+        setOpacity(savedState, landed);
+      }
     }
-    cardRanges.forEach(({start, end}, i) => {
+
+    cardRanges.forEach(({ start, end }, i) => {
       const reveal = progress(y, start, end);
-      setNumber(cards[i], '--action', reveal);
       if (i === 0) {
-        const frame = Math.round(reveal * 35);
-        setNumber(cards[i], '--col', frame % 6);
-        setNumber(cards[i], '--row', Math.floor(frame / 6));
+        const frameIdx = Math.round(reveal * 35);
+        if (specimenModel && frameIdx !== lastSpecimenFrame) {
+          lastSpecimenFrame = frameIdx;
+          specimenModel.style.backgroundPosition = `${(frameIdx % 6) * 20}% ${Math.floor(frameIdx / 6) * 20}%`;
+        }
+      } else {
+        setNumber(cardVisuals[i], '--action', reveal);
       }
     });
   }
@@ -182,6 +223,12 @@ export function bindSectionTransitions(main) {
       render();
     } else {
       object?.style.removeProperty('transform');
+      object?.style.removeProperty('opacity');
+      introCopy?.style.removeProperty('transform');
+      atlasPin?.style.removeProperty('opacity');
+      caseDockImg?.style.removeProperty('opacity');
+      inboxSlip?.style.removeProperty('opacity');
+      savedState?.style.removeProperty('opacity');
       hero.removeAttribute('data-flying');
     }
   };

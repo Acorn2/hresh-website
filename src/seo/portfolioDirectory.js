@@ -23,22 +23,22 @@ function renderDirectoryItem(product) {
   const internal = href?.startsWith('/');
   const status = product.status === '产品作品' ? '' : product.status;
   const coverStyle = internal ? ` style="--cover-transition: cover-${escapeHtml(href.split('/')[2])}"` : '';
-  const rowContent = `<picture${coverStyle} data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="" width="96" height="54" loading="lazy" /></picture>
+  const rowContent = `<picture${coverStyle} data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.category)}" data-desc="${escapeHtml(product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="" width="96" height="54" loading="lazy" /></picture>
               <span class="directory-item-copy">
                 <strong>${escapeHtml(product.name)}</strong>
                 <span class="directory-item-meta">${escapeHtml(product.category)}</span>
                 ${status ? `<span class="directory-item-status${status === '代表作品' ? ' is-featured' : ''}">${escapeHtml(status)}</span>` : ''}
               </span>`;
   if (internal) {
-    return `<li><a class="directory-item" href="${escapeHtml(href)}">${rowContent}
-              <span class="directory-item-arrow" aria-hidden="true">→</span>
+    return `<li><a class="directory-item directory-item-link" href="${escapeHtml(href)}">${rowContent}
+              <span class="directory-item-action" aria-hidden="true">详情 →</span>
             </a></li>`;
   }
 
   const link = product.links?.[0];
   return `<li><details>
-            <summary class="directory-item">${rowContent}
-              <span class="directory-item-arrow" aria-hidden="true"></span>
+            <summary class="directory-item directory-item-expand">${rowContent}
+              <span class="directory-item-action" aria-hidden="true"></span>
             </summary>
             <div class="directory-item-detail">
               <p>${escapeHtml(product.description)}</p>
@@ -64,11 +64,10 @@ groups.push({
 });
 export const sections = groups.filter((group) => group.products.length);
 
-export const directoryNav = sections.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('');
+export const directoryNav = sections.map(({ id, label }, index) => `<a href="#${id}"${index === 0 ? ' class="is-active"' : ''}>${label}</a>`).join('');
 export const directorySections = sections.map(({ id, label, products }) => `        <section class="directory-group" id="${id}" tabindex="-1" aria-labelledby="${id}-heading">
           <h2 id="${id}-heading">${label} <span>${products.length} 项</span></h2>
           <ul class="directory-list" role="list">
             ${products.map(renderDirectoryItem).join('\n            ')}
           </ul>
         </section>`).join('\n');
-

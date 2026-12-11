@@ -14,7 +14,7 @@ brand
 
 ## Brand Personality
 
-用石墨黑、冷白字、青绿色与电蓝色构成个人网站的视觉系统。首屏介绍 Hresh赫什和独立开发者身份，并让访客打开科摩罗国家档案、收链的 App Store 页面或 DevNook 的下载与演示入口。
+用石墨黑、冷白字、青绿色与电蓝色构成个人网站的视觉系统。首屏介绍 Hresh赫什和独立开发者身份，并让访客打开「真实通辽」专题、收链的 App Store 页面或 DevNook 的下载与演示入口。
 
 ## Design Principles
 

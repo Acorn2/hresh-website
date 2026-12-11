@@ -2,6 +2,34 @@ const groups = document.querySelector('.directory-groups');
 const wide = matchMedia('(min-width: 64rem)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+function installScrollSpy() {
+  const navLinks = [...document.querySelectorAll('.directory-nav a[href^="#"]')];
+  const sections = navLinks
+    .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  const setActive = (id) => {
+    navLinks.forEach((link) => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    },
+    { rootMargin: '-80px 0px -65% 0px', threshold: 0 },
+  );
+  sections.forEach((section) => observer.observe(section));
+}
+
 function installCatalogue() {
   const layout = document.createElement('div');
   layout.className = 'catalogue-layout';
@@ -9,7 +37,7 @@ function installCatalogue() {
   const proof = document.createElement('figure');
   proof.className = 'catalogue-proof';
   proof.setAttribute('aria-hidden', 'true');
-  proof.innerHTML = '<div class="proof-image"></div><figcaption><strong></strong><span></span></figcaption>';
+  proof.innerHTML = '<div class="proof-image"></div><figcaption><strong></strong><span class="proof-caption"></span><p class="proof-desc"></p></figcaption>';
   layout.append(proof, groups);
   const mount = proof.firstElementChild;
   const rows = [...groups.querySelectorAll('.directory-item')];
@@ -36,7 +64,8 @@ function installCatalogue() {
     mount.style.setProperty('--cover-transition', picture.style.getPropertyValue('--cover-transition') || 'none');
     mount.replaceChildren(image);
     proof.querySelector('strong').textContent = row.querySelector('strong').textContent;
-    proof.querySelector('figcaption span').textContent = picture.dataset.caption;
+    proof.querySelector('.proof-caption').textContent = picture.dataset.caption || '';
+    proof.querySelector('.proof-desc').textContent = picture.dataset.desc || '';
     if (!reduced.matches) image.animate([
       { transform: 'translateY(9px) rotate(.7deg)', opacity: .65 },
       { transform: 'none', opacity: 1 },
@@ -46,23 +75,20 @@ function installCatalogue() {
   for (const type of ['pointerover', 'focusin']) {
     groups.addEventListener(type, event => select(event.target.closest('.directory-item')));
   }
-  // As the list travels past the stationary proof, follow the row at its centre.
-  let pending = false;
-  function sampleVisibleRow() {
-    pending = false;
-    if (!wide.matches) return;
-    const rect = groups.getBoundingClientRect();
-    const y = Math.min(innerHeight * .42, rect.bottom - 4);
-    if (y < Math.max(0, rect.top)) return;
-    const focused = document.activeElement?.closest('.directory-item');
-    if (focused?.matches(':focus-visible')) return;
-    const row = document.elementFromPoint(rect.left + rect.width / 2, y)?.closest('li')?.querySelector('.directory-item');
-    if (row && groups.contains(row)) select(row);
-  }
-  function onScroll() {
-    if (!pending && wide.matches) { pending = true; requestAnimationFrame(sampleVisibleRow); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Zero-layout scroll tracking via IntersectionObserver instead of elementFromPoint.
+  const rowObserver = new IntersectionObserver(
+    (entries) => {
+      if (!wide.matches) return;
+      const focused = document.activeElement?.closest('.directory-item');
+      if (focused?.matches(':focus-visible')) return;
+      const hit = entries.find((entry) => entry.isIntersecting);
+      if (hit) select(hit.target);
+    },
+    { rootMargin: '-38% 0px -48% 0px', threshold: 0 },
+  );
+  rows.forEach((row) => rowObserver.observe(row));
+
   function resize() {
     if (wide.matches) select(selected || rows[0]);
     else requested = null;
@@ -70,4 +96,7 @@ function installCatalogue() {
   wide.addEventListener('change', resize);
   resize();
 }
-if (groups) installCatalogue();
+if (groups) {
+  installCatalogue();
+  installScrollSpy();
+}
