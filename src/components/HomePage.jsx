@@ -7,7 +7,7 @@ import {
   workflowColumns,
   portfolioProducts,
 } from './homeData';
-import { getProductPage } from '../seo/productPages';
+import { getProductHref, getProductPage, getProductLinkLabel } from '../seo/productPages';
 import { setupModalFocus } from '../lib/modalA11y';
 
 const wallpaperStarVariants = [0, 1, 2, 3, 5, 6, 7];
@@ -16,6 +16,7 @@ const orderedEntryStars = wallpaperEntryStars
   .sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top)
     || parseFloat(a.style.left) - parseFloat(b.style.left));
 const publicPortfolioProducts = portfolioProducts.filter((product) => product.status !== '已完成 · 暂未上线');
+const creativeSkills = portfolioProducts.filter((product) => product.creativeSkill);
 const portfolioPlatformCount = new Set(portfolioProducts.map((product) => {
   const platform = product.category.split('·')[0].trim();
   return platform === 'Web/PWA' ? 'Web' : platform;
@@ -100,11 +101,12 @@ function optimizedCover(cover, width) {
 }
 
 function ProductIndexItem({ product }) {
-  const href = getProductPage(product.name)?.path || product.links?.[0]?.href || '/products/';
-  const isInternal = href.startsWith('#');
+  const href = getProductHref(product);
+  const isExternal = href && !href.startsWith('/');
+  const Item = href ? 'a' : 'div';
 
   return (
-    <a className="product-index-item" href={href} target={isInternal ? undefined : '_blank'} rel={isInternal ? undefined : 'noreferrer'}>
+    <Item className="product-index-item" href={href} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noreferrer' : undefined}>
       <span className="product-index-thumb">
         {product.cover ? <img src={optimizedCover(product.cover, 480)} alt="" loading="lazy" width="480" height="270" /> : <span>{productExtension(product)}</span>}
       </span>
@@ -113,8 +115,8 @@ function ProductIndexItem({ product }) {
         <span>{product.category}</span>
         <small>{product.status}</small>
       </span>
-      <span className="product-index-arrow" aria-hidden="true">↗</span>
-    </a>
+      {href && <span className="product-index-arrow" aria-hidden="true">↗</span>}
+    </Item>
   );
 }
 
@@ -140,7 +142,6 @@ function WindowTemplates() {
             </div>
             <div className="sayhi-links">
               <span>📦 <a href="/products/">查看产品作品集</a></span>
-              <span>🧭 <a href="/workbench/">打开产品工作台</a></span>
             </div>
           </div>
         </div>
@@ -150,7 +151,7 @@ function WindowTemplates() {
         <div className="os-window" data-title="作品索引" data-url="hresh@workbench" style={{ width: 'min(680px, 92vw)' }}>
           <div className="os-body win-folder">
             <div className="folder-index-heading">
-              <div><span>PUBLIC PRODUCTS</span><strong>{publicPortfolioProducts.length} 个已上线作品</strong></div>
+              <div><span>PUBLIC PRODUCTS</span><strong>{publicPortfolioProducts.length} 个公开作品</strong></div>
               <a href="/products/">查看完整档案 ↗</a>
             </div>
             {publicPortfolioProducts.map((product) => <ProductIndexItem key={product.name} product={product} />)}
@@ -159,16 +160,27 @@ function WindowTemplates() {
       </div>
 
       <div id="win-design-skills" className="window-template" style={{ display: 'none' }}>
-        <div className="os-window" data-title="设计 Skills" data-url="hresh@design-skills" style={{ width: 'min(640px, 92vw)' }}>
+        <div className="os-window" data-title="创作 Skills" data-url="hresh@creative-skills" style={{ width: 'min(640px, 92vw)' }}>
           <div className="os-body design-skills-window">
             <header className="design-skills-heading">
-              <div className="design-skills-index"><span>SKILL LIBRARY</span><strong>02</strong></div>
-              <h2>为中文内容，做两套会讲故事的配图语言。</h2>
+              <h2>写作、配图、视频与发稿</h2>
             </header>
             <div className="design-skill-list">
+              {creativeSkills.map((product) => (
+                <article className="design-skill-row" key={product.name}>
+                  <div className="design-skill-poster skill-cover-poster" aria-hidden="true">
+                    <img src={optimizedCover(product.cover, 480)} alt="" loading="lazy" />
+                  </div>
+                  <div className="design-skill-copy">
+                    <div className="design-skill-meta">{product.category}</div>
+                    <h3>{product.name}</h3>
+                    <p>{product.creativeSkill}</p>
+                  </div>
+                  <a href={getProductHref(product)} aria-label={`查看 ${product.name} 介绍`}>查看介绍 <span aria-hidden="true">→</span></a>
+                </article>
+              ))}
               <article className="design-skill-row">
                 <div className="design-skill-poster xiaocang-poster" aria-hidden="true">
-                  <span>01</span>
                   <img src="/skill-characters/xiaocang-operator-thumb.png" alt="" />
                 </div>
                 <div className="design-skill-copy">
@@ -180,7 +192,6 @@ function WindowTemplates() {
               </article>
               <article className="design-skill-row">
                 <div className="design-skill-poster erqi-poster" aria-hidden="true">
-                  <span>02</span>
                   <img src="/skill-characters/erqi-box-helper-thumb.png" alt="" />
                 </div>
                 <div className="design-skill-copy">
@@ -191,7 +202,6 @@ function WindowTemplates() {
                 <a href="https://github.com/Acorn2/hresh-erqi-illustrations" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 Hresh 二七正文配图">查看仓库 <span aria-hidden="true">↗</span></a>
               </article>
             </div>
-            <footer className="design-skills-foot">先提取文章的认知锚点，再规划 shot list，最后生成或编辑单张配图。</footer>
           </div>
         </div>
       </div>
@@ -258,7 +268,6 @@ function HomeTab() {
         <nav aria-label="网站主要内容">
           <a href="/products/">Hresh赫什产品矩阵</a>
           <a href="/products/">独立产品作品集</a>
-          <a href="/workbench/">产品工作台</a>
           <a href="https://www.tongliaouniverse.cn">通辽宇宙知识库</a>
           <a href="https://www.readcover.cn">ReadCover 阅读掩护</a>
         </nav>
@@ -338,7 +347,7 @@ function HomeTab() {
               <div className="goodbye-titlebar"><span className="terminal-dot red"></span><span className="terminal-dot yellow"></span><span className="terminal-dot green"></span><span className="goodbye-title-text">hresh@workbench ~ zsh</span></div>
               <div className="goodbye-body"><div className="goodbye-terminal">
                 <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">echo "see you"</span></div><div className="gt-line gt-output">See you next time.</div><div className="gt-line">&nbsp;</div>
-                <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">cat contact.md</span></div><div className="gt-line gt-output">📦 <a href="/products/">查看产品作品集</a></div><div className="gt-line gt-output">🧭 <a href="/workbench/">打开产品工作台</a></div><div className="gt-line">&nbsp;</div>
+                <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">cat contact.md</span></div><div className="gt-line gt-output">📦 <a href="/products/">查看产品作品集</a></div><div className="gt-line">&nbsp;</div>
                 <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">fortune</span></div><div className="gt-line gt-dim">“想要和得到，中间还有两个字，那就是要做到。你只有做到，才能得到。”</div><div className="gt-line">&nbsp;</div>
                 <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">exit</span></div><div className="gt-line gt-output"><span className="gt-gold">[Process completed]</span></div>
               </div></div>
@@ -363,13 +372,6 @@ function HomeTab() {
     </main>
   );
 }
-
-const accessLabels = {
-  website: '访问网站',
-  github: '查看源码',
-  store: '前往商店',
-  article: '阅读介绍',
-};
 
 const productScreenshots = {
   '儿童 3D 自然博物馆': '/works/nature-museum.png',
@@ -443,7 +445,7 @@ function ProductCover({ product, className = '', sizes = '(max-width: 640px) cal
   const webpSmall = optimizedCover(product.cover, 480);
   const webpLarge = optimizedCover(product.cover, 960);
   const hasWebp = webpLarge !== product.cover;
-  return <figure className={`product-cover ${className}`.trim()}>
+  return <figure className={`product-cover ${className}${product.creativeSkill ? ' product-cover-full' : ''}`.trim()}>
     <picture>
       {hasWebp && <source type="image/webp" srcSet={`${webpSmall} 480w, ${webpLarge} 960w`} sizes={sizes} />}
       <img src={product.cover} alt={`${product.name} 功能插图`} loading="lazy" width="1200" height="675" />
@@ -465,7 +467,7 @@ function ProductAccess({ product }) {
   }
 
   return <div className="product-access">
-    {links.map((link) => <a className={`product-link product-link-${link.type}`} href={link.href} target="_blank" rel="noreferrer" key={link.href}>{accessLabels[link.type] || '访问入口'} <span aria-hidden="true">↗</span></a>)}
+    {links.map((link) => <a className={`product-link product-link-${link.type}`} href={link.href} target="_blank" rel="noreferrer" key={link.href}>{getProductLinkLabel(link)} <span aria-hidden="true">↗</span></a>)}
     {hasPendingQr && <span className="product-qr-pending"><span aria-hidden="true">▦</span> {product.qr.searchHint}</span>}
   </div>;
 }
@@ -518,18 +520,13 @@ function WorksTab() {
   );
 }
 
-function SystemTab() {
-  return <main className="tab-page" id="page-system"><div className="canvas-page" id="system"><iframe data-src="/whiteboard.html" id="canvasFrame" title="Hresh赫什的产品工作台"></iframe><div className="canvas-hint">Scroll 缩放 · Drag 移动画布</div></div></main>;
-}
-
 export default function HomePage() {
   return (
     <>
       <div className="transition-overlay" id="transitionOverlay"></div>
-      <nav className="pill-nav hidden-during-intro" id="pillNav"><a href="/" className="active" aria-current="page"><span className="pill-num">01</span>主页</a><a href="/products/"><span className="pill-num">02</span>产品</a><a href="/workbench/"><span className="pill-num">03</span>工作台</a></nav>
+      <nav className="pill-nav hidden-during-intro" id="pillNav"><a href="/" className="active" aria-current="page"><span className="pill-num">01</span>主页</a><a href="/products/"><span className="pill-num">02</span>产品</a></nav>
       <HomeTab />
       <WorksTab />
-      <SystemTab />
     </>
   );
 }

@@ -8,11 +8,9 @@
     "prebuild": "node scripts/generate-product-pages.mjs",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "test:rls": "node supabase/rls-test.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.112.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

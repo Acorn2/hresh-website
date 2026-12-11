@@ -9,6 +9,7 @@ export const productPages = [
     audience: '适合想陪孩子从观察开始认识自然，而不想被闯关和排行榜打断的家庭。',
     applicationType: 'WebApplication',
     operatingSystem: 'Web',
+    isAccessibleForFree: true,
     faqs: [
       ['适合多大的孩子？', '目前内容面向 3–10 岁儿童与陪伴者；更重要的是一起观察、提问和讨论。'],
       ['这是课程或闯关游戏吗？', '不是。它不设置排行、闯关或强制学习路线，而是让孩子从一个主题开始自由探索。'],
@@ -22,6 +23,7 @@ export const productPages = [
     audience: '适合收藏很多链接、却不想在保存当下就完成分类的人。',
     applicationType: 'MobileApplication',
     operatingSystem: 'iOS',
+    isAccessibleForFree: true,
     faqs: [
       ['LinkBox 如何保存链接？', '可以从 Safari、Chrome 等应用的系统分享面板一键收链，再回到应用内慢慢整理。'],
       ['数据保存在哪里？', '产品资料说明中，链接数据默认保存在本机；敏感内容可在隐私模式下隐藏。'],
@@ -35,6 +37,7 @@ export const productPages = [
     audience: '适合在办公室、通勤或公共环境中，希望随时安全收起阅读内容的人。',
     applicationType: 'WebApplication',
     operatingSystem: 'Web',
+    isAccessibleForFree: true,
     faqs: [
       ['ReadCover 支持哪些文件？', '当前产品支持 TXT 与 EPUB 阅读，并保存本地阅读进度。'],
       ['ReadCover 能离线使用吗？', '产品以本地阅读与离线 PWA 为设计方向，适合在网络不稳定的场景继续阅读。'],
@@ -48,6 +51,7 @@ export const productPages = [
     audience: '适合想从一句梗、一个人物或一段历史回查视频出处，并继续了解关联线索的观众。',
     applicationType: 'WebApplication',
     operatingSystem: 'Web',
+    isAccessibleForFree: true,
     faqs: [
       ['通辽宇宙知识库能查什么？', '可以从地图、人物、历史、组织、语录或视频入口回查内容，并沿关联线索继续探索。'],
       ['它和视频本身是什么关系？', '这是面向视频内容的资料回查与关联探索工具，不替代原始视频及其创作者的表达。'],
@@ -61,9 +65,114 @@ export const productPages = [
     audience: '适合经常在浏览器里切换多个任务，希望保留当前工作现场的人。',
     applicationType: 'SoftwareApplication',
     operatingSystem: 'Chrome',
+    isAccessibleForFree: true,
     faqs: [
       ['TabNest 解决什么问题？', '它将当前标签、阶段性书签、可重复启动的资料组合和长期入口分层安放，减少在多个任务间来回找资料。'],
       ['TabNest 的数据在哪里？', '产品按本地优先设计，资料说明中列出的标签、书签与会话信息均保存在浏览器本地。'],
+    ],
+  },
+  {
+    productName: '组局记 / Better Gathering',
+    path: '/products/better-gathering/',
+    title: '组局记｜熟人聚会协作小程序｜Hresh赫什',
+    description: '用微信小程序一起提名聚会方案、投票和认领分工，聚会后把照片与回忆留在一起。',
+    audience: '适合需要一起安排聚会、分配任务并分享现场照片的亲友。',
+    applicationType: 'MobileApplication',
+    operatingSystem: '微信',
+    faqs: [
+      ['怎么打开组局记？', '用微信扫描本页的小程序码，或在微信中搜索「组局记」。'],
+      ['聚会结束后还能做什么？', '参与者可以整理现场照片，查看回忆墙和月报。'],
+    ],
+  },
+  {
+    productName: '宠物照护助手',
+    path: '/products/pets-care-assistant/',
+    title: '宠物照护助手｜家庭养宠记录小程序｜Hresh赫什',
+    description: '记录宠物的饮食、健康、洗护和花费，和家人一起跟进照护待办。',
+    audience: '适合需要长期记录宠物情况、与家人分工照护的养宠家庭。',
+    applicationType: 'MobileApplication',
+    operatingSystem: '微信',
+    faqs: [
+      ['怎么打开宠物照护助手？', '用微信扫描本页的小程序码即可打开。'],
+      ['家人可以一起记录吗？', '支持多人共养，家人可以共同维护宠物的照护记录。'],
+    ],
+  },
+  {
+    productName: 'DevNook',
+    path: '/products/devnook/',
+    title: 'DevNook｜macOS 本地项目与开发服务管理器｜Hresh赫什',
+    description: '用 DevNook 在 Mac 上查找代码项目、启动前后端服务、查看日志和排查占用端口的进程。',
+    audience: '同时维护多个项目，经常要找启动命令、查端口的 Mac 开发者。',
+    applicationType: 'SoftwareApplication',
+    operatingSystem: 'macOS',
+    faqs: [
+      ['我的 Mac 应该下载哪个版本？', '在苹果菜单的「关于本机」里查看芯片。Apple 芯片选 Apple Silicon 安装包，Intel 处理器选 Intel 安装包。'],
+      ['可以先看看它是怎么用的吗？', '官网有实操短片，演示如何导入本地项目、管理服务，以及从占用的端口追到请求日志。'],
+    ],
+  },
+  {
+    productName: 'FrameLoom',
+    path: '/products/frame-loom/',
+    title: 'FrameLoom｜把文档做成视频的本地制作 Skill｜Hresh赫什',
+    description: '给 Coding Agent 一份讲稿或产品资料，用 FrameLoom 拆分镜、渲染预览并按时间码改片。页面提供样片和安装说明入口。',
+    audience: '手头已有文章、教程或产品材料，想把它做成讲解视频的创作者。',
+    applicationType: 'SoftwareApplication',
+    operatingSystem: '支持 Node.js 和 Remotion 的本地环境',
+    faqs: [
+      ['从哪里看成片效果？', '点「观看样片」，可以按用途浏览编辑讲解、机制图解和产品实演等视频风格。'],
+      ['看完预览后怎么改？', '记下要修改的时间码和画面，交给 Coding Agent 调整对应分镜，确认局部预览后再渲染整片。'],
+    ],
+  },
+  {
+    productName: 'Travel Planning',
+    path: '/products/travel-planning/',
+    title: 'Travel Planning｜把出行计划做成旅行手账｜Hresh赫什',
+    description: '在 Codex 中比较路线、整理每日安排与出处，生成可以分享或打印的旅行手账。查看武汉到宜昌的五日自驾示例和项目来源。',
+    audience: '需要和同行者一起比较路线、查看每日安排，或想打印一份行程随身携带的人。',
+    applicationType: 'SoftwareApplication',
+    operatingSystem: 'Codex 插件环境',
+    faqs: [
+      ['同行者如何查看行程？', '打开分享的手账网页即可阅读。宜昌示例里可以切换全程概览、每日安排和出发准备。'],
+      ['这个版本与上游有什么关系？', '这是 Hresh赫什基于 mater1996/travel-planning 持续开发的版本。本页分别提供当前仓库和上游项目入口。'],
+    ],
+  },
+  {
+    productName: '今日头条发稿工作台',
+    path: '/products/toutiao-ops/',
+    title: '今日头条发稿工作台｜Markdown 图文存稿与回查｜Hresh赫什',
+    description: '在 Mac 上预览 Markdown 图文，把稿件保存到指定头条号草稿箱，再打开核对正文、配图和封面。',
+    audience: '经常用 Markdown 准备头条长文，需要核对稿件排版或管理多个头条号的创作者。',
+    applicationType: 'SoftwareApplication',
+    operatingSystem: 'macOS',
+    faqs: [
+      ['可以先在本地预览吗？', '可以用 CLI 校验 Markdown，或导出离线 HTML 预览排版和配图。'],
+      ['存入头条草稿箱需要什么？', '需要本机运行 Ego Lite，并登录及绑定目标头条号。保存后可以重开同一篇草稿核对正文、配图和封面。'],
+    ],
+  },
+  {
+    productName: '中文母语编辑器',
+    path: '/products/chinese-native-editor/',
+    title: '中文母语编辑器｜按用途修改中文稿件的 Codex Skill｜Hresh赫什',
+    description: '用 Codex 编辑已有中文稿件，按旁白、文章或技术文档调整表达，并核对事实、观点和限制。',
+    audience: '手上已有一份中文初稿，希望改得更顺，同时保留本意和表达习惯的人。',
+    applicationType: 'SoftwareApplication',
+    operatingSystem: 'Codex Skill 环境',
+    faqs: [
+      ['交给它什么材料就能开始？', '提供原稿和用途即可。也可以补充目标读者、语气，以及必须保留的术语或表述。'],
+      ['可以只看修改建议吗？', '可以。你可以指定只诊断问题、查看局部修改对照，或复核已经改过的稿件。'],
+    ],
+  },
+  {
+    productName: '小红书与抖音图文封面',
+    path: '/products/xhs-cover/',
+    title: '小红书与抖音图文封面｜封面和正文图策划 Skill｜Hresh赫什',
+    description: '从教程、测评或经验稿出发，为小红书与抖音图文分别设计封面和正文图。页面附有可浏览的正文风格样张。',
+    audience: '已有选题或稿件，正在准备小红书或抖音图文的创作者。',
+    applicationType: 'SoftwareApplication',
+    operatingSystem: '支持 Skill 的创作环境',
+    faqs: [
+      ['可以只做封面吗？', '可以选择只做封面、只做正文图，或一起制作。'],
+      ['两平台的图文怎么准备？', '两边都使用竖版图文预设，并分别考虑标题、视觉主体和信息密度。正文图可以根据内容选步骤、清单或对比等布局。'],
     ],
   },
 ];
@@ -72,4 +181,19 @@ export const productPageByName = new Map(productPages.map((page) => [page.produc
 
 export function getProductPage(productName) {
   return productPageByName.get(productName);
+}
+
+export function getProductHref(product) {
+  return getProductPage(product.name)?.path || product.links?.[0]?.href;
+}
+
+const linkLabels = {
+  website: '访问网站',
+  store: '前往商店',
+  github: '查看源码',
+  article: '阅读介绍',
+};
+
+export function getProductLinkLabel(link) {
+  return link.label || linkLabels[link.type] || '访问入口';
 }

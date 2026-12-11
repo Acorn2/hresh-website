@@ -4,7 +4,7 @@ export function initializeSite() {
   if (hasInitialized) return undefined;
   // Fragments are one document and cannot have distinct SEO metadata. Forward
   // legacy links to the corresponding crawlable, canonical URL.
-  var legacyRoute = { '#home': '/', '#works': '/products/', '#system': '/workbench/' }[window.location.hash];
+  var legacyRoute = { '#home': '/', '#works': '/products/' }[window.location.hash];
   if (legacyRoute) {
     window.location.replace(legacyRoute);
     return undefined;
@@ -76,10 +76,8 @@ export function initializeSite() {
   /* ============================================
      TAB ROUTER (hash-based)
      ============================================ */
-  var TABS = ['home', 'works', 'system'];
+  var TABS = ['home', 'works'];
   var pillNav = document.getElementById('pillNav');
-  var canvasFrame = document.getElementById('canvasFrame');
-  var canvasLoaded = false;
   var lastNavY = 0;
   var navScrollPending = false;
   var navIdleTimer = null;
@@ -88,7 +86,6 @@ export function initializeSite() {
     var h = location.hash.replace('#', '');
     if (TABS.indexOf(h) >= 0) return h;
     if (location.pathname === '/products/' || location.pathname === '/products') return 'works';
-    if (location.pathname === '/workbench/' || location.pathname === '/workbench') return 'system';
     return 'home';
   }
 
@@ -106,19 +103,14 @@ export function initializeSite() {
       var itemTab = item.dataset.tab;
       if (!itemTab) {
         var path = new URL(item.getAttribute('href'), location.origin).pathname;
-        itemTab = path === '/products/' ? 'works' : path === '/workbench/' ? 'system' : 'home';
+        itemTab = path === '/products/' ? 'works' : 'home';
       }
       var active = itemTab === tab;
       item.classList.toggle('active', active);
       if (active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     });
-    if (tab === 'system' && !canvasLoaded) {
-      canvasFrame.src = canvasFrame.dataset.src;
-      canvasLoaded = true;
-    }
     pillNav.classList.remove('is-hidden');
-    pillNav.classList.toggle('is-app-hidden', tab === 'system');
     lastNavY = 0;
     // Force top: immediately and after layout settles (defeats scroll anchoring)
     window.scrollTo(0, 0);
@@ -180,6 +172,7 @@ export function initializeSite() {
      TERMINAL TYPING (first visit) / SKIP (return)
      ============================================ */
   var VISITED_KEY = 'hresh_visited';
+  var openDesktopDirectly = window.location.hash === '#desktop';
   var isReturnVisitor = false;
   try { isReturnVisitor = !!localStorage.getItem(VISITED_KEY); } catch (e) {}
 
@@ -226,7 +219,7 @@ export function initializeSite() {
     try { localStorage.setItem(VISITED_KEY, '1'); } catch (e) {}
   }
 
-  if (currentTab() !== 'home') {
+  if (openDesktopDirectly || currentTab() !== 'home') {
     terminalData.forEach(function(item) { renderLine(item).classList.add('visible'); });
     finishIntro();
   } else if (isReturnVisitor) {
@@ -310,17 +303,21 @@ export function initializeSite() {
     }, 500);
   }
 
+  function showDesktop() {
+    document.getElementById('heroSection').style.display = 'none';
+    document.getElementById('desktop').classList.add('entered');
+    applyScrollLock();
+    window.scrollTo(0, 0);
+    if (characterStory) characterStory.prime();
+  }
+
   function beginZoom() {
     var wrapper = document.getElementById('macbookWrapper');
     var screen = document.getElementById('macbookScreen');
     var terminal = document.getElementById('terminal');
     var overlay = document.getElementById('transitionOverlay');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.getElementById('heroSection').style.display = 'none';
-      document.getElementById('desktop').classList.add('entered');
-      applyScrollLock();
-      window.scrollTo(0, 0);
-      if (characterStory) characterStory.prime();
+      showDesktop();
       return;
     }
 
@@ -1400,6 +1397,10 @@ export function initializeSite() {
   });
 
   // Init
+  if (openDesktopDirectly && currentTab() === 'home') {
+    launched = true;
+    showDesktop();
+  }
   switchTab(currentTab());
 
   return function disposeSite() {

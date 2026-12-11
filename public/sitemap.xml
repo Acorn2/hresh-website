@@ -11,11 +11,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.hreshhao.com/workbench/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.hreshhao.com/products/nature-museum/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -37,6 +32,46 @@
   </url>
   <url>
     <loc>https://www.hreshhao.com/products/tabnest/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/better-gathering/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/pets-care-assistant/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/devnook/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/frame-loom/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/travel-planning/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/toutiao-ops/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/chinese-native-editor/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hreshhao.com/products/xhs-cover/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

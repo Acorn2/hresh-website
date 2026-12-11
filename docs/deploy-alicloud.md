@@ -7,11 +7,9 @@
 - 构建命令：`NODE_OPTIONS=--max-old-space-size=512 npm run build`
 - 构建产物：`/my/projects/hresh-website/dist/`
 - 主站入口：`dist/index.html`
-- 产品工作台入口：`dist/whiteboard.html`
-- `public/` 下的图片、音频、字体、模型和其他静态资源会原样复制到 `dist/`
+- 产品目录为 `dist/products/index.html`，独立产品介绍页位于 `dist/products/<slug>/index.html`。
+- `public/` 下的产品插图、小程序码、字体和其他静态资源会原样复制到 `dist/`
 - 已移除的私人页面和历史实验页面保存在本地 `archive/`，不会进入构建产物，也不应提交回仓库。
-- 首页通过 `/whiteboard.html` 加载产品工作台 iframe，因此 `whiteboard.html` 必须和 `index.html` 一起部署
-- 当前生产白板通过 Supabase 匿名登录、RLS 和 Realtime 共享数据；未配置 Supabase 或显式使用 `local` 模式时才回退到浏览器 `localStorage`
 - 页面字体已自托管在 `public/fonts/`（Latin 子集），中文使用系统字体栈；不依赖 Google Fonts 或其他第三方字体 CDN
 
 推荐架构：
@@ -98,7 +96,10 @@ NODE_OPTIONS=--max-old-space-size=512 npm run build
 
 ```bash
 test -f dist/index.html
-test -f dist/whiteboard.html
+test -f dist/products/index.html
+test -f dist/products/readcover/index.html
+test -f dist/products/better-gathering/index.html
+test -f dist/products/pets-care-assistant/index.html
 ```
 
 若 `npm ci` 报 lockfile 或 Node.js 版本错误，先统一服务器 Node.js 版本，不要直接删除 `package-lock.json`。
@@ -123,12 +124,6 @@ server {
     root /my/projects/hresh-website/dist;
     index index.html;
 
-    # 多入口静态站点：白板必须作为真实文件直接返回，不能回退成首页。
-    location = /whiteboard.html {
-        try_files $uri =404;
-        expires -1;
-    }
-
     location / {
         try_files $uri $uri/ /index.html;
     }
@@ -140,11 +135,11 @@ server {
       add_header Cache-Control "public, max-age=604800" always;
     }
 
-    # 基础安全响应头；Supabase REST 和 Realtime WebSocket 由浏览器直连。
+    # 站点从同源加载页面和资源。
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https://nfadcwmzchtbmizyllbd.supabase.co wss://nfadcwmzchtbmizyllbd.supabase.co" always;
+    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self'" always;
 
     gzip on;
     gzip_vary on;
@@ -191,25 +186,17 @@ sudo systemctl reload nginx
 先在服务器本机检查响应：
 
 ```bash
-curl -I https://hreshhao.com/
-curl -I https://hreshhao.com/whiteboard.html
-curl -s https://hreshhao.com/whiteboard.html | grep -E 'whiteboard-root|assets/whiteboard-'
+curl -fsSL https://www.hreshhao.com/ | grep -F 'id="root"'
+curl -fsSL https://www.hreshhao.com/products/ | grep -F '<h1>独立产品作品集</h1>'
+curl -fsSL 'https://www.hreshhao.com/products/readcover?utm_source=share' | grep -F '<h1>ReadCover / 阅读掩护</h1>'
 ```
 
-然后在浏览器检查以下路径：
+在桌面和手机浏览器各走一遍以下路径。
 
-1. `https://hreshhao.com/` 能打开首页。
-2. 首页的“产品工作台”能正常加载，不出现 iframe 空白。
-3. `https://hreshhao.com/whiteboard.html` 可以直接打开。
-4. 作品集图片、头像、音频、字体和 3D 模型没有 404。
-5. 移动端和桌面端各刷新一次，确认没有资源路径大小写问题。
-6. 浏览器开发者工具的 Console 和 Network 中没有阻断页面使用的错误。
-
-如果首页能打开但白板空白，优先检查：
-
-- `dist/whiteboard.html` 是否存在；
-- Nginx 是否把 `/whiteboard.html` 错误回退成了首页；
-- 浏览器 Network 中 `/src/whiteboard/main.jsx` 是否仍被请求。生产环境不应直接请求 `/src/`，应请求 `/assets/` 下的构建文件。
+1. 从首页进入产品目录，确认能看到作品介绍和未上线状态。
+2. 从目录打开 ReadCover，展开 FAQ，再用带分享参数的地址刷新。
+3. 从首页作品索引和产品目录分别打开「组局记」和「宠物照护助手」，确认显示对应的小程序码。
+4. 查看浏览器 Network，确认头像、封面、字体和两个小程序码均能加载。
 
 ## 6. 配置 HTTPS
 
@@ -280,37 +267,7 @@ sudo systemctl reload nginx
 
 不要在用户未确认前执行 `rsync --delete` 指向当前线上目录；它会删除目标目录中本地没有的文件。更稳妥的做法是保留最近几个 release，出现问题时把 `root` 切回上一版。
 
-## 8. 当前白板的可选 Supabase 模式
-
-代码中的 `src/whiteboard/data.js` 会从 Vite 环境变量读取配置，默认仍是本地模式：
-
-```js
-MODE: import.meta.env.VITE_WHITEBOARD_MODE || 'local'
-SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL || ''
-SUPABASE_KEY: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY || ''
-```
-
-如果要启用共享白板，在项目根目录创建 `.env.local`：
-
-```env
-VITE_WHITEBOARD_MODE=supabase
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-```
-
-旧版控制台如果只有 anon key，可以改用 `VITE_SUPABASE_ANON_KEY`。`.env.local` 已被 Git 忽略，不要把真实值写进源码、`public/` 或文档。
-
-需要完成：
-
-- 创建 Supabase 项目；
-- 建立 `wb_cards`、`wb_strokes`、`wb_votes`、`wb_admins` 表及 RLS 策略；
-- 配置匿名登录；
-- 在本地 `.env.local` 和服务器构建环境中配置 Supabase URL 与 publishable/anon key；
-- 验证匿名访客、管理员、投票、实时同步和断网回退。
-
-Supabase `anon key` 可以按其设计用于前端，但 service-role key、数据库密码和其他服务端密钥绝不能放入前端代码或 `public/`。在未完成 RLS 审核前，不要切换到共享模式。
-
-## 9. 常见问题
+## 8. 常见问题
 
 ### 页面 403 或 404
 
@@ -325,9 +282,9 @@ sudo nginx -T | sed -n '/server_name hreshhao.com/,/^[[:space:]]*}/p'
 
 本项目使用以 `/` 开头的绝对资源路径。应从域名根路径部署，不要把站点直接挂在 `/hresh/` 子目录下，除非同时修改 Vite 的 `base` 和代码中的资源路径。
 
-### 直接访问 `/whiteboard.html` 被返回首页
+### 产品链接打开后显示首页
 
-确认 `dist/whiteboard.html` 存在，并让 Nginx 先尝试 `$uri`，再进行 `/index.html` fallback。不要把所有请求无条件 rewrite 到首页。
+检查对应的 `dist/products/<slug>/index.html` 是否存在，以及 Nginx 是否先匹配静态目录。用产品页的标题或 H1 验收响应内容，首页回退也可能返回 HTTP 200。
 
 ### 修改后浏览器仍显示旧页面
 
@@ -337,7 +294,7 @@ sudo nginx -T | sed -n '/server_name hreshhao.com/,/^[[:space:]]*}/p'
 
 检查 DNS 是否已生效、域名是否解析到当前 ECS、`80` 端口是否放行，以及 Nginx 是否能直接响应 ACME 验证请求。
 
-## 10. 部署前清单
+## 9. 部署前清单
 
 - [ ] ECS 公网 IP 已确认
 - [ ] 项目目录为 `/my/projects/hresh-website`
@@ -346,11 +303,11 @@ sudo nginx -T | sed -n '/server_name hreshhao.com/,/^[[:space:]]*}/p'
 - [ ] 服务器 Node.js 版本与本地兼容
 - [ ] `npm ci` 成功
 - [ ] `NODE_OPTIONS=--max-old-space-size=512 npm run build` 成功
-- [ ] `dist/index.html` 和 `dist/whiteboard.html` 存在
+- [ ] 首页、产品目录和独立产品介绍页均已生成
 - [ ] Nginx `root` 指向 `/my/projects/hresh-website/dist`
 - [ ] `hreshhao.com` 和 `www.hreshhao.com` 的 DNS 已配置
 - [ ] `nginx -t` 通过
-- [ ] 首页、白板和作品集静态资源已检查
+- [ ] 首页、目录、产品分享链接和小程序码已检查
 - [ ] HTTPS 已配置并验证
 - [ ] 已保留上一版产物，能够回滚
-- [ ] 未把密码、Token、证书私钥或 service-role key 放入仓库
+- [ ] 未把密码、Token或证书私钥 放入仓库
