@@ -6,7 +6,7 @@
     <meta name="description" content="在 Mac 上预览 Markdown 图文，把稿件保存到指定头条号草稿箱，再打开核对正文、配图和封面。" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#101115" />
+    <meta name="theme-color" content="#090d12" />
     <link rel="canonical" href="https://www.hreshhao.com/products/toutiao-ops/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.hreshhao.com/products/toutiao-ops/" />
     <meta property="og:type" content="website" />
@@ -25,15 +25,13 @@
     <title>今日头条发稿工作台｜Markdown 图文存稿与回查｜Hresh赫什</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/">Hresh<span>赫什</span></a>
-      <nav aria-label="主要导航"><a href="/">首页</a><a href="/products/">产品</a></nav>
-    </header>
+    <header class="site-masthead"><div class="masthead-inner"><a class="site-wordmark" href="/" aria-label="Hresh赫什，返回首页"><i aria-hidden="true"></i>Hresh<span>赫什</span></a><nav aria-label="主导航"><a href="/products/" aria-current="location">作品</a><a href="/manuscripts/">产品拆解</a><a href="/#journal">构建记录</a></nav><a target="_blank" rel="noopener" class="source-link" href="https://github.com/Acorn2">GitHub ↗</a></div></header>
     <main>
-      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">产品</a><span>/</span><span aria-current="page">今日头条发稿工作台</span></nav>
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">作品集</a><span>/</span><span aria-current="page">今日头条发稿工作台</span></nav>
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">创作 Skill · 今日头条存稿</p>
@@ -41,8 +39,9 @@
           <p class="lede">在 Mac 上预览 Markdown 图文稿，选定头条号后存入草稿箱，再打开草稿核对正文、配图和封面。写作工具也能通过 CLI 交稿，按任务编号回查状态。本版本基于 mf-yang/toutiao-ops 开发。</p>
           <p class="audience"><strong>适合谁：</strong>经常用 Markdown 准备头条长文，需要核对稿件排版或管理多个头条号的创作者。</p>
           <div class="actions"><a class="button button-secondary" href="https://github.com/Acorn2/toutiao-ops" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/Acorn2/toutiao-ops/blob/main/docs/ARTICLE_PUBLISHER_V1.md" target="_blank" rel="noreferrer">查看本地预览说明 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/mf-yang/toutiao-ops" target="_blank" rel="noreferrer">查看上游项目 <span aria-hidden="true">↗</span></a></div>
+          <a class="read-manuscript" href="/manuscripts/#toutiao-ops">看这件作品的拆解 →</a>
         </div>
-        <figure class="hero-cover-full"><picture><source type="image/webp" srcset="/works/portfolio/optimized/toutiao-ops-cover-960.webp" /><img src="/works/portfolio/toutiao-ops-cover.png" alt="今日头条发稿工作台 功能插图" width="1200" height="675" fetchpriority="high" /></picture><figcaption>从 Markdown 预览到草稿回查</figcaption></figure>
+        <figure class="hero-cover-full"><picture style="--cover-transition: cover-toutiao-ops"><source type="image/webp" srcset="/works/portfolio/optimized/toutiao-ops-cover-960.webp" /><img src="/works/portfolio/toutiao-ops-cover.png" alt="今日头条发稿工作台 功能插图" width="1200" height="675" fetchpriority="high" /></picture><figcaption>从 Markdown 预览到草稿回查</figcaption></figure>
       </section>
       <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2><ul class="capabilities"><li>本地校验与排版预览</li><li>向指定账号存草稿</li><li>重开草稿核对图文与封面</li></ul></section>
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2><details><summary>可以先在本地预览吗？</summary><p>可以用 CLI 校验 Markdown，或导出离线 HTML 预览排版和配图。</p></details><details><summary>存入头条草稿箱需要什么？</summary><p>需要本机运行 Ego Lite，并登录及绑定目标头条号。保存后可以重开同一篇草稿核对正文、配图和封面。</p></details></section>

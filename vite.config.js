@@ -1,9 +1,13 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
-import { productPages } from './src/seo/productPages.js';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import SiteHeader from './src/components/SiteHeader.js';
+import { sections } from './src/seo/portfolioDirectory.js';
+import { getProductHref, productPages } from './src/seo/productPages.js';
 
 function staticDirectoryIndex() {
-  const directories = new Set(['/products/', ...productPages.map((page) => page.path)]);
+  const directories = new Set(['/manuscripts/', '/products/', ...productPages.map((page) => page.path)]);
   function serveDirectoryIndex(server) {
     server.middlewares.use((request, _response, next) => {
       const url = request.url;
@@ -28,11 +32,40 @@ export default defineConfig({
   server: {
     port: 5171,
   },
-  plugins: [staticDirectoryIndex()],
+  plugins: [
+    staticDirectoryIndex(),
+    {
+      name: 'static-home-portfolio',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          if (!html.includes('<!-- site masthead -->')) return html;
+          const products = sections.flatMap(group => group.products);
+          const featured = [...html.matchAll(/<a class="feature" href="([^"]+)"/g)].map(([, path]) => {
+            const product = products.find(item => getProductHref(item) === path);
+            if (!product) throw new Error(`Unknown featured product: ${path}`);
+            return product;
+          });
+          const items = featured.map((product, index) => {
+            const href = getProductHref(product);
+            return {
+              '@type': 'ListItem', position: index + 1, name: product.name,
+              url: href && new URL(href, 'https://www.hreshhao.com').href,
+            };
+          });
+          return html.replace('<!-- site masthead -->', () => renderToStaticMarkup(createElement(SiteHeader, { section: 'home' })))
+            .replaceAll('__PRODUCT_COUNT__', String(products.length))
+            .replace('__FEATURE_COUNT__', String(items.length))
+            .replace('__ITEM_LIST__', () => JSON.stringify(items).replaceAll('<', '\\u003c'));
+        },
+      },
+    },
+  ],
   build: {
     rollupOptions: {
       input: {
         main: resolve(process.cwd(), 'index.html'),
+        desktop: resolve(process.cwd(), 'desktop/index.html'),
       },
     },
   },

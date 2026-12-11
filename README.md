@@ -1,6 +1,6 @@
 # Hresh赫什个人网站
 
-这是 Hresh赫什的个人产品网站：用 AI 把想法做成产品。网站以桌面系统为视觉语言，集中展示独立产品与公开构建过程。
+这是 Hresh赫什的个人产品网站：用 AI 把想法做成产品。首页从作者和三件可体验的作品开始，接着是构建记录、另外三件作品与公开账号。访客可以直接进入完整目录或产品拆解。
 
 ## Development
 
@@ -17,13 +17,14 @@ npm run build
 
 ## Project Structure
 
-- `src/App.jsx`: React application entry and lifecycle boundary.
-- `src/components/HomePage.jsx`: 首页与产品作品集视图。
-- `src/components/homeData.js`: 桌面入口、产品工作流和产品组合数据。
-- `src/styles/site.css`: Homepage styles and animation definitions.
-- `src/lib/siteController.js`: Homepage interaction controller: tabs, terminal launch, desktop windows, pointer interactions, and exit loop.
+- `index.html`、`src/homeMotion.js`、`public/studio.css` 与 `public/product-showcase.css`：个人首页、响应式布局和首屏可切换的产品体验。通辽宇宙的地球用知识库地图纹理实时投影，同一组视角参数定位科摩罗和连线端点。收链与 DevNook 使用真实产品界面做分层动效。原生滚动把地球送入通辽宇宙的记录，把网页存进收链的收件箱，并沿 DevNook 的端口与进程追到服务日志。作品区用滚动位置驱动蝴蝶标本翻面、ReadCover 翻页和组局记照片入册。路径和进度计算在 `src/lib/sectionTransitions.js`。
+- `src/components/homeData.js` 与 `src/seo/portfolioDirectory.js`：产品信息和目录生成。
+- `src/components/SiteHeader.js` 与 `public/site-shell.css`：站点导航与视觉基础。
+- `src/seo/manuscripts.js` 与 `public/manuscripts/`：产品拆解与互动演示。
+- `public/catalogue-preview.js`：宽屏目录随选预览。
+- `desktop/index.html`：原桌面地址返回首页。
 - `src/seo/productPages.js`: 独立产品页的 SEO 元数据与 FAQ 配置。
-- `scripts/generate-product-pages.mjs`: 构建前自动生成 `public/products/**/index.html` 静态产品页。
+- `scripts/generate-product-pages.mjs`: 构建前生成静态产品页、作品目录和手稿目录。
 - `public/`: 当前首页、作品集、独立产品页和 Skills 使用的静态资源。
 
 ## Updating The Homepage

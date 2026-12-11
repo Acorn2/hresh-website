@@ -187,7 +187,7 @@ sudo systemctl reload nginx
 
 ```bash
 curl -fsSL https://www.hreshhao.com/ | grep -F 'id="root"'
-curl -fsSL https://www.hreshhao.com/products/ | grep -F '<h1>独立产品作品集</h1>'
+curl -fsSL https://www.hreshhao.com/products/ | grep -F '<h1>作品集</h1>'
 curl -fsSL 'https://www.hreshhao.com/products/readcover?utm_source=share' | grep -F '<h1>ReadCover / 阅读掩护</h1>'
 ```
 
@@ -195,7 +195,7 @@ curl -fsSL 'https://www.hreshhao.com/products/readcover?utm_source=share' | grep
 
 1. 从首页进入产品目录，确认能看到作品介绍和未上线状态。
 2. 从目录打开 ReadCover，展开 FAQ，再用带分享参数的地址刷新。
-3. 从首页作品索引和产品目录分别打开「组局记」和「宠物照护助手」，确认显示对应的小程序码。
+3. 从产品目录分别打开「组局记」和「宠物照护助手」，确认显示对应的小程序码。
 4. 查看浏览器 Network，确认头像、封面、字体和两个小程序码均能加载。
 
 ## 6. 配置 HTTPS

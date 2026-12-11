@@ -1,3 +1,4 @@
+import SiteHeader from './SiteHeader';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -66,7 +67,6 @@ function DesktopIcon({ icon }) {
       data-summary={icon.summary}
       data-action-label={icon.actionLabel}
       aria-label={`打开${icon.label}`}
-      style={icon.style}
     >
       <div className={icon.artClassName} data-ext={icon.extension}>
         {icon.kind && <IconGlyph kind={icon.kind} />}
@@ -285,13 +285,12 @@ function HomeTab() {
       </section>
 
       <div className="desktop" id="desktop">
-        <div className="desktop-menubar"><span className="mb-logo">Hresh OS</span><span className="mb-item">About</span><span className="mb-item">Values</span><span className="mb-item">Now</span><span className="mb-clock" id="mbClock">--:--</span></div>
         <div className="desktop-surface" id="desktopSurface">
           <div className="desktop-intro">
-            <p className="desktop-eyebrow">INDEPENDENT DEVELOPER / AI BUILDER</p>
+            <p className="desktop-eyebrow"><span>Hresh OS</span><time id="mbClock">--:--</time></p>
             <p className="desktop-name" aria-hidden="true">Hresh<span>赫什</span><span className="identity-dot">.</span></p>
             <p className="desktop-tagline">用 AI 把想法做成产品。</p>
-            <a className="desktop-works-link" href="/products/">探索我的作品 <span aria-hidden="true">↗</span></a>
+            <a className="desktop-works-link" href="/products/">查看作品集 <span aria-hidden="true">→</span></a>
           </div>
           {wallpaperStars.map((style, index) => <span key={`star-${index}`} className={`wp-star wp-star-${wallpaperStarVariants[index % wallpaperStarVariants.length]}`} style={style} aria-hidden="true" />)}
           {orderedEntryStars.map(({ style, index }) => {
@@ -334,40 +333,30 @@ function HomeTab() {
             <span className="story-spark spark-two">✦</span>
             <span className="story-heart">♥</span>
           </div>
-          <div className="desktop-icons">{desktopIcons.map((icon) => <DesktopIcon key={icon.label} icon={icon} />)}</div>
+          <div className="desktop-icons">
+            <div className="desktop-apps">{desktopIcons.filter(icon => icon.image).map(icon => <DesktopIcon key={icon.label} icon={icon} />)}</div>
+            <details className="desktop-shortcuts">
+              <summary>更多桌面入口</summary>
+              <div className="desktop-apps">{desktopIcons.filter(icon => !icon.image).map(icon => <DesktopIcon key={icon.label} icon={icon} />)}</div>
+            </details>
+          </div>
           <WindowTemplates />
         </div>
       </div>
 
-      <section className="exit-section" id="exitSection">
-        <div className="exit-sticky" id="exitSticky">
-          <div className="exit-canvas-content" id="exitCanvasContent" style={{ display: 'none' }}></div>
-          <div className="exit-macbook-wrapper" id="exitMacbook" style={{ opacity: 1 }}>
-            <div className="exit-bezel" id="exitBezel"><div className="exit-notch"></div><div className="exit-screen" id="exitScreen"><div className="goodbye-screen" id="goodbyeScreen">
-              <div className="goodbye-titlebar"><span className="terminal-dot red"></span><span className="terminal-dot yellow"></span><span className="terminal-dot green"></span><span className="goodbye-title-text">hresh@workbench ~ zsh</span></div>
-              <div className="goodbye-body"><div className="goodbye-terminal">
-                <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">echo "see you"</span></div><div className="gt-line gt-output">See you next time.</div><div className="gt-line">&nbsp;</div>
-                <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">cat contact.md</span></div><div className="gt-line gt-output">📦 <a href="/products/">查看产品作品集</a></div><div className="gt-line">&nbsp;</div>
-                <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">fortune</span></div><div className="gt-line gt-dim">“想要和得到，中间还有两个字，那就是要做到。你只有做到，才能得到。”</div><div className="gt-line">&nbsp;</div>
-                <div className="gt-line"><span className="gt-prompt">$ </span><span className="gt-cmd">exit</span></div><div className="gt-line gt-output"><span className="gt-gold">[Process completed]</span></div>
-              </div></div>
-              <div className="goodbye-footer">
-                <span>© 2026 Hresh赫什 · Built with AI &amp; attitude</span>
-                <span aria-hidden="true"> · </span>
-                <a href="https://github.com/esthersjw/esther-design-system" target="_blank" rel="noreferrer noopener">
-                  参考 Esther Design System，已二次开发 ↗
-                </a>
-                <span aria-hidden="true"> · </span>
-                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer noopener">
-                  CC BY-NC-SA 4.0 ↗
-                </a>
-              </div>
-            </div></div></div>
-            <div className="exit-hinge"></div><div className="exit-base"></div><div className="exit-shadow"></div>
+      <footer className="desk-footer">
+        <div className="desk-footer-inner">
+          <div className="farewell-panel">
+            <div className="farewell-command"><code><span>$</span> echo "see you"</code><p>See you next time.</p></div>
+            <nav aria-label="页尾导航"><a href="/products/">查看作品集 →</a><a href="/desktop/#desktop">返回桌面 ↑</a></nav>
+          </div>
+          <div className="footer-credits">
+            <span>© 2026 Hresh赫什 · Built with AI &amp; attitude</span>
+            <a href="https://github.com/esthersjw/esther-design-system" target="_blank" rel="noreferrer noopener">参考 Esther Design System，已二次开发 ↗</a>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer noopener">CC BY-NC-SA 4.0 ↗</a>
           </div>
         </div>
-        <div className="back-to-top"><a href="#" id="backToTopLink"><span className="back-arrow">↑</span>回到开始 · Back to Start</a></div>
-      </section>
+      </footer>
       {selectedStarProduct && <ProductDossier product={selectedStarProduct.product} index={selectedStarProduct.index} onClose={closeStarProduct} restoreFocus={starRestoreFocus} />}
     </main>
   );
@@ -524,7 +513,7 @@ export default function HomePage() {
   return (
     <>
       <div className="transition-overlay" id="transitionOverlay"></div>
-      <nav className="pill-nav hidden-during-intro" id="pillNav"><a href="/" className="active" aria-current="page"><span className="pill-num">01</span>主页</a><a href="/products/"><span className="pill-num">02</span>产品</a></nav>
+      <SiteHeader section="desktop" dark />
       <HomeTab />
       <WorksTab />
     </>

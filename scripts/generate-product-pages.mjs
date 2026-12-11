@@ -1,3 +1,9 @@
+import { manuscriptHref } from '../src/seo/manuscripts.js';
+import { renderManuscriptIndex } from '../src/seo/manuscriptIndex.js';
+import { sections, directorySections, directoryNav, escapeHtml, optimizedWebp } from '../src/seo/portfolioDirectory.js';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import SiteHeader from '../src/components/SiteHeader.js';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { portfolioProducts } from '../src/components/homeData.js';
@@ -6,15 +12,6 @@ import { getProductHref, getProductLinkLabel, productPages } from '../src/seo/pr
 const siteUrl = 'https://www.hreshhao.com';
 const outputRoot = resolve(process.cwd(), 'public', 'products');
 const productByName = new Map(portfolioProducts.map((product) => [product.name, product]));
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
-}
 
 function escapeJson(value) {
   return JSON.stringify(value).replaceAll('<', '\\u003c');
@@ -28,62 +25,11 @@ function primaryLink(product) {
   return product.links?.[0]?.href;
 }
 
-function optimizedWebp(path, width = 960) {
-  if (path.startsWith('/works/portfolio/')) {
-    return path.replace('/works/portfolio/', '/works/portfolio/optimized/').replace(/\.png$/, `-${width}.webp`);
-  }
-  return path.replace('/works/', '/works/optimized/').replace(/\.png$/, '.webp');
-}
-
-function renderDirectoryItem(product) {
-  const href = getProductHref(product);
-  const internal = href?.startsWith('/');
-  const status = product.status === '产品作品' ? '' : product.status;
-  const rowContent = `<picture><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="" width="96" height="54" loading="lazy" /></picture>
-              <span class="directory-item-copy">
-                <strong>${escapeHtml(product.name)}</strong>
-                <span class="directory-item-meta">${escapeHtml(product.category)}</span>
-                ${status ? `<span class="directory-item-status">${escapeHtml(status)}</span>` : ''}
-              </span>`;
-  if (internal) {
-    return `<li><a class="directory-item" href="${escapeHtml(href)}">${rowContent}
-              <span class="directory-item-arrow" aria-hidden="true">→</span>
-            </a></li>`;
-  }
-
-  const link = product.links?.[0];
-  return `<li><details>
-            <summary class="directory-item">${rowContent}
-              <span class="directory-item-arrow" aria-hidden="true"></span>
-            </summary>
-            <div class="directory-item-detail">
-              <p>${escapeHtml(product.description)}</p>
-              ${href && link ? `<a href="${escapeHtml(href)}" target="_blank" rel="noreferrer">${escapeHtml(getProductLinkLabel(link))} <span aria-hidden="true">↗</span></a>` : ''}
-            </div>
-          </details></li>`;
-}
-
 function renderProductsIndexPage() {
   const canonical = pageUrl('/products/');
   const title = '产品作品集｜Hresh赫什';
   const description = '浏览 Hresh赫什的独立产品与公开开发项目，包括网页应用、移动工具、桌面软件和 AI 创作与旅行插件。';
   const image = `${siteUrl}/optimized/hresh-avatar-256.png`;
-
-  const groups = [
-    { id: 'tools', label: '效率与开发' },
-    { id: 'creation', label: '内容创作' },
-    { id: 'explore', label: '生活与探索' },
-  ].map((group) => ({
-    ...group,
-    products: portfolioProducts.filter((product) => product.directoryGroup === group.id),
-  }));
-  const listedProducts = new Set(groups.flatMap((group) => group.products));
-  groups.push({
-    id: 'other',
-    label: '其他作品',
-    products: portfolioProducts.filter((product) => !listedProducts.has(product)),
-  });
-  const sections = groups.filter((group) => group.products.length);
 
   const itemListElements = sections.flatMap((group) => group.products).map((product, index) => {
     const href = getProductHref(product);
@@ -125,14 +71,6 @@ function renderProductsIndexPage() {
     ],
   };
 
-  const directoryNav = sections.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('');
-  const directorySections = sections.map(({ id, label, products }) => `        <section class="directory-group" id="${id}" tabindex="-1" aria-labelledby="${id}-heading">
-          <h2 id="${id}-heading">${label} <span>${products.length} 项</span></h2>
-          <ul class="directory-list" role="list">
-            ${products.map(renderDirectoryItem).join('\n            ')}
-          </ul>
-        </section>`).join('\n');
-
   return `<!doctype html>
 <html lang="zh-CN">
   <head>
@@ -141,7 +79,7 @@ function renderProductsIndexPage() {
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#101115" />
+    <meta name="theme-color" content="#090d12" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -157,19 +95,18 @@ function renderProductsIndexPage() {
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${image}" />
     <script type="application/ld+json">${escapeJson(structuredData)}</script>
+    <script type="module" src="/catalogue-preview.js"></script>
     <title>${escapeHtml(title)}</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
   <body>
-    <header class="site-header directory-topbar">
-      <span class="brand">Hresh<span>赫什</span></span>
-      <a class="directory-back" href="/#desktop"><span aria-hidden="true">←</span> 返回星空桌面</a>
-    </header>
+    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'directory' }))}
     <main>
       <header class="directory-header">
-        <h1>独立产品作品集</h1>
+        <h1>作品集</h1>
         <p>${portfolioProducts.length} 个作品</p>
       </header>
       <nav class="directory-nav" aria-label="按用途浏览">${directoryNav}</nav>
@@ -237,7 +174,7 @@ function renderProductPage(page, product) {
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#101115" />
+    <meta name="theme-color" content="#090d12" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -256,15 +193,13 @@ function renderProductPage(page, product) {
     <title>${escapeHtml(page.title)}</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/">Hresh<span>赫什</span></a>
-      <nav aria-label="主要导航"><a href="/">首页</a><a href="/products/">产品</a></nav>
-    </header>
+    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'product' }))}
     <main>
-      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">产品</a><span>/</span><span aria-current="page">${escapeHtml(product.name)}</span></nav>
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">作品集</a><span>/</span><span aria-current="page">${escapeHtml(product.name)}</span></nav>
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">${escapeHtml(product.category)}</p>
@@ -272,8 +207,9 @@ function renderProductPage(page, product) {
           <p class="lede">${escapeHtml(product.description)}</p>
           <p class="audience"><strong>适合谁：</strong>${escapeHtml(page.audience)}</p>
           ${links ? `<div class="actions">${links}</div>` : ''}${qr}
+          ${manuscriptHref(product) ? `<a class="read-manuscript" href="${escapeHtml(manuscriptHref(product))}">看这件作品的拆解 →</a>` : ''}
         </div>
-        <figure${product.creativeSkill ? ' class="hero-cover-full"' : ''}><picture><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 功能插图`)}" width="1200" height="675" fetchpriority="high" /></picture><figcaption>${escapeHtml(product.visualCaption || product.category)}</figcaption></figure>
+        <figure${product.creativeSkill ? ' class="hero-cover-full"' : ''}><picture style="--cover-transition: cover-${escapeHtml(page.path.split('/')[2])}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 功能插图`)}" width="1200" height="675" fetchpriority="high" /></picture><figcaption>${escapeHtml(product.visualCaption || product.category)}</figcaption></figure>
       </section>
       <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2><ul class="capabilities">${capabilities}</ul></section>
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>
@@ -296,6 +232,7 @@ const items = productPages.map((page) => {
 await mkdir(outputRoot, { recursive: true });
 await Promise.all([
   writeFile(resolve(outputRoot, 'index.html'), renderProductsIndexPage()),
+  writeFile(resolve('public/manuscripts/index.html'), renderManuscriptIndex()),
   ...items.map(async ({ page, product }) => {
     const directory = resolve(process.cwd(), 'public', page.path.replace(/^\//, ''));
     await mkdir(directory, { recursive: true });

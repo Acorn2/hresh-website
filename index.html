@@ -6,7 +6,7 @@
     <meta name="description" content="Hresh赫什的个人产品网站：用 AI 把想法做成产品，持续分享 AI 开发、独立产品、效率工具与产品冷启动。" />
     <meta name="author" content="Hresh赫什" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="theme-color" content="#08090C" />
+    <meta name="theme-color" content="#090d12" />
     <link rel="canonical" href="https://www.hreshhao.com/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.hreshhao.com/" />
     <link rel="alternate" hreflang="x-default" href="https://www.hreshhao.com/" />
@@ -62,42 +62,165 @@
             "name": "Hresh赫什｜用 AI 把想法做成产品",
             "isPartOf": { "@id": "https://www.hreshhao.com/#website" },
             "about": { "@id": "https://www.hreshhao.com/#hresh" },
-            "mainEntity": { "@id": "https://www.hreshhao.com/#product-list" },
+            "mainEntity": { "@id": "https://www.hreshhao.com/#hresh" },
             "inLanguage": "zh-CN"
           },
           {
             "@type": "ItemList",
             "@id": "https://www.hreshhao.com/#product-list",
-            "name": "Hresh赫什独立产品作品集",
-            "url": "https://www.hreshhao.com/products/",
+            "name": "再逛几件作品",
+            "url": "https://www.hreshhao.com/#selected",
             "itemListOrder": "https://schema.org/ItemListOrderAscending",
-            "numberOfItems": 13,
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "儿童 3D 自然博物馆", "url": "https://naturemuseum.top" },
-              { "@type": "ListItem", "position": 2, "name": "收链 / LinkBox", "url": "https://apps.apple.com/cn/app/%E6%94%B6%E9%93%BE-%E7%BD%91%E5%9D%80%E6%94%B6%E7%BA%B3/id6770172058" },
-              { "@type": "ListItem", "position": 3, "name": "ReadCover / 阅读掩护", "url": "https://www.readcover.cn" },
-              { "@type": "ListItem", "position": 4, "name": "通辽宇宙知识库", "url": "https://www.tongliaouniverse.cn" },
-              { "@type": "ListItem", "position": 5, "name": "亲友记 / KinKeep", "url": "https://apps.apple.com/us/app/kinkeep-contact-reminder/id6767982105" },
-              { "@type": "ListItem", "position": 6, "name": "TabNest", "url": "https://www.hreshhao.org/tabnest/" },
-              { "@type": "ListItem", "position": 7, "name": "云上花火 / 云烟花", "url": "https://www.yunyanhua.top" },
-              { "@type": "ListItem", "position": 8, "name": "DevNook", "url": "https://www.hreshhao.com/products/devnook/" },
-              { "@type": "ListItem", "position": 9, "name": "FrameLoom", "url": "https://www.hreshhao.com/products/frame-loom/" },
-              { "@type": "ListItem", "position": 10, "name": "Travel Planning", "url": "https://www.hreshhao.com/products/travel-planning/" },
-              { "@type": "ListItem", "position": 11, "name": "今日头条发稿工作台", "url": "https://www.hreshhao.com/products/toutiao-ops/" },
-              { "@type": "ListItem", "position": 12, "name": "中文母语编辑器", "url": "https://www.hreshhao.com/products/chinese-native-editor/" },
-              { "@type": "ListItem", "position": 13, "name": "小红书与抖音图文封面", "url": "https://www.hreshhao.com/products/xhs-cover/" }
-            ]
+            "numberOfItems": __FEATURE_COUNT__,
+            "itemListElement": __ITEM_LIST__
           }
         ]
       }
     </script>
     <title>Hresh赫什｜独立开发者 · 用 AI 把想法做成产品</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/site-shell.css" />
+    <link rel="stylesheet" href="/studio.css">
+    <link rel="stylesheet" href="/product-showcase.css">
+    <script type="module" src="/src/homeMotion.js"></script>
+    <script>
+      function resolveLegacyHome() {
+        const target = { '#desktop': '/', '#portfolio': '/products/', '#works': '/products/', '#home': '/' }[location.hash];
+        if (target) location.replace(target);
+      }
+      resolveLegacyHome();
+      window.addEventListener('hashchange', resolveLegacyHome);
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- site masthead -->
+    <main>
+      <section class="intro frame" aria-labelledby="name">
+        <div class="intro-copy">
+          <p class="identity"><i aria-hidden="true"></i> INDEPENDENT DEVELOPER</p>
+          <h1 id="name">Hresh<span>.</span><small>赫什</small></h1>
+          <h2>用 AI，把想法做成产品。</h2>
+          <p class="intro-text">我是赫什，独立开发者。我做自己会用的工具，也把喜欢的视频、故事和知识，做成可以探索的网站。</p>
+          <div class="intro-actions"><a class="primary-action" href="/products/">浏览全部 __PRODUCT_COUNT__ 件作品 <span>→</span></a><a class="text-action" href="#journal">读构建记录 <span>↗</span></a></div>
+        </div>
+        <fieldset class="product-showcase">
+          <legend class="visually-hidden">选择要体验的产品</legend>
+          <input class="visually-hidden" type="radio" name="featured-product" id="pick-atlas" checked>
+          <label for="pick-atlas">通辽宇宙</label>
+          <input class="visually-hidden" type="radio" name="featured-product" id="pick-links">
+          <label for="pick-links">LinkBox</label>
+          <input class="visually-hidden" type="radio" name="featured-product" id="pick-ports">
+          <label for="pick-ports">DevNook</label>
+          <button class="motion-switch" type="button" hidden aria-label="暂停首页动效"><i aria-hidden="true"></i><span>暂停</span></button>
+
+          <a class="product-scene scene-atlas" aria-label="通辽宇宙知识库，沿人物与地点打开科摩罗档案" href="https://www.tongliaouniverse.cn/country/union-of-the-comoros/" target="_blank" rel="noopener">
+            <div class="scene-heading"><div><h2>通辽宇宙知识库</h2><p>从人物和地名，找回那一集视频。</p></div><span class="scene-action">打开科摩罗档案 ↗</span></div>
+            <div class="scene-art atlas-art" aria-hidden="true"><div class="travel-slot atlas-slot"><div class="travel-object"><div class="atlas-globe">
+              <img src="/works/showcase/comoros-globe.webp" alt="" width="800" height="800" fetchpriority="high">
+              <canvas class="live-earth" hidden></canvas>
+              <i class="trace trace-city"></i><i class="trace trace-person"></i><i class="trace trace-video"></i>
+              <span class="atlas-node city-node"><small>首都</small>莫罗尼</span>
+              <span class="atlas-node person-node"><small>曾任总统</small>乔哈尔</span>
+              <span class="atlas-node video-node"><small>视频出处</small>《奇葩小国》第三集</span>
+              <span class="country-pin"><b></b>科摩罗</span>
+            </div></div></div></div>
+          </a>
+
+          <a class="product-scene scene-links" href="https://apps.apple.com/cn/app/id6770172058" target="_blank" rel="noopener">
+            <div class="scene-heading"><div><h2>收链 <em>LinkBox</em></h2><p>从分享面板，把想留的网页收进手机。</p></div><span class="scene-action">前往 App Store ↗</span></div>
+            <div class="scene-art phone-art" aria-hidden="true">
+              <div class="phone-slot"><img src="/manuscripts/linkbox-home.webp" alt="" width="890" height="1767" loading="lazy"></div>
+              <div class="share-source">
+                <small>分享网页</small>
+                <div class="travel-slot link-slot"><div class="travel-object link-slip"><strong>B站高分悬疑剧片单整理</strong><span>bilibili.com</span></div></div>
+              </div>
+            </div>
+          </a>
+
+          <article class="product-scene scene-ports">
+            <div class="scene-heading"><div><h2>DevNook</h2><p>找出占用端口的项目，接着看服务日志。</p></div><a class="scene-action" href="https://acorn2.github.io/devnook/#download" target="_blank" rel="noopener">获取 Mac 版 ↗</a></div>
+            <a class="scene-art ports-art" href="https://acorn2.github.io/devnook/#demo-ports" aria-label="观看 DevNook 从端口 3001 找到服务日志的实机演示" target="_blank" rel="noopener">
+              <div class="ports-slot" aria-hidden="true">
+                <img src="/works/showcase/devnook-ports.webp" alt="" width="1120" height="700" loading="lazy">
+                <span class="port-source">:3001</span>
+                <span class="process-target"><b>node <small>PID 4101</small></b><small>Meridian Shop</small></span>
+              </div>
+              <span class="port-demo">播放实机演示 ▸</span>
+            </a>
+          </article>
+        </fieldset>
+      </section>
+      <section id="journal" class="frame band journal">
+        <header class="section-head"><div><p class="section-id">BUILD NOTES</p><h2>构建记录</h2></div><a href="/manuscripts/">所有产品拆解 ↗</a></header>
+        <div class="journal-grid">
+          <article class="case-note" data-case="atlas">
+            <div class="case-dock"><img src="/works/showcase/comoros-globe.webp" width="800" height="800" alt=""></div>
+            <p class="case-label">通辽宇宙知识库</p><h3>从一句梗，<br>找回一集视频。</h3><p>做通辽宇宙时，我想解决一个小问题：记得某个人的名字，却想不起他出现在哪一期。于是我把人物、国家和视频出处连在了一起。</p><a href="/manuscripts/demo.html#tongliao">看关系图怎样连起来 →</a>
+            <details class="build-history"><summary>查看更新记录</summary><ol><li><b>串联内容</b>地图、人物和组织档案都能追到相关视频。</li><li><b>跟进反馈</b>把催更请求和梗反馈整理到进展页面。</li><li><b>补全出处</b>在视频档案旁收录配乐与观众热评。</li></ol></details></article>
+          <article class="case-note" data-case="links">
+            <p class="case-label">收链 / LinkBox</p><h3>先收下，<br>回头再整理。</h3>
+            <div class="flow-dock inbox-dock" aria-hidden="true">
+              <div class="dock-heading"><strong>收件箱</strong><span class="saved-state">✓ 已收下</span></div>
+              <div class="inbox-target"><div class="link-slip"><strong>B站高分悬疑剧片单整理</strong><span>bilibili.com</span></div></div>
+            </div>
+            <p>在别的 App 里看到一条好链接，打开分享面板就能存进收链。挑文件夹、加标签这些事，留到下次打开收件箱时再做。</p>
+            <a href="/manuscripts/demo.html#linkbox">看一条链接怎样进入收件箱 →</a>
+          </article>
+          <article class="case-note" data-case="ports">
+            <p class="case-label">DevNook</p><h3>从一个端口，<br>找到服务日志。</h3>
+            <div class="flow-dock log-dock" aria-hidden="true">
+              <div class="dock-heading"><strong>Meridian API</strong><span>服务日志 <i class="log-socket"></i></span></div>
+              <div class="log-line"><b>›</b> GET /api/products</div>
+            </div>
+            <p>端口 3001 被谁占着？在 DevNook 的端口列表里找到 node 进程，顺着工作目录回到 Meridian Shop，就能接着看这个服务的输出。</p>
+            <a href="/manuscripts/#devnook">看端口、进程和项目怎样对应 →</a>
+          </article>
+          <div class="note-list">
+            <a href="https://zhuanlan.zhihu.com/p/2053590182176225236" target="_blank" rel="noopener"><small>实践文章 · 云锦人物志</small><strong>从小说原文里，找出人物的衣着描写</strong><span>↗</span></a>
+            <a href="/manuscripts/#frame-loom"><small>创作工具 · FrameLoom</small><strong>把一份讲稿拆成可以修改的分镜</strong><span>↗</span></a>
+            <a href="/manuscripts/demo.html#linkbox"><small>产品交互 · LinkBox</small><strong>为什么把收藏和整理分开？</strong><span>↗</span></a>
+            <a href="https://github.com/Acorn2/hresh-erqi-illustrations" target="_blank" rel="noopener"><small>开源配图工具 · 二七</small><strong>用角色讲清文章里的动作和流程</strong><span>↗</span></a>
+          </div>
+
+        </div>
+      </section>
+      <section id="selected" class="frame band" aria-labelledby="discovery-title">
+        <header class="section-head"><div><p class="section-id">MORE WORK</p><h2 id="discovery-title">再逛几件作品</h2></div><a href="/products/">全部 __PRODUCT_COUNT__ 件作品 <span>↗</span></a></header>
+        <div class="feature-grid">
+          <a class="feature" href="/products/nature-museum/">
+            <div class="feature-visual specimen-view" aria-hidden="true">
+              <div class="specimen-scale"></div><div class="specimen-model"></div>
+              <div class="specimen-label">蝴蝶标本 <span>成虫</span></div>
+            </div>
+            <div class="feature-info"><small>Web · 亲子自然探索</small><h3>儿童 3D 自然博物馆</h3><p>和孩子一起转动模型，听一段旁白，再看看刚刚错过的细节。</p></div>
+          </a>
+          <a class="feature" href="/products/readcover/">
+            <div class="feature-visual reader-view" aria-hidden="true">
+              <div class="reader-window">
+                <div class="reader-bar"><b>W</b> 孙子兵法.txt</div>
+                <div class="reader-desk">
+                  <div class="reader-paper"><b>始计篇</b><p>故经之以五事，校之以计，而索其情。</p><small>02</small></div>
+                  <div class="turning-page"><div class="reader-paper"><b>始计篇</b><p>孙子曰：兵者，国之大事，死生之地，存亡之道，不可不察也。</p><small>01</small></div><div class="page-back"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="feature-info"><small>Web / PWA · 本地阅读</small><h3>ReadCover <span>阅读掩护</span></h3><p>把自己的 TXT 或 EPUB 放进文档界面，下次打开，接着上回那一页读。</p></div>
+          </a>
+          <a class="feature" href="/products/better-gathering/">
+            <div class="feature-visual memory-view" aria-hidden="true">
+              <div class="memory-album"><span>露营回忆录</span></div>
+              <div class="memory-print sunset"><img src="/works/showcase/memory-sunset.webp" width="140" height="122" alt="" loading="lazy"></div>
+              <div class="memory-print tent"><img src="/works/showcase/memory-tent.webp" width="140" height="122" alt="" loading="lazy"></div>
+              <div class="memory-print campfire"><img src="/works/showcase/memory-campfire.webp" width="140" height="122" alt="" loading="lazy"></div>
+            </div>
+            <div class="feature-info"><small>微信小程序 · 朋友聚会</small><h3>组局记 <span>Better Gathering</span></h3><p>聚会前一起投票定安排，散场后把各自拍的照片放进同一本回忆录。</p></div>
+          </a>
+        </div>
+      </section>
+      <section id="about" class="frame band about"><div><p class="section-id">ELSEWHERE</p><h2>在别处找到我</h2><p>在知乎记录做产品的取舍，在掘金写开发实践，也在 B 站做通辽宇宙相关的视频。</p></div><nav aria-label="我的公开账号"><a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a><a href="https://juejin.cn/user/2664871918047063" target="_blank" rel="noopener">掘金 ↗</a><a href="https://space.bilibili.com/58333954" target="_blank" rel="noopener">哔哩哔哩 ↗</a><a href="https://github.com/Acorn2" target="_blank" rel="noopener">GitHub ↗</a></nav></section>
+    </main>
+    <footer class="studio-footer frame"><span>© Hresh赫什</span><div><a href="https://github.com/esthersjw/esther-design-system" target="_blank" rel="noopener">参考 Esther Design System，已二次开发</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></div></footer>
   </body>
 </html>

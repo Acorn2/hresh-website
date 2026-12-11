@@ -71,17 +71,11 @@ export function initializeSite() {
   /* ===== STATE ===== */
   var typingDone = false;
   var launched = false;   // user has zoomed into the desktop
-  var looping = false;
 
   /* ============================================
      TAB ROUTER (hash-based)
      ============================================ */
   var TABS = ['home', 'works'];
-  var pillNav = document.getElementById('pillNav');
-  var lastNavY = 0;
-  var navScrollPending = false;
-  var navIdleTimer = null;
-
   function currentTab() {
     var h = location.hash.replace('#', '');
     if (TABS.indexOf(h) >= 0) return h;
@@ -99,19 +93,6 @@ export function initializeSite() {
     TABS.forEach(function(t) {
       document.getElementById('page-' + t).classList.toggle('active', t === tab);
     });
-    pillNav.querySelectorAll('a, button').forEach(function(item) {
-      var itemTab = item.dataset.tab;
-      if (!itemTab) {
-        var path = new URL(item.getAttribute('href'), location.origin).pathname;
-        itemTab = path === '/products/' ? 'works' : 'home';
-      }
-      var active = itemTab === tab;
-      item.classList.toggle('active', active);
-      if (active) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
-    });
-    pillNav.classList.remove('is-hidden');
-    lastNavY = 0;
     // Force top: immediately and after layout settles (defeats scroll anchoring)
     window.scrollTo(0, 0);
     requestAnimationFrame(function() {
@@ -121,39 +102,11 @@ export function initializeSite() {
     applyScrollLock();
   }
 
-  pillNav.addEventListener('click', function(e) {
-    var btn = e.target.closest('button');
-    if (btn) location.hash = btn.dataset.tab;
-  });
-
-  // Keep the floating nav out of the reading path while scrolling down.
-  var navReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  window.addEventListener('scroll', function() {
-    if (navScrollPending || navReducedMotion.matches) return;
-    navScrollPending = true;
-    requestAnimationFrame(function() {
-      navScrollPending = false;
-      var y = window.scrollY;
-      var maxY = document.documentElement.scrollHeight - window.innerHeight;
-      var delta = y - lastNavY;
-      clearTimeout(navIdleTimer);
-      if (y <= 32 || y >= maxY - 24) {
-        pillNav.classList.remove('is-hidden');
-      } else {
-        if (delta > 6) pillNav.classList.add('is-hidden');
-        else if (delta < -6) pillNav.classList.remove('is-hidden');
-        if (!pillNav.classList.contains('is-hidden')) {
-          navIdleTimer = setTimeout(function() {
-            if (window.scrollY > 32 && window.scrollY < document.documentElement.scrollHeight - window.innerHeight - 24) {
-              pillNav.classList.add('is-hidden');
-            }
-          }, 1400);
-        }
-      }
-      lastNavY = y;
-    });
-  }, { passive: true });
   window.addEventListener('hashchange', function() {
+    if (location.hash === '#desktop' && !launched) {
+      launched = true;
+      showDesktop();
+    }
     switchTab(currentTab());
   });
 
@@ -172,7 +125,7 @@ export function initializeSite() {
      TERMINAL TYPING (first visit) / SKIP (return)
      ============================================ */
   var VISITED_KEY = 'hresh_visited';
-  var openDesktopDirectly = window.location.hash === '#desktop';
+  var openDesktopDirectly = window.location.hash !== '#launch';
   var isReturnVisitor = false;
   try { isReturnVisitor = !!localStorage.getItem(VISITED_KEY); } catch (e) {}
 
@@ -215,7 +168,6 @@ export function initializeSite() {
   function finishIntro() {
     typingDone = true;
     heroCta.classList.add('visible');
-    pillNav.classList.remove('hidden-during-intro');
     try { localStorage.setItem(VISITED_KEY, '1'); } catch (e) {}
   }
 
@@ -360,7 +312,7 @@ export function initializeSite() {
   }
 
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' && !launched && currentTab() === 'home') {
+    if (e.key === 'Enter' && !e.target.closest('a, button, summary') && !launched && currentTab() === 'home') {
       if (!typingDone && skipTyping) skipTyping();
       launch();
     }
@@ -1169,231 +1121,13 @@ export function initializeSite() {
     });
   })();
 
-  /* ============================================
-     EXIT ZOOM-OUT (scroll-driven)
-     ============================================ */
-  var exitSection = document.getElementById('exitSection');
-  var exitCanvasContent = document.getElementById('exitCanvasContent');
-  var exitMacbook = document.getElementById('exitMacbook');
-  var goodbyeScreen = document.getElementById('goodbyeScreen');
-  var exitScreenEl = document.getElementById('exitScreen');
-  var exitStickyEl = document.getElementById('exitSticky');
-
-  var isMobile = window.innerWidth <= 768;
-
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (!launched || looping || currentTab() !== 'home') return;
-    if (ticking) return;
-    ticking = true;
-
-    requestAnimationFrame(function() {
-      ticking = false;
-
-      var rect = exitSection.getBoundingClientRect();
-      var sectionHeight = exitSection.offsetHeight;
-      var vh = window.innerHeight;
-      var scrolled = -rect.top;
-      var scrollableDistance = sectionHeight - vh;
-      if (scrollableDistance <= 0) return;
-
-      var progress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-
-      // Phase 1: the full-screen desktop scales down into a normal MacBook.
-      var p1 = Math.min(1, progress / 0.5);
-      var ep = easeInOutCubic(p1);
-      exitMacbook.style.opacity = 1;
-      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var screenW = exitScreenEl.clientWidth || (isMobile ? 348 : 680);
-      var screenH = exitScreenEl.clientHeight || (isMobile ? 260 : 440);
-      var baseScale = Math.max(window.innerWidth / screenW, vh / screenH) * 1.05;
-      var macScale = reducedMotion ? 1 : baseScale - (baseScale - 1) * ep;
-      exitMacbook.style.transform = 'scale(' + macScale + ')';
-
-      // Phase 2: reveal the goodbye terminal after the desktop has started shrinking.
-      if (progress >= 0.3) {
-        var p2 = Math.min(1, (progress - 0.3) / 0.3);
-        goodbyeScreen.classList.add('visible');
-        goodbyeScreen.style.opacity = reducedMotion ? 1 : easeInOutCubic(p2);
-      } else {
-        goodbyeScreen.classList.remove('visible');
-        goodbyeScreen.style.opacity = 0;
-      }
-
-      // Phase 3: settle at the final terminal size.
-      if (progress >= 0.6) {
-        exitMacbook.style.transform = 'scale(1)';
-        goodbyeScreen.style.opacity = 1;
-        goodbyeScreen.classList.add('visible');
-      }
+  document.querySelectorAll('a[href="/desktop/#desktop"]').forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      if (location.hash !== '#desktop' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      document.querySelector('.site-wordmark').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     });
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function() {
-    isMobile = window.innerWidth <= 768;
-    onScroll();
-  });
-
-  /* ============================================
-     LOOP: Say Hi → terminal types → Enter → desktop
-     ============================================ */
-  function triggerLoop() {
-    if (looping || !launched) return;
-    looping = true;
-
-    goodbyeScreen.style.transition = 'opacity 0.6s ease';
-    goodbyeScreen.style.opacity = '0';
-    exitScreenEl.style.transition = 'background 0.6s ease';
-    exitScreenEl.style.background = 'var(--term-bg)';
-
-    setTimeout(function() {
-      var termArea = document.createElement('div');
-      termArea.id = 'loopTerminal';
-      termArea.className = 'terminal';
-      termArea.style.cssText = 'position:absolute;inset:0;background:var(--term-bg);color:var(--night-text);z-index:10;';
-
-      var titlebar = document.createElement('div');
-      titlebar.className = 'terminal-titlebar';
-      ['red','yellow','green'].forEach(function(c) {
-        var dot = document.createElement('span');
-        dot.className = 'terminal-dot ' + c;
-        titlebar.appendChild(dot);
-      });
-      var titleText = document.createElement('span');
-      titleText.className = 'terminal-title';
-      titleText.textContent = 'hresh@workbench ~ zsh';
-      titlebar.appendChild(titleText);
-      termArea.appendChild(titlebar);
-
-      var termLines = document.createElement('div');
-      termArea.appendChild(termLines);
-      exitScreenEl.appendChild(termArea);
-
-      var lineDelay = 0;
-      var loopTypingDone = false;
-      var loopLaunched = false;
-
-      terminalData.forEach(function(item) {
-        var div = document.createElement('div');
-        div.style.cssText = 'white-space:pre-wrap;opacity:0;transform:translateY(6px);transition:opacity 0.3s ease,transform 0.3s ease;';
-        if (item.type === 'blank') { div.innerHTML = '&nbsp;'; lineDelay += 200; }
-        else if (item.type === 'cmd') {
-          var html = '<span class="term-prompt">' + item.prompt + '</span><span class="term-cmd">' + item.text + '</span>';
-          if (item.cursor) html += '<span class="cursor" id="loopCursor"></span>';
-          div.innerHTML = html;
-          lineDelay += 400;
-        } else if (item.type === 'output') {
-          div.innerHTML = '<span class="term-output">' + item.prefix + item.text + '</span>';
-          lineDelay += 150;
-        } else if (item.type === 'gold') {
-          div.innerHTML = '<span class="term-gold">' + item.prefix + item.text + '</span>';
-          lineDelay += 150;
-        }
-        termLines.appendChild(div);
-        (function(el, delay) {
-          setTimeout(function() { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, delay);
-        })(div, lineDelay);
-        if (item.type === 'cmd') lineDelay += 600;
-        else if (item.type === 'output') lineDelay += 300;
-        else if (item.type === 'gold') lineDelay += 400;
-      });
-
-      setTimeout(function() {
-        loopTypingDone = true;
-        var hint = document.createElement('div');
-        hint.style.cssText = 'text-align:center;margin-top:16px;font-size:11px;color:var(--night-muted);opacity:0;transition:opacity 0.5s ease;';
-        hint.textContent = 'press enter to launch ↵';
-        termLines.appendChild(hint);
-        setTimeout(function() { hint.style.opacity = '1'; }, 100);
-      }, lineDelay + 600);
-
-      function skipLoopTyping() {
-        if (loopTypingDone) return;
-        loopTypingDone = true;
-        termLines.querySelectorAll('div').forEach(function(l) {
-          l.style.opacity = '1';
-          l.style.transform = 'translateY(0)';
-        });
-      }
-
-      function loopLaunch() {
-        if (loopLaunched || !loopTypingDone) return;
-        loopLaunched = true;
-
-        var cursor = document.getElementById('loopCursor');
-        if (cursor) cursor.remove();
-
-        var launchLine = document.createElement('div');
-        launchLine.style.cssText = 'white-space:pre-wrap;opacity:0;transition:opacity 0.3s ease;';
-        launchLine.innerHTML = '<span class="term-prompt">> launching...</span>';
-        termLines.appendChild(launchLine);
-        setTimeout(function() { launchLine.style.opacity = '1'; }, 50);
-
-        setTimeout(function() {
-          var overlay = document.getElementById('transitionOverlay');
-          overlay.classList.add('active');
-
-          setTimeout(function() {
-            if (termArea.parentNode) termArea.parentNode.removeChild(termArea);
-
-            // Reset exit section state
-            exitMacbook.style.transition = 'none';
-            exitMacbook.style.transform = '';
-            exitMacbook.style.opacity = '1';
-            goodbyeScreen.classList.remove('visible');
-            goodbyeScreen.style.opacity = '0';
-            goodbyeScreen.style.transition = 'none';
-            exitScreenEl.style.background = '';
-            exitScreenEl.style.transition = 'none';
-            exitCanvasContent.style.transform = '';
-            exitCanvasContent.style.opacity = '1';
-            exitCanvasContent.style.filter = '';
-
-            // Land back on the desktop top
-            window.scrollTo(0, 0);
-            void document.body.offsetHeight;
-
-            exitMacbook.style.transition = '';
-            goodbyeScreen.style.transition = '';
-            exitScreenEl.style.transition = '';
-
-            setTimeout(function() {
-              overlay.classList.remove('active');
-              looping = false;
-            }, 300);
-          }, 400);
-        }, 500);
-      }
-
-      function onLoopKey(e) {
-        if (e.key === 'Enter') loopLaunch();
-        else if (!loopTypingDone) skipLoopTyping();
-      }
-      function onLoopClick() {
-        if (!loopTypingDone) { skipLoopTyping(); return; }
-        loopLaunch();
-      }
-      document.addEventListener('keydown', onLoopKey);
-      exitScreenEl.addEventListener('click', onLoopClick);
-
-      var cleanupInterval = setInterval(function() {
-        if (!looping) {
-          document.removeEventListener('keydown', onLoopKey);
-          exitScreenEl.removeEventListener('click', onLoopClick);
-          clearInterval(cleanupInterval);
-        }
-      }, 500);
-    }, 700);
-  }
-
-  document.getElementById('backToTopLink').addEventListener('click', function(e) {
-    e.preventDefault();
-    triggerLoop();
   });
 
   // Init

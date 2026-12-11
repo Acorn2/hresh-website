@@ -6,7 +6,7 @@
     <meta name="description" content="用 DevNook 在 Mac 上查找代码项目、启动前后端服务、查看日志和排查占用端口的进程。" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#101115" />
+    <meta name="theme-color" content="#090d12" />
     <link rel="canonical" href="https://www.hreshhao.com/products/devnook/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.hreshhao.com/products/devnook/" />
     <meta property="og:type" content="website" />
@@ -25,15 +25,13 @@
     <title>DevNook｜macOS 本地项目与开发服务管理器｜Hresh赫什</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="/">Hresh<span>赫什</span></a>
-      <nav aria-label="主要导航"><a href="/">首页</a><a href="/products/">产品</a></nav>
-    </header>
+    <header class="site-masthead"><div class="masthead-inner"><a class="site-wordmark" href="/" aria-label="Hresh赫什，返回首页"><i aria-hidden="true"></i>Hresh<span>赫什</span></a><nav aria-label="主导航"><a href="/products/" aria-current="location">作品</a><a href="/manuscripts/">产品拆解</a><a href="/#journal">构建记录</a></nav><a target="_blank" rel="noopener" class="source-link" href="https://github.com/Acorn2">GitHub ↗</a></div></header>
     <main>
-      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">产品</a><span>/</span><span aria-current="page">DevNook</span></nav>
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">作品集</a><span>/</span><span aria-current="page">DevNook</span></nav>
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">桌面端 · macOS 开发工具</p>
@@ -41,8 +39,9 @@
           <p class="lede">在 Mac 上找到本地代码项目，用常用编辑器打开，或直接启动它的前后端服务。遇到端口被占用时，可以查到对应进程和项目目录，再打开日志排查。</p>
           <p class="audience"><strong>适合谁：</strong>同时维护多个项目，经常要找启动命令、查端口的 Mac 开发者。</p>
           <div class="actions"><a class="button button-secondary" href="https://acorn2.github.io/devnook/" target="_blank" rel="noreferrer">访问网站 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/Acorn2/devnook/releases/latest" target="_blank" rel="noreferrer">下载 Mac 版 <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/Acorn2/devnook" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a></div>
+          <a class="read-manuscript" href="/manuscripts/#devnook">看这件作品的拆解 →</a>
         </div>
-        <figure><picture><source type="image/webp" srcset="/works/portfolio/optimized/devnook-cover-960.webp" /><img src="/works/portfolio/devnook-cover.png" alt="DevNook 功能插图" width="1200" height="675" fetchpriority="high" /></picture><figcaption>DevNook 的服务管理界面</figcaption></figure>
+        <figure><picture style="--cover-transition: cover-devnook"><source type="image/webp" srcset="/works/portfolio/optimized/devnook-cover-960.webp" /><img src="/works/portfolio/devnook-cover.png" alt="DevNook 功能插图" width="1200" height="675" fetchpriority="high" /></picture><figcaption>DevNook 的服务管理界面</figcaption></figure>
       </section>
       <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2><ul class="capabilities"><li>扫描并导入本地项目</li><li>启动服务与查看日志</li><li>从端口查找进程和目录</li></ul></section>
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2><details><summary>我的 Mac 应该下载哪个版本？</summary><p>在苹果菜单的「关于本机」里查看芯片。Apple 芯片选 Apple Silicon 安装包，Intel 处理器选 Intel 安装包。</p></details><details><summary>可以先看看它是怎么用的吗？</summary><p>官网有实操短片，演示如何导入本地项目、管理服务，以及从占用的端口追到请求日志。</p></details></section>

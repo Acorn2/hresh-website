@@ -1,5 +1,24 @@
-/* Latin-only webfonts, self-hosted to avoid third-party font requests.
-   CJK text falls back to the system UI/serif fonts on each platform. */
+/* Self-hosted variable fonts. The display cut contains the site's Chinese
+   headings; the text face covers published copy, then falls back to local CJK. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('/fonts/noto-sans-sc-site.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hresh Display SC';
+  src: url('/fonts/hresh-display-sc.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Caveat';
   font-style: normal;

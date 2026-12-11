@@ -88,17 +88,17 @@ export const wallpaperStars = createStarField(85, 0x5EED2026);
 
 export const desktopIcons = [
   // 首页是精选入口；完整项目档案集中在“产品”页，避免两处重复陈列。
-  { win: 'win-sayhi', kind: 'about', style: { top: '24px', right: '116px' }, artClassName: 'dicon-art profile-card', label: '关于 Hresh' },
-  { href: 'https://www.zhihu.com/people/hao-an-kang', kind: 'zhihu', style: { top: '128px', right: '116px' }, artClassName: 'dicon-art platform platform-zhihu', label: '知乎主页', category: '公开写作 / 知乎', summary: '记录独立开发、产品冷启动和用 AI 做产品的真实过程。', actionLabel: '打开知乎主页' },
-  { win: 'win-design-skill', kind: 'works', style: { top: '232px', right: '116px' }, artClassName: 'dicon-art archive-index', label: '作品索引' },
-  { win: 'win-website-history', kind: 'log', style: { top: '336px', right: '116px' }, artClassName: 'dicon-art build-log', label: '构建日志' },
-  { href: 'https://space.bilibili.com/58333954', kind: 'bilibili', style: { top: '440px', right: '116px' }, artClassName: 'dicon-art platform platform-bilibili', label: 'B站主页', category: '二创视频 / 通辽宇宙 / 小约翰可汗', summary: '目前主要围绕小约翰可汗制作二创内容：从视频里的国家、人物、历史与梗出发，做资料回查、脉络梳理和可继续探索的内容。也把这些线索延展为通辽宇宙知识库，方便从一个人物、一段历史或一句梗，回到对应的视频出处。', actionLabel: '打开 B 站主页' },
-  { href: 'https://juejin.cn/user/2664871918047063', kind: 'juejin', style: { top: '440px', right: '24px' }, artClassName: 'dicon-art platform platform-juejin', label: '掘金技术博客', category: '2019—至今 / 技术写作 / AI 实操', summary: '从 2019 年开始在网上写技术博客，累计写下数百篇。早期主要记录 Java、后端与工程实践；AI 到来后，写作重心转向 AI 实操：用 AI 做产品、设计、开发和上线，也复盘真实项目里的取舍与踩坑。', actionLabel: '打开掘金主页' },
-  { href: 'https://naturemuseum.top', featured: true, style: { top: '24px', right: '24px' }, artClassName: 'dicon-art app-nature', image: { src: '/nature-museum-icon.png', alt: '儿童3D自然博物馆 Logo' }, label: '儿童3D自然博物馆', category: '核心产品 / 在线体验', summary: '面向 3–10 岁儿童与陪伴者的自然观察网站，以 3D 模型、旁白与故事开启一场主动探索。', actionLabel: '打开自然博物馆' },
-  { href: 'https://www.readcover.cn', style: { top: '128px', right: '24px' }, artClassName: 'dicon-art app-readcover', image: { src: '/readcover-icon.png', alt: 'ReadCover Logo' }, label: 'ReadCover', category: 'Web / 隐蔽阅读工具', summary: '把阅读伪装成一份随时可以收起的文档，支持本地阅读进度与离线使用。', actionLabel: '打开 ReadCover' },
-  { win: 'win-tongliao', featured: true, style: { top: '232px', right: '24px' }, artClassName: 'dicon-art app-universe', image: { src: '/tongliao-universe-icon.png', alt: '通辽宇宙知识库 Logo' }, label: '通辽宇宙' },
-  { win: 'win-design-skills', kind: 'design', style: { top: '336px', right: '24px' }, artClassName: 'dicon-art skill-library', label: '创作 Skills' },
-  { href: '/products/devnook/', featured: true, style: { top: '24px', right: '208px' }, artClassName: 'dicon-art app-devnook', image: { src: '/devnook-icon.svg', alt: '' }, label: 'DevNook', category: 'macOS · 开发工具', summary: '找回本地代码项目，启动前后端服务，从占用的端口查到对应进程。', actionLabel: '查看 DevNook 与下载入口' },
+  { win: 'win-sayhi', kind: 'about', artClassName: 'dicon-art profile-card', label: '关于 Hresh' },
+  { href: 'https://www.zhihu.com/people/hao-an-kang', kind: 'zhihu', artClassName: 'dicon-art platform platform-zhihu', label: '知乎主页', category: '公开写作 / 知乎', summary: '记录独立开发、产品冷启动和用 AI 做产品的真实过程。', actionLabel: '打开知乎主页' },
+  { win: 'win-design-skill', kind: 'works', artClassName: 'dicon-art archive-index', label: '作品索引' },
+  { win: 'win-website-history', kind: 'log', artClassName: 'dicon-art build-log', label: '构建日志' },
+  { href: 'https://space.bilibili.com/58333954', kind: 'bilibili', artClassName: 'dicon-art platform platform-bilibili', label: 'B站主页', category: '二创视频 / 通辽宇宙 / 小约翰可汗', summary: '目前主要围绕小约翰可汗制作二创内容：从视频里的国家、人物、历史与梗出发，做资料回查、脉络梳理和可继续探索的内容。也把这些线索延展为通辽宇宙知识库，方便从一个人物、一段历史或一句梗，回到对应的视频出处。', actionLabel: '打开 B 站主页' },
+  { href: 'https://juejin.cn/user/2664871918047063', kind: 'juejin', artClassName: 'dicon-art platform platform-juejin', label: '掘金技术博客', category: '2019—至今 / 技术写作 / AI 实操', summary: '从 2019 年开始在网上写技术博客，累计写下数百篇。早期主要记录 Java、后端与工程实践；AI 到来后，写作重心转向 AI 实操：用 AI 做产品、设计、开发和上线，也复盘真实项目里的取舍与踩坑。', actionLabel: '打开掘金主页' },
+  { href: 'https://naturemuseum.top', featured: true, artClassName: 'dicon-art app-nature', image: { src: '/nature-museum-icon.png', alt: '儿童3D自然博物馆 Logo' }, label: '儿童3D自然博物馆', category: '核心产品 / 在线体验', summary: '面向 3–10 岁儿童与陪伴者的自然观察网站，以 3D 模型、旁白与故事开启一场主动探索。', actionLabel: '打开自然博物馆' },
+  { href: 'https://www.readcover.cn', artClassName: 'dicon-art app-readcover', image: { src: '/readcover-icon.png', alt: 'ReadCover Logo' }, label: 'ReadCover', category: 'Web / 隐蔽阅读工具', summary: '把阅读伪装成一份随时可以收起的文档，支持本地阅读进度与离线使用。', actionLabel: '打开 ReadCover' },
+  { win: 'win-tongliao', featured: true, artClassName: 'dicon-art app-universe', image: { src: '/tongliao-universe-icon.png', alt: '通辽宇宙知识库 Logo' }, label: '通辽宇宙' },
+  { win: 'win-design-skills', kind: 'design', artClassName: 'dicon-art skill-library', label: '创作 Skills' },
+  { href: '/products/devnook/', featured: true, artClassName: 'dicon-art app-devnook', image: { src: '/devnook-icon.svg', alt: '' }, label: 'DevNook', category: 'macOS · 开发工具', summary: '找回本地代码项目，启动前后端服务，从占用的端口查到对应进程。', actionLabel: '查看 DevNook 与下载入口' },
 ];
 
 export const workflowColumns = [
