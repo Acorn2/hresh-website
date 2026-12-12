@@ -12,18 +12,14 @@ export function escapeHtml(value) {
 }
 
 export function optimizedWebp(path, width = 960) {
-  if (path.startsWith('/works/portfolio/')) {
-    return path.replace('/works/portfolio/', '/works/portfolio/optimized/').replace(/\.png$/, `-${width}.webp`);
-  }
-  return path.replace('/works/', '/works/optimized/').replace(/\.png$/, '.webp');
+  return path.replace(/\.jpg$/, `-${width}.webp`);
 }
 
 function renderDirectoryItem(product) {
   const href = getProductHref(product);
   const internal = href?.startsWith('/');
   const status = product.status === '产品作品' ? '' : product.status;
-  const coverStyle = internal ? ` style="--cover-transition: cover-${escapeHtml(href.split('/')[2])}"` : '';
-  const rowContent = `<picture${coverStyle} data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.category)}" data-desc="${escapeHtml(product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="" width="96" height="54" loading="lazy" /></picture>
+  const rowContent = `<picture data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.category)}" data-desc="${escapeHtml(product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="" width="96" height="54" loading="lazy" /></picture>
               <span class="directory-item-copy">
                 <strong>${escapeHtml(product.name)}</strong>
                 <span class="directory-item-meta">${escapeHtml(product.category)}</span>

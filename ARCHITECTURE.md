@@ -1,24 +1,21 @@
-# Architecture
+# 个人工作室与作品目录
 
-更新日期：2026-12-11
+更新日期：2026-12-12
 
-## SEO 静态产品页
+## 访问路径
 
-### 取：访客与爬虫如何获得结果
+1. 访客从首屏的粒子作品标题或下方精选封面进入详情，也可以从作品集按用途查找。独立页提供官网、商店、源码或小程序码。详情中的演示由访客主动播放，关闭后回到封面。
+2. 读者从首页的开发手记进入互动文章、图文拆解或标明来源的站外内容。关于区保留作者的公开账号。旧桌面书签仍回到首页。
+3. 搜索引擎从站点地图和可直接访问的静态链接发现内容。无脚本时目录和独立页仍可阅读。
 
-1. 首页依次展示作者与产品体验、构建记录、其他作品和公开账号。首屏以原生单选控件切换通辽宇宙、LinkBox 和 DevNook，普通链接直接打开档案、商店或官网，旧桌面书签回到首页。首页动效由 `src/homeMotion.js` 管理，地球仅在可见、选中且启用动态时逐帧绘制。地球上下文不可用时保留地图图像。
-2. `/products/` 展示作品目录。首页索引与目录共用产品入口，优先链接独立介绍页，其次使用已登记的公开链接。没有入口的作品只在目录展示介绍和状态。两个微信小程序的介绍页直接展示小程序码。
-3. 搜索引擎从 `sitemap.xml` 发现静态页面，再沿页内产品关联链接继续抓取。
+## 内容与生成
 
-### 存：事实来源与构建产物
+- `src/components/homeData.js` 保存作品事实、公开入口和资源路径。`src/seo/productPages.js` 维护独立页地址、搜索摘要与 FAQ。
+- `index.html` 维护个人介绍、精选顺序、手记与账号。`vite.config.js` 依据作品目录核对精选链接，并写入导航、作品总数和结构化数据。
+- `src/homeMotion.js` 按链接匹配精选作品，管理自动切换、手势和播放状态。`src/lib/particleForms.js` 生成三维点位，地球按需读取本地地图。`src/lib/particleStage.js` 在顶点着色器内处理振翅、旋转、形变和指针响应。首屏离开视口或页面隐藏时暂停渲染，交互状态只保留在当前页面。
+- `src/seo/portfolioDirectory.js` 按用途归类。`src/seo/manuscripts.js` 维护产品拆解，`src/seo/productShowcase.js` 将演示与指定作品配对。
+- `scripts/generate-product-pages.mjs` 生成 `public/products/` 下的目录与独立页，以及 `public/manuscripts/index.html`。生成页由模板维护。
 
-- `src/seo/portfolioDirectory.js` 同时供首页模板和产品目录生成器使用。
-- `src/seo/manuscripts.js` 保存图文手稿的场景与步骤。生成器把它们合成 `/manuscripts/` 的可展开条目。`/manuscripts/demo.html` 用 Canvas 2D 按滚动进度显示链接归档和知识关系图。
-- `src/components/homeData.js`：已有产品事实、公开链接、封面和能力清单。
-- `src/seo/productPages.js`：仅保存产品 slug、搜索摘要、适用对象、应用类型与 FAQ。
-- `scripts/generate-product-pages.mjs`：构建时将两层资料合成为 `public/products/**/index.html`。
-- `public/seo/product-page.css`：独立页的无构建样式；`public/sitemap.xml`：已确认公开页的清单。
+## 更新与回退
 
-### 进：变更与失败处理
-
-新增或下线产品时，先更新产品事实及 SEO 配置，再运行构建。每个独立页必须匹配已有作品及其公开链接或小程序码。回退时移除对应 sitemap 条目与 SEO 配置，再重新构建；不删除产品原始作品资料。
+调整作品时先维护事实和公开链接，再按需更新独立页配置、精选和站点地图，重新构建。精选无法匹配、独立页缺少作品或公开入口时构建报错。回退使用先前的源资料及模板重新生成，保留原图和演示素材。

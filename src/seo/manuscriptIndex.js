@@ -17,7 +17,7 @@ function renderEntry(product, openByDefault = false) {
   const internal = href?.startsWith('/');
   const label = internal ? '作品详情' : product.links?.[0] && getProductLinkLabel(product.links[0]);
   return `<li><details id="${brief.slug}"${openByDefault ? ' open' : ''}>
-    <summary><strong>${name}</strong><span>展开</span></summary>
+    <summary><strong>${name}</strong><span aria-hidden="true"></span></summary>
     <div class="brief-spread">
       <div><h3>${escapeHtml(brief.title)}</h3>
         <ol>${brief.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
@@ -40,6 +40,7 @@ export function renderManuscriptIndex() {
   return `<!doctype html>
 <html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05070d">
   <title>产品拆解 · Hresh赫什</title><meta name="description" content="浏览 Hresh 的产品拆解，从使用场景看到具体结果。">
   <link rel="canonical" href="https://www.hreshhao.com/manuscripts/">
   <link rel="icon" href="/optimized/hresh-favicon.png"><link rel="stylesheet" href="/fonts/fonts.css">

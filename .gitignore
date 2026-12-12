@@ -6,3 +6,4 @@ archive/
 .env.local
 .env.*.local
 docs/images/
+.tmp/

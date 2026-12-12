@@ -3,6 +3,7 @@
 export const productPages = [
   {
     productName: '儿童 3D 自然博物馆',
+    headingBreakBefore: '自然博物馆',
     path: '/products/nature-museum/',
     title: '儿童 3D 自然博物馆｜亲子自然探索网站｜Hresh赫什',
     description: '儿童 3D 自然博物馆面向 3–10 岁儿童与陪伴者，用可旋转的 3D 模型、旁白和自然故事支持主动观察与亲子讨论。',
@@ -73,6 +74,7 @@ export const productPages = [
   },
   {
     productName: '组局记 / Better Gathering',
+    headingBreakBefore: 'Better Gathering',
     path: '/products/better-gathering/',
     title: '组局记｜熟人聚会协作小程序｜Hresh赫什',
     description: '用微信小程序一起提名聚会方案、投票和认领分工，聚会后把照片与回忆留在一起。',
@@ -138,6 +140,7 @@ export const productPages = [
   },
   {
     productName: '今日头条发稿工作台',
+    headingBreakBefore: '发稿工作台',
     path: '/products/toutiao-ops/',
     title: '今日头条发稿工作台｜Markdown 图文存稿与回查｜Hresh赫什',
     description: '在 Mac 上预览 Markdown 图文，把稿件保存到指定头条号草稿箱，再打开核对正文、配图和封面。',
@@ -164,6 +167,7 @@ export const productPages = [
   },
   {
     productName: '小红书与抖音图文封面',
+    headingBreakBefore: '图文封面',
     path: '/products/xhs-cover/',
     title: '小红书与抖音图文封面｜封面和正文图策划 Skill｜Hresh赫什',
     description: '从教程、测评或经验稿出发，为小红书与抖音图文分别设计封面和正文图。页面附有可浏览的正文风格样张。',

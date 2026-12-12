@@ -1,5 +1,6 @@
 import { manuscriptHref } from '../src/seo/manuscripts.js';
 import { renderManuscriptIndex } from '../src/seo/manuscriptIndex.js';
+import { renderShowcase } from '../src/seo/productShowcase.js';
 import { sections, directorySections, directoryNav, escapeHtml, optimizedWebp } from '../src/seo/portfolioDirectory.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -12,6 +13,7 @@ import { getProductHref, getProductLinkLabel, productPages } from '../src/seo/pr
 const siteUrl = 'https://www.hreshhao.com';
 const outputRoot = resolve(process.cwd(), 'public', 'products');
 const productByName = new Map(portfolioProducts.map((product) => [product.name, product]));
+const featuredCoverPaths = new Set(['/products/tongliao-universe/', '/products/linkbox/', '/products/nature-museum/']);
 
 function escapeJson(value) {
   return JSON.stringify(value).replaceAll('<', '\\u003c');
@@ -23,6 +25,15 @@ function pageUrl(path) {
 
 function primaryLink(product) {
   return product.links?.[0]?.href;
+}
+
+function renderProductHeading(name, breakBefore) {
+  const split = breakBefore ? name.lastIndexOf(breakBefore) : -1;
+  if (split <= 0) return escapeHtml(name);
+  const first = name.slice(0, split).trimEnd();
+  const space = name.slice(first.length, split);
+  const last = name.slice(split);
+  return `<span class="heading-phrase">${escapeHtml(first)}</span>${space}<wbr><span class="heading-phrase">${escapeHtml(last)}</span>`;
 }
 
 function renderProductsIndexPage() {
@@ -79,7 +90,7 @@ function renderProductsIndexPage() {
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#0c0d10" />
+    <meta name="theme-color" content="#05070d" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -107,7 +118,7 @@ function renderProductsIndexPage() {
     <main>
       <header class="directory-header">
         <h1>作品集</h1>
-        <p>${portfolioProducts.length} 个作品</p>
+        <p>${portfolioProducts.length} 件作品</p>
       </header>
       <nav class="directory-nav" aria-label="按用途浏览">${directoryNav}</nav>
       <div class="directory-groups">
@@ -120,6 +131,11 @@ ${directorySections}
 }
 
 function renderProductPage(page, product) {
+  const showcase = renderShowcase(page.path);
+  const coverTransition = featuredCoverPaths.has(page.path) ? `
+    <link rel="stylesheet" href="/cover-transition.css">
+    <script async src="/cover-transition.js" blocking="render"></script>
+    <link rel="expect" href="#work-cover" blocking="render">` : '';
   const canonical = pageUrl(page.path);
   const image = `${siteUrl}${product.cover}`;
   const app = {
@@ -175,7 +191,7 @@ function renderProductPage(page, product) {
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#0c0d10" />
+    <meta name="theme-color" content="#05070d" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -185,7 +201,7 @@ function renderProductPage(page, product) {
     <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${image}" />
-    <meta property="og:image:alt" content="${escapeHtml(`${product.name} 功能插图`)}" />
+    <meta property="og:image:alt" content="${escapeHtml(`${product.name} 作品封面`)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
@@ -195,7 +211,7 @@ function renderProductPage(page, product) {
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <link rel="stylesheet" href="/site-shell.css" />
-    <link rel="stylesheet" href="/seo/product-page.css" />
+    <link rel="stylesheet" href="/seo/product-page.css" />${showcase ? '\n    <link rel="stylesheet" href="/product-showcase.css"><script type="module" src="/works/showcase/player.js"></script>' : ''}${coverTransition}
   </head>
   <body>
     ${renderToStaticMarkup(createElement(SiteHeader, { section: 'product' }))}
@@ -204,13 +220,16 @@ function renderProductPage(page, product) {
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">${escapeHtml(product.category)}</p>
-          <h1>${escapeHtml(product.name)}</h1>
+          <h1>${renderProductHeading(product.name, page.headingBreakBefore)}</h1>
           <p class="lede">${escapeHtml(product.description)}</p>
           <p class="audience"><strong>适合谁：</strong>${escapeHtml(page.audience)}</p>
-          ${links ? `<div class="actions">${links}</div>` : ''}${qr}
+          ${links ? `<div class="actions">${links}${showcase?.link || ''}</div>` : ''}${qr}
           ${manuscriptHref(product) ? `<a class="read-manuscript" href="${escapeHtml(manuscriptHref(product))}">看这件作品的拆解 →</a>` : ''}
         </div>
-        <figure${product.creativeSkill ? ' class="hero-cover-full"' : ''}><picture style="--cover-transition: cover-${escapeHtml(page.path.split('/')[2])}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 功能插图`)}" width="1200" height="675" fetchpriority="high" /></picture><figcaption>${escapeHtml(product.visualCaption || product.category)}</figcaption></figure>
+        <figure${product.creativeSkill ? ' class="hero-cover-full"' : ''}>
+          <div class="cover-art"><picture${coverTransition ? ' id="work-cover"' : ''}><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="1200" height="675" fetchpriority="high" /></picture>${showcase?.stage || ''}</div>
+          <figcaption><span class="cover-label">${escapeHtml(product.visualCaption || product.category)}</span>${showcase?.controls || ''}</figcaption>
+        </figure>
       </section>
       <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2><ul class="capabilities">${capabilities}</ul></section>
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>

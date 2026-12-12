@@ -1,18 +1,11 @@
-# Tech Stack
+# 技术栈
 
-更新日期：2026-12-11
+更新日期：2026-12-12
 
-| 组件 | 选择 | 原因 | 最简单替代 / 放弃条件 |
-|---|---|---|---|
-| 个人首页 | 静态 HTML、CSS 3D、原生 WebGL | 原生单选控件切换产品，WebGL 渲染地球表面与地理投影 | 无 WebGL 时使用站内地球图；减少动态偏好默认静止，支持手动播放 |
-| SEO 产品页 | Node 构建脚本 + Vite public 静态文件 | 基于现有 React/Vite 输出多 URL HTML，不引入 SSR 服务或框架迁移 | 只有文章规模、动态内容或多语言需求明确出现时，再评估静态站点生成器或 SSR |
+- 首页使用静态 HTML 和移动优先的 CSS。Vite 构建时通过现有 React 静态渲染生成共享导航。首页不加载运行时框架或远程字体。
+- 首屏使用原生 WebGL、GLSL 与 requestAnimationFrame。窄屏初始化时减少粒子数量并限制帧率。无 WebGL 时显示 WebP 静帧，禁用 JavaScript 时保留首张静帧和普通链接。
+- 作品目录、产品拆解和详情由 Node 在开发和构建前生成。宽屏预览是渐进增强，正文、链接和原生 details 保持可用。
+- 六个作品详情页用原生模块按需播放演示。地球使用 WebGL，创建失败时保留站内地球图。蝴蝶使用精灵图，其他演示使用 CSS 变换与实机界面素材。互动手记沿用 Canvas 2D。
+- 字体从 `public/fonts/` 本地加载。英文标题使用 Space Grotesk，正文使用系统中文字体和 Noto Sans SC 后备，互动手记保留得意黑标题。字体授权文件随资源保存。
 
-首页通过 Vite 的 HTML 转换在构建时写入导航、作品总数与代表作品的结构化数据。图文手稿使用原生 HTML details，滚动手稿使用 Canvas 2D。
-
-站点从 `public/fonts/` 加载字体。英文品牌字使用 Space Grotesk，中文大标题使用得意黑的站点子集，正文使用 Noto Sans SC，端口和日志使用 Fira Code。新增汉字若超出子集，由后备字体显示。字体授权文件随资源保存在同一目录。
-
-## 验证命令
-
-```bash
-npm run build
-```
+开发使用 `npm run dev`，构建使用 `npm run build`。检查生成站点时用 `npm run preview`，核对手机与桌面布局、锚点、目录、手记、演示和无脚本路径。

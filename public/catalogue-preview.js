@@ -61,7 +61,6 @@ function installCatalogue() {
     selected?.classList.remove('showing-proof');
     row.classList.add('showing-proof');
     selected = row;
-    mount.style.setProperty('--cover-transition', picture.style.getPropertyValue('--cover-transition') || 'none');
     mount.replaceChildren(image);
     proof.querySelector('strong').textContent = row.querySelector('strong').textContent;
     proof.querySelector('.proof-caption').textContent = picture.dataset.caption || '';

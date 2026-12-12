@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @view-transition { navigation: auto; }
+
+  [data-transition-cover] { view-transition-name: featured-cover; }
+  [data-transition-cover]::before, [data-transition-cover]::after { animation: none; opacity: 0; }
+
+  ::view-transition-group(root) { animation-duration: .28s; }
+  ::view-transition-group(featured-cover) {
+    animation-duration: .46s;
+    animation-timing-function: cubic-bezier(.22, .75, .27, 1);
+  }
+  ::view-transition-image-pair(featured-cover) { overflow: clip; border-radius: 5px; }
+  ::view-transition-old(featured-cover), ::view-transition-new(featured-cover) { height: 100%; object-fit: cover; }
+}
