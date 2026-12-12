@@ -86,6 +86,7 @@
     <link rel="stylesheet" href="/cover-transition.css">
     <script async src="/cover-transition.js" blocking="render"></script>
     <script type="module" src="/src/homeMotion.js"></script>
+    <script type="module" src="/src/wechatContact.js"></script>
     <script>
       function resolveLegacyHome() {
         const target = { '#desktop': '/', '#portfolio': '/products/', '#works': '/products/', '#home': '/' }[location.hash];
@@ -193,7 +194,8 @@
           <h2 id="about-title"><small>03 / ABOUT</small>关于我</h2>
           <p>我是赫什，喜欢从日常的小麻烦里找灵感。做完一个产品，我也会写下为什么这么做，哪些地方又改了主意。</p>
           <p>我在知乎聊产品，在掘金写开发实践，也在 B 站做通辽宇宙相关的视频。</p>
-          <nav aria-label="我的公开账号">
+          <nav aria-label="联系与公开账号">
+            <a class="wechat-contact" href="/wechat-qr.png">微信联系</a>
             <a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a>
             <a href="https://juejin.cn/user/2664871918047063" target="_blank" rel="noopener">掘金 ↗</a>
             <a href="https://space.bilibili.com/58333954" target="_blank" rel="noopener">哔哩哔哩 ↗</a>
@@ -203,5 +205,16 @@
       </section>
     </main>
     <footer class="site-footer"><span>© Hresh赫什</span><div><a href="/products/">作品集</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
+    <dialog class="contact-dialog" id="wechat-contact" aria-labelledby="wechat-title" aria-describedby="wechat-instructions">
+      <div class="contact-panel">
+        <form method="dialog">
+          <button type="submit" aria-label="关闭微信二维码" autofocus>×</button>
+        </form>
+        <h2 id="wechat-title">添加我的微信</h2>
+        <p id="wechat-instructions">用微信扫一扫添加好友。手机上可保存二维码，再从微信扫一扫的相册中选取。</p>
+        <img src="/wechat-qr.png" alt="Hresh 的微信好友二维码" width="430" height="430" loading="lazy">
+        <a href="/wechat-qr.png" download="hresh-wechat.png">保存二维码 <span aria-hidden="true">↓</span></a>
+      </div>
+    </dialog>
   </body>
 </html>

@@ -123,7 +123,35 @@
 .about img { position: absolute; right: 0; top: 2rem; width: 4.5rem; height: auto; }
 .about h2 { margin-bottom: 1.7rem; }
 .about p + p { margin-top: .35rem; }
-.about nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.9rem, 2vw, 1.85rem); margin-top: .6rem; }
+.about nav { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem clamp(.9rem, 2vw, 1.85rem); margin-top: .8rem; }
+.about .wechat-contact {
+  padding-inline: .9rem; border: 1px solid var(--accent-border); border-radius: var(--radius-sm);
+  color: var(--accent-hover); background: var(--accent-soft); font-weight: 600;
+}
+.about .wechat-contact:hover { border-color: var(--accent); text-decoration: none; }
+.contact-dialog {
+  width: min(24rem, calc(100% - 2rem)); max-width: none; max-height: calc(100svh - 2rem); padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 16px; color: var(--ink); background: var(--panel);
+  box-shadow: 0 18px 70px #0009; overscroll-behavior: contain;
+}
+.contact-dialog::backdrop { background: #02060bd6; }
+.contact-panel { position: relative; text-align: center; padding: clamp(1.25rem, 5vw, 1.75rem) 1.25rem .75rem; }
+.contact-panel h2 { margin: 0 2.5rem .55rem; font-size: 1.4rem; line-height: 1.35; }
+.contact-panel p { margin: 0 auto 1rem; max-width: 24em; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.contact-panel img {
+  display: block; width: min(100%, 16rem, 45svh); height: auto; margin: 0 auto .5rem; background: #fff;
+}
+.contact-panel a {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+  color: var(--accent); text-decoration: none; font-size: .925rem;
+}
+.contact-panel a:hover { text-decoration: underline; }
+.contact-panel button {
+  position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: var(--radius-sm); color: var(--muted); background: transparent;
+  font: 1.5rem/1 var(--sans); cursor: pointer;
+}
+.contact-panel button:hover { color: var(--ink); background: var(--accent-soft); }
 
 @media (max-width: 47.99rem) and (max-height: 43rem) {
   .intro { --bar: 4.6rem; }
