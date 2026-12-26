@@ -28,16 +28,20 @@ export function enableViewer(prints) {
   }
   prev.onclick = () => showPhoto(index - 1);
   next.onclick = () => showPhoto(index + 1);
+  enablePaging(viewer, image, prev, next);
+}
+
+export function enablePaging(viewer, surface, prev, next) {
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') prev.click();
     if (event.key === 'ArrowRight') next.click();
   });
 
   let start;
-  image.addEventListener('touchstart', event => {
+  surface.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, { passive: true });
-  image.addEventListener('touchend', event => {
+  surface.addEventListener('touchend', event => {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;

@@ -1,4 +1,4 @@
-import { enableViewer } from './photoViewer.js';
+import { enablePaging, enableViewer } from './photoViewer.js';
 import './life.css';
 
 const since = Date.parse('2023-04-27T00:00:00+08:00');
@@ -151,3 +151,50 @@ launch.onclick = () => {
   paint();
   editor.showModal();
 };
+
+function erqiBook() {
+  const entry = document.querySelector('.friends');
+  const book = document.querySelector('#erqi-book');
+  if (!book.showModal) return;
+  const pages = [...book.querySelectorAll('.book-spread')];
+  const [prev, write, next] = book.querySelectorAll('.book-actions button');
+  const gallery = book.querySelector('.book-actions a');
+  const last = pages.length - 1;
+  let current = 0;
+
+  function turn(index) {
+    const focused = document.activeElement;
+    pages[current].hidden = true;
+    current = index;
+    pages[current].hidden = false;
+    prev.disabled = index === 0;
+    next.disabled = index === last;
+    gallery.hidden = index === last && !launch.hidden;
+    write.hidden = !gallery.hidden;
+    if (next.disabled && (focused === next || focused === gallery)) (write.hidden ? gallery : write).focus();
+    if ((prev.disabled && focused === prev) || (write.hidden && focused === write)) next.focus();
+  }
+
+  entry.href = '#erqi-book';
+  entry.setAttribute('aria-haspopup', 'dialog');
+  function openBook() {
+    if (location.hash === entry.hash) {
+      turn(0);
+      book.showModal();
+    } else if (book.open) book.close();
+  }
+  window.addEventListener('hashchange', openBook);
+  book.addEventListener('close', () => {
+    if (location.hash === entry.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  });
+  prev.onclick = () => turn(current - 1);
+  next.onclick = () => turn(current + 1);
+  write.onclick = () => {
+    book.close();
+    launch.click();
+  };
+  enablePaging(book, book.querySelector('.book-pages'), prev, next);
+  openBook();
+}
+
+erqiBook();

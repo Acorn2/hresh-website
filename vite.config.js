@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { albumMarkup, invitation, viewer } from './src/seo/album.js';
+import { albumMarkup, erqiPages, invitation, viewer } from './src/seo/album.js';
 import SiteHeader from './src/components/SiteHeader.js';
 import { journalBookmarks, fragmentCards, pageCount } from './src/seo/lifeJournal.js';
 import { sections, workshopPreview, workshopPick } from './src/seo/portfolioDirectory.js';
@@ -62,6 +62,7 @@ export default defineConfig({
             };
           });
           return html
+            .replace('<!-- erqi pages -->', () => erqiPages)
             .replace('<!-- workshop pick -->', () => workshopPick)
             .replace('<!-- workshop preview -->', () => workshopPreview)
             .replace('<!-- journal bookmarks -->', () => journalBookmarks)

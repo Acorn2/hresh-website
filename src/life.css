@@ -13,7 +13,8 @@
 .scrapbook h3 { font: 700 clamp(1.2rem,1.7vw,1.55rem)/1.45 var(--display); margin: .32rem 0 .5rem; }
 .scrapbook small, .paging small { font: 600 .8rem/1.65 var(--mono); color: var(--link); }
 .scrapbook p { font-size: .96rem; color: #39475a; line-height: 1.86; }
-.scrapbook p + p, .letter p + p { margin-top: .6rem; }
+.journal-note { max-width: 50rem; margin-bottom: 1.6rem; line-height: 1.85; color: var(--muted); }
+.scrapbook p + p, .letter p + p, .journal-note p + p { margin-top: .6rem; }
 .print {
   position: relative; width: min(96%, 20rem); justify-self: center; align-self: start;
   padding: .55rem .55rem .35rem; border: 1px solid #59473341; background: white;
@@ -84,3 +85,74 @@
 }
 #life .album-entry span { color: inherit; }
 #life .album-entry:hover { background: #ffe887; }
+
+/* A photo print and a facing journal page. */
+#erqi-book {
+  --gutter: clamp(1.2rem, 3vw, 2.2rem);
+  width: min(94vw, 51rem); padding: 0; background: #fffaf0;
+  border: 5px solid #294d77; box-shadow: 0 5px 0 #19314f, 0 18px 60px #15253655;
+}
+#erqi-book form { z-index: 2; }
+.book-spread:not([hidden]) { display: grid; grid-template-columns: 48% 1fr; }
+.book-spread figure {
+  margin: 0; display: grid; place-content: center; justify-items: center; padding: 2.25rem 1.5rem 1.25rem;
+  background: radial-gradient(#9e836141 1px, transparent 1px) 0 0 / 14px 14px, #f7edd9;
+  box-shadow: inset -12px 0 18px -18px #645030;
+}
+.book-photo {
+  position: relative; rotate: -3deg; padding: .6rem; background: white;
+  box-shadow: 0 2px 4px #47331825, 1px 6px 14px #47331820; border-radius: 3px;
+}
+.book-photo::before {
+  content: ''; position: absolute; left: 28%; width: 44%; top: -.75rem; height: 1.65rem; rotate: 6deg;
+  background: repeating-linear-gradient(55deg,#fff5 0 3px,transparent 3px 6px), #ffda66de;
+}
+.book-photo img { display: block; max-width: 100%; max-height: min(41vw, 22rem, 57dvh); border-radius: 2px; }
+.book-spread figcaption { margin-top: 1.15rem; font-weight: 600; color: #63482c; rotate: -2deg; }
+.book-page {
+  padding: 4rem var(--gutter) 5.5rem; display: flex; flex-direction: column; justify-content: center;
+  background: repeating-linear-gradient(transparent 0 31px, #7392ba20 31px 32px);
+  border-left: 1px dashed #a8967a77; min-height: min(30rem, 84dvh);
+}
+.book-page small { font-weight: 650; color: var(--link); }
+.book-page h2 { margin: .7rem 0 1rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.45; }
+.book-page p { line-height: 2; margin: 0; color: #344257; }
+.book-page span { color: #795538; font: 600 .9rem var(--mono); margin-top: 1.2rem; }
+.book-actions {
+  position: absolute; left: calc(48% + var(--gutter)); bottom: 1.5rem; right: var(--gutter);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.book-actions button { height: 44px; border: var(--paper-border); border-radius: 24px; background: var(--panel); box-shadow: 1px 2px var(--ink); }
+.book-actions button:not(.book-write) { width: 44px; font-size: 1.3rem; }
+.book-actions button:disabled { opacity: .3; cursor: default; box-shadow: none; }
+.book-actions a, .book-write { color: var(--link); font-weight: 650; font-size: .9rem; }
+.book-actions button:is(.book-write,:enabled:hover) { background: var(--sun); color: var(--ink); }
+.book-write { padding-inline: .8rem; }
+@media (max-width: 46rem) {
+  #erqi-book { --gutter: 1.15rem; width: min(94vw, 26rem); }
+  .book-spread:not([hidden]) { grid-template-columns: 1fr; }
+  .book-spread figure { padding: 1.8rem 2.6rem 1.3rem; box-shadow: none; height: clamp(12rem, 39dvh, 20rem); }
+  .book-photo { padding: .42rem; }
+  .book-photo img { max-height: clamp(8rem, calc(39dvh - 4rem), 16rem); }
+  .book-spread figcaption { display: none; }
+  .book-page { padding: 1rem var(--gutter); min-height: 0; border-left: 0; border-top: 1px dashed #a8967a77; }
+  .book-page h2 { margin: .28rem 0 .5rem; }
+  .book-page p { font-size: .94rem; line-height: 1.78; min-height: 7.12em; }
+  .book-page span { margin-top: .65rem; font-size: .82rem; }
+  .book-actions { position: static; margin: 0 var(--gutter) 1rem; }
+  .book-write { font-size: .82rem; padding-inline: .45rem; }
+}
+@media (max-width: 46rem) and (max-height: 640px) {
+  .book-spread figure { height: 32dvh; padding-block: 1rem; }
+  .book-photo img { max-height: calc(32dvh - 3rem); }
+  .book-page { padding-block: .7rem; }
+  .book-page p { font-size: .88rem; line-height: 1.6; min-height: 6.4em; }
+}
+@media (min-width: 46.01rem) and (max-height: 520px) {
+  .book-spread figure { padding-block: 1.35rem .5rem; }
+  .book-page { padding-block: 2rem 4.25rem; }
+  .book-page h2 { margin-block: .3rem; font-size: 1.4rem; }
+  .book-page p { line-height: 1.65; }
+  .book-page span { margin-top: .6rem; }
+  .book-actions { bottom: .8rem; }
+}

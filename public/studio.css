@@ -111,23 +111,25 @@
   position: absolute; bottom: 3%; right: 1%; width: 55%; aspect-ratio: 1;
   border-radius: 45%; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.friends img, .doodles { position: absolute; height: auto; pointer-events: none; }
+.friends > img, .doodles { position: absolute; height: auto; pointer-events: none; }
 .doodles { inset: 0; width: 100%; }
-.friends img { filter: drop-shadow(1px 3px 1px #29211b22); }
+.friends > img { filter: drop-shadow(1px 3px 1px #29211b22); }
 .person { bottom: 5%; width: 72%; left: -1%; }
 .corgi { width: 48%; bottom: 3%; right: 1%; }
-.pet-hint {
-  position: absolute; right: 3%; top: 32%; rotate: 9deg; color: var(--link);
-  font-size: clamp(.75rem, 1.12vw, .92rem); font-weight: 600;
+.pet-print {
+  position: absolute; right: 2%; top: 8%; width: 35%; min-width: 3.3rem; rotate: 7deg;
+  display: grid; gap: .24em; padding: 1.4% 1.4% .35em; background: white;
+  border: 1px solid #59473341; box-shadow: var(--paper-shadow); border-radius: 3px;
+  font: 650 clamp(.7rem,2.6cqi,.875rem)/1.4 var(--sans); color: var(--link); text-align: center;
 }
-.pet-hint svg { position: absolute; top: 98%; right: -18%; width: 60%; stroke: currentColor; stroke-width: 2.6; fill: none; }
-.bubble:not(:empty) {
-  position: absolute; right: 1%; bottom: 47%; max-width: 51%; padding: .48em .6em; line-height: 1.45;
-  font-size: clamp(.78rem, 3.6cqi, .88rem); font-weight: 600; background: var(--panel); border: 1.5px solid; border-radius: 14px 14px 1px;
-  box-shadow: var(--shadow);
+.pet-print img { display: block; width: 100%; height: auto; }
+.pet-print::before {
+  content: ''; position: absolute; width: 52%; height: 15%; left: 24%; top: -8%; rotate: -6deg;
+  background: repeating-linear-gradient(55deg,#fff5 0 3px,transparent 3px 6px), #ffd969df;
 }
-.friends:disabled, .sky:disabled { cursor: default; }
-.friends:disabled .pet-hint, .friends.talking .pet-hint, .sky:disabled span { display: none; }
+.friends:is(:hover,:focus-visible) .pet-print { rotate: -3deg; scale: 1.07; }
+.sky:disabled { cursor: default; }
+.sky:disabled span { display: none; }
 
 /* A little capsule dispenser on a sheet of cream graph paper. */
 .gashapon {
@@ -514,7 +516,8 @@
     transform: translateY(-5px) rotate(-1deg); box-shadow: 0 9px 17px #92581826, 0 0 18px #ffd4743b;
   }
   .feature:is(:hover,:focus-visible)::before { transform: rotate(4deg); }
-  .scene-preview, .bubble:not(:empty) { animation: reveal-info .25s ease-out; }
+  .scene-preview { animation: reveal-info .25s ease-out; }
+  .pet-print { transition: rotate .2s, scale .2s; }
   .action:active, .welcome-links .primary:active { transform: translateY(2px); box-shadow: none; }
   @media (hover: hover) {
     .paper:not(.browse,.gashapon):hover { transform: translateY(-3px); }

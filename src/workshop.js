@@ -78,51 +78,6 @@ function gashapon() {
   dispenser.hidden = false;
 }
 
-function greet() {
-  const friends = document.querySelector('.friends');
-  const person = friends.querySelector('.person');
-  const corgi = friends.querySelector('.corgi');
-  const bubble = friends.querySelector('.bubble');
-  const lines = ['汪！再摸一下嘛～', '我叫二七，四月二十七号到的家。', '点右上角的月亮，有秘密星河哦！', '我请客，赫什做饭！', '今天也要记得遛我呀。'];
-  const frames = ['run-1', 'run-2', 'run-3', 'run-2', 'run-1', 'run-2', 'run-3', 'arrive'];
-  const path = (who, pose) => `/optimized/hresh-${who}-${pose}.png`;
-  let line = 0;
-  let step;
-  let reset;
-
-  friends.disabled = false;
-  for (const pose of new Set(frames)) new Image().src = path('corgi', pose);
-  for (const pose of ['greet', 'wave']) new Image().src = path('person', pose);
-  friends.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && !reduced.matches && !bubble.textContent) person.src = path('person', 'greet');
-  });
-  friends.addEventListener('pointerleave', () => {
-    if (!bubble.textContent) person.src = path('person', 'idle');
-  });
-  friends.addEventListener('click', () => {
-    clearTimeout(step);
-    clearTimeout(reset);
-    friends.classList.add('talking');
-    bubble.textContent = lines[line++ % lines.length];
-    person.src = path('person', 'wave');
-    let index = 0;
-    function run() {
-      if (reduced.matches || index === frames.length) {
-        corgi.src = path('corgi', 'sit');
-        return;
-      }
-      corgi.src = path('corgi', frames[index++]);
-      step = setTimeout(run, index === frames.length ? 350 : 95);
-    }
-    run();
-    reset = setTimeout(() => {
-      friends.classList.remove('talking');
-      bubble.textContent = '';
-      person.src = path('person', 'idle');
-    }, 2600);
-  });
-}
-
 function readCover() {
   const button = document.querySelector('.disguise');
   const novel = document.querySelector('.novel');
@@ -240,7 +195,6 @@ function fireworks() {
 }
 
 gashapon();
-greet();
 readCover();
 drawClue();
 fireworks();

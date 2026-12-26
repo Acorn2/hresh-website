@@ -11,13 +11,13 @@ export const entries = [
   },
   {
     date: '2019-05', kind: 'writing', title: '写下第一批技术笔记', art: 'notes',
-    text: '从矩阵卷积、Python 写起，在 CSDN 和掘金记下学到的东西。后来，那篇 Spring Boot 拦截器详解有了 12.6 万多次阅读。',
+    text: '那时我边学边做，顺手把心得写在 CSDN 和掘金上。从矩阵卷积、Python 写起，还想着以后能当个技术博主。',
     link: 'https://juejin.cn/post/6844904020675559432', action: '读拦截器详解',
   },
   {
-    date: '2021-07', kind: 'life', title: '从上海回到武汉发展', art: 'ticket',
-    text: '2021 年 7 月离开上海，回到家乡湖北的武汉。换了一座更熟悉踏实的城市，继续工作、写字和生活。',
-    link: '/#about', action: '看看现在的我',
+    date: '2021-07', kind: 'life', title: '从上海回到武汉', art: 'ticket',
+    text: '上海的工作机会确实更好。我当时更想跟女朋友在一起，就回了武汉。也是从那以后，我才开始自己做饭。',
+    link: '#kitchen', action: '看看我家的饭桌',
   },
   {
     date: '2021-09', kind: 'life', title: '回武汉后，自己开火了', photo: 'kitchen',
@@ -25,8 +25,8 @@ export const entries = [
     link: '#channel', action: '翻翻我的厨房笔记',
   },
   {
-    date: '2022-04', kind: 'writing', title: '坚持写作，攒下 301 篇原创', art: 'books',
-    text: '把 JVM 等工程笔记拆成一篇篇文章。回头数数，这几年在知乎、掘金和 CSDN 累计写了 301 篇原创，阅读合计超 120.7 万。',
+    date: '2022-04', kind: 'writing', title: '技术笔记还在写', art: 'books',
+    text: '学 JVM，就把学到的东西拆开来，一篇篇写。回头看，技术博主没做起来，写博客的习惯倒是一直留了下来。',
     link: '/#journal', action: '翻写作书签',
   },
   {
@@ -50,8 +50,8 @@ export const entries = [
     link: '#invite', action: '拆开二七的邀请函',
   },
   {
-    date: '2025-06', kind: 'web', title: '上线第一个产品《通辽宇宙》', cover: 'tongliao-universe',
-    text: '2025 年 6 月上线《通辽宇宙知识库》第一版——这是我真正上线的第一个产品，同期还做了一个小程序，从写文章跨进了做产品。',
+    date: '2025-06', kind: 'web', title: '第一个产品上线了', cover: 'tongliao-universe',
+    text: '学着用 AI，我把脑子里的想法做成了《通辽宇宙知识库》。做这个公益项目全凭兴趣，看到那么多人喜欢，真挺开心的。',
     link: '/products/tongliao-universe/', action: '逛通辽宇宙',
   },
   {

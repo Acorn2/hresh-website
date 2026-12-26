@@ -81,3 +81,30 @@ export const albumMarkup = `<fieldset class="photo-filters">
   ${Object.entries(groups).map(filter).join('')}
 </fieldset>
 <div class="photo-wall">${photos.map(renderPhoto).join('')}</div>`;
+
+// Story order is separate from the gallery. The invitation belongs to the
+// kitchen there, and the opening portrait has no known capture date.
+const memories = [
+  ['ears', '为什么叫二七？', '本来只是帮朋友照顾一只三个月大的柯基。接回家那天是 2023 年 4 月 27 日，我就叫它二七。养着养着，就舍不得了。'],
+  ['claws', '到家刚好一个月', '翻相册才发现，二七到家满一个月那天，我给它和一只小龙虾拍了张合照。二七都扭过头去了，小龙虾还举着钳子。'],
+  ['wink', '又过了一个月', '还是那块木地板。这回二七坐在小风扇旁边。我按下快门，刚好赶上它眨了一下眼。'],
+  ['snow', '雪地里那串脚印', '那天夜里，二七站在围栏边上。照片右下角有一串浅浅的小脚印，一路通到它脚边。'],
+  ['feast', '二七请客，我掌勺', '到家一周年，我喊朋友们来家里吃饭。前一天，我用二七的口吻发了封请柬。最后还特意加了一句「请你们的家长代收并通知你们」。'],
+  ['ball', '再过两天，就三年了', '从小风扇旁边眯着眼的小狗，翻到草地上这个戴着小黄帽、叼着蓝皮球的家伙，一晃就快满三年了。'],
+];
+
+export const erqiPages = memories.map(([id, heading, text], i) => {
+  const [, date, , caption, alt] = photos.find(([key]) => key === id);
+  return `<article class="book-spread"${i ? ' hidden' : ''}>
+    <figure>
+      <div class="book-photo"><img src="/life/${id}-preview.jpg" alt="${escapeHtml(alt)}" loading="lazy"></div>
+      <figcaption>${escapeHtml(caption)}</figcaption>
+    </figure>
+    <div class="book-page">
+      <small>二七的成长手账　${i + 1} / ${memories.length}</small>
+      <h2>${escapeHtml(heading)}</h2>
+      <p>${escapeHtml(text)}</p>
+      <span>${date || '小时候的二七'}</span>
+    </div>
+  </article>`;
+}).join('');
