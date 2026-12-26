@@ -38,8 +38,11 @@ function renderProductHeading(name, breakBefore) {
 
 function renderProductsIndexPage() {
   const canonical = pageUrl('/products/');
-  const title = '产品作品集｜Hresh赫什';
-  const description = '浏览 Hresh赫什的独立产品与公开开发项目，包括网页应用、移动工具、桌面软件和 AI 创作与旅行插件。';
+  const title = '作品与弯路｜赫什的人生小屋';
+  const description = `赫什折腾过的 ${portfolioProducts.length} 件小物与弯路，按${sections.map(group => group.label).join('、')}整理。`;
+  if (sections.flatMap(group => group.products).length !== portfolioProducts.length) {
+    throw new Error('Unrecognized portfolio directory group');
+  }
   const image = `${siteUrl}/optimized/hresh-avatar-256.png`;
 
   const itemListElements = sections.flatMap((group) => group.products).map((product, index) => {
@@ -68,7 +71,7 @@ function renderProductsIndexPage() {
       {
         '@type': 'ItemList',
         '@id': `${canonical}#itemlist`,
-        name: 'Hresh赫什独立产品作品集',
+        name: 'Hresh赫什的作品与弯路',
         numberOfItems: portfolioProducts.length,
         itemListElement: itemListElements,
       },
@@ -90,7 +93,7 @@ function renderProductsIndexPage() {
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#fff9ec" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
@@ -117,7 +120,7 @@ function renderProductsIndexPage() {
     ${renderToStaticMarkup(createElement(SiteHeader, { section: 'directory' }))}
     <main>
       <header class="directory-header">
-        <h1>作品集</h1>
+        <h1>作品与弯路</h1>
         <p>${portfolioProducts.length} 件作品</p>
       </header>
       <nav class="directory-nav" aria-label="按用途浏览">${directoryNav}</nav>
@@ -191,7 +194,7 @@ function renderProductPage(page, product) {
     <meta name="description" content="${escapeHtml(page.description)}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Hresh赫什" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#fff9ec" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />

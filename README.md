@@ -1,6 +1,6 @@
 # Hresh赫什个人网站
 
-Hresh赫什的个人门户。首页用会振翅的蝴蝶、旋转的地球和交扣的链环展示三件作品。点击画面或左右滑动可以切换，点击作品名进入详情。下方保留作品集、开发手记与作者的公开账号。
+赫什的人生小屋。首页默认打开暖昼手账，可以摸摸柯基二七、随机翻阅 24 枚人生碎片、体验三张互动卡，或按生活场景浏览作品。点击「夜间彩蛋」或打开 `/#night-exhibit` 进入秘密星河，看燕尾蝶、星轨地球、光之链环与星空柯基。点击夜空吹散星砂，横滑、左右方向键或底部按钮切换展品。前三件可进入详情。按 Esc 或开灯回到手账。沿着年轮可翻到 23 件小物与弯路、两组写作书签、个人明信片与离线手账便签。
 
 ## Development
 
@@ -19,8 +19,10 @@ npm run preview
 ## Project Structure
 
 - `index.html` 与 `public/studio.css` 维护首页，`vite.config.js` 在开发和构建时写入导航、作品总数和精选作品的结构化数据。
-- `src/homeMotion.js` 控制切换和暂停。`src/lib/particleForms.js` 定义三种造型，`src/lib/particleStage.js` 负责 WebGL 渲染。无 WebGL 时使用 `public/works/showcase/particles-*.webp` 静帧。
-- `public/works/covers/` 存放 16∶9 作品封面。每件作品的 `<名称>.jpg` 用于分享和图片回退，`<名称>-480.webp` 和 `<名称>-960.webp` 分别用于小图与大图。更新封面时同步检查 `homeData.js` 中的 `cover` 和 `visualCaption`，以及首页精选的 `srcset`。
+- `src/timeline/` 维护首页「我的年轮」。拖动长卷、进度条或点站牌可以跟着二七散步，切到 96 个月点阵可按类别翻看同一组回忆。
+- `src/workshop.js` 处理人物、柯基、扭蛋机和三张体验卡。`src/seo/lifeJournal.js` 维护文章书签和扭蛋选目。
+- `src/homeMotion.js` 管理首页模态展厅，控制切换和暂停。`src/lib/particleForms.js` 定义四种造型，`src/lib/particleStage.js` 负责 WebGL 渲染。无 WebGL 时使用 `public/works/showcase/particles-*.webp` 静帧或 `public/optimized/hresh-corgi-sit.png` 原图。
+- `public/works/covers/` 存放 16∶9 作品封面。每件作品的 `<名称>.jpg` 用于分享和图片回退，`<名称>-480.webp` 和 `<名称>-960.webp` 分别用于小图与大图。更新封面时同步检查 `homeData.js` 中的 `cover`、`pitch` 和 `visualCaption`，以及首页精选的 `srcset`。
 - `src/seo/productShowcase.js`、`public/product-showcase.css` 与 `public/works/showcase/` 提供通辽宇宙、收链、DevNook、自然博物馆、ReadCover 和组局记的详情页演示。点「播放演示」后加载对应素材，可以暂停、重播或切回封面。
 - `src/components/homeData.js` 与 `src/seo/portfolioDirectory.js`：产品信息和目录生成。
 - `src/components/SiteHeader.js` 与 `public/site-shell.css`：站点导航与视觉基础。
@@ -33,7 +35,7 @@ npm run preview
 
 ## Updating The Homepage
 
-产品信息集中维护在 `src/components/homeData.js`。更新首页精选时，在 `index.html` 同步检查作品链接、封面、短介绍以及手记入口。首屏按作品路径读取精选标题，替换作品时要同步检查 `src/homeMotion.js` 的映射、首屏默认链接、粒子造型和静帧。公开链接仅在确认可访问后再补充，避免把未上线产品误导为公开服务。
+产品信息集中维护在 `src/components/homeData.js`。更新首页精选时，在 `index.html` 同步检查作品链接、封面、短介绍以及手记入口。替换展品时要同步检查 `index.html` 中的展签、作品路径、粒子造型和静帧。公开链接仅在确认可访问后再补充，避免把未上线产品误导为公开服务。
 
 ## 致谢与二次开发说明
 

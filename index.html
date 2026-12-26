@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="我是赫什，一名用 AI 把想法做成产品的独立开发者。在这里逛逛我的作品，读一读开发手记。" />
+    <meta name="description" content="翻开赫什的数字手账，看看 2018–2026 的人生年轮、三花柯基二七、用 AI 做的小物和走过的弯路。" />
     <meta name="author" content="Hresh赫什" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#fff9ec" />
     <link rel="canonical" href="https://www.hreshhao.com/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.hreshhao.com/" />
     <link rel="alternate" hreflang="x-default" href="https://www.hreshhao.com/" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hresh赫什" />
-    <meta property="og:title" content="Hresh赫什｜用 AI 把想法做成产品" />
-    <meta property="og:description" content="独立开发者 Hresh赫什的产品作品集、公开构建记录与 AI 实践。" />
+    <meta property="og:title" content="赫什的人生小屋｜记录人生的数字手账 · Hresh赫什" />
+    <meta property="og:description" content="翻开赫什的数字手账，看看 2018–2026 的人生年轮、三花柯基二七、用 AI 做的小物和走过的弯路。" />
     <meta property="og:url" content="https://www.hreshhao.com/" />
     <meta property="og:image" content="https://www.hreshhao.com/optimized/hresh-avatar-256.png" />
     <meta property="og:image:alt" content="Hresh赫什头像" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Hresh赫什｜用 AI 把想法做成产品" />
-    <meta name="twitter:description" content="独立开发者 Hresh赫什的产品作品集、公开构建记录与 AI 实践。" />
+    <meta name="twitter:title" content="赫什的人生小屋｜记录人生的数字手账 · Hresh赫什" />
+    <meta name="twitter:description" content="翻开赫什的数字手账，看看 2018–2026 的人生年轮、三花柯基二七、用 AI 做的小物和走过的弯路。" />
     <meta name="twitter:image" content="https://www.hreshhao.com/optimized/hresh-avatar-256.png" />
     <script type="application/ld+json">
       {
@@ -39,6 +39,7 @@
               "https://www.zhihu.com/people/hao-an-kang",
               "https://space.bilibili.com/58333954",
               "https://juejin.cn/user/2664871918047063",
+              "https://blog.csdn.net/Herishwater",
               "https://github.com/Acorn2"
             ]
           },
@@ -46,7 +47,7 @@
             "@type": "WebSite",
             "@id": "https://www.hreshhao.com/#website",
             "name": "Hresh赫什",
-            "description": "Hresh赫什关于独立开发、AI 实践与产品构建的个人网站。",
+            "description": "翻开赫什的数字手账，看看 2018–2026 的人生年轮、三花柯基二七、用 AI 做的小物和走过的弯路。",
             "url": "https://www.hreshhao.com/",
             "publisher": { "@id": "https://www.hreshhao.com/#hresh" },
             "inLanguage": "zh-CN",
@@ -59,7 +60,7 @@
             "@type": "WebPage",
             "@id": "https://www.hreshhao.com/#webpage",
             "url": "https://www.hreshhao.com/",
-            "name": "Hresh赫什｜用 AI 把想法做成产品",
+            "name": "赫什的人生小屋｜记录人生的数字手账 · Hresh赫什",
             "isPartOf": { "@id": "https://www.hreshhao.com/#website" },
             "about": { "@id": "https://www.hreshhao.com/#hresh" },
             "mainEntity": { "@id": "https://www.hreshhao.com/#hresh" },
@@ -77,7 +78,7 @@
         ]
       }
     </script>
-    <title>Hresh赫什｜独立开发者 · 用 AI 把想法做成产品</title>
+    <title>赫什的人生小屋｜记录人生的数字手账 · Hresh赫什</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
@@ -85,11 +86,13 @@
     <link rel="stylesheet" href="/studio.css">
     <link rel="stylesheet" href="/cover-transition.css">
     <script async src="/cover-transition.js" blocking="render"></script>
+    <script type="module" src="/src/workshop.js"></script>
+    <script type="module" src="/src/timeline/index.js"></script>
     <script type="module" src="/src/homeMotion.js"></script>
     <script type="module" src="/src/wechatContact.js"></script>
     <script>
       function resolveLegacyHome() {
-        const target = { '#desktop': '/', '#portfolio': '/products/', '#works': '/products/', '#home': '/' }[location.hash];
+        const target = { '#desktop': '/', '#portfolio': '/products/', '#home': '/' }[location.hash];
         if (target) location.replace(target);
       }
       resolveLegacyHome();
@@ -99,52 +102,211 @@
   <body>
     <!-- site masthead -->
     <main>
-      <section class="intro" aria-labelledby="name">
-        <div class="universe" aria-hidden="true">
-          <canvas></canvas>
-        </div>
-        <div class="intro-body frame">
-          <div class="intro-copy">
-            <p class="identity"><span></span>独立开发者 <i></i> 赫什</p>
-            <h1 id="name">Hresh<span>.</span></h1>
-            <p class="statement">用 AI，把想法做成产品。</p>
-            <div class="intro-actions">
-              <a class="explore" href="#selected">探索作品 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 5l14 14M7 19h12V7"/></svg></a>
-              <a href="#journal">开发手记 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="sculpture">
-            <img src="/works/showcase/particles-0.webp" alt="" width="800" height="800">
-            <button type="button" hidden aria-label="切换到下一件作品"></button>
-            <span class="sculpture-cursor" aria-hidden="true"></span>
-            <span class="sculpture-hint" aria-hidden="true">
-              <span>点击切换作品</span><span>左右滑动切换作品</span>
+      <section class="frame bento-hero" aria-label="赫什的人生小屋">
+        <article class="paper welcome">
+          <p class="byline">人生手账 · Hresh 赫什</p>
+          <a class="tape" href="#timeline">✦ 2018–2026 持续记录</a>
+          <h1>把走过的路、写过的字，<br>和<span>认真活过的痕迹<svg viewBox="0 0 256 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q120 -3 250 7Q122 6 56 16"/></svg></span><br>留下来。</h1>
+          <p class="bio">31 岁普通程序员，写了 7 年博客，养着快 4 岁的三花柯基「二七」，也爱用 AI 做些顺手的小东西。</p>
+          <button class="friends" type="button" aria-label="和赫什打招呼，摸摸柯基" disabled>
+            <svg class="doodles" viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path fill="var(--bg-sky)" d="M17 209C-6 116 87 58 161 71S258 150 281 201S250 282 146 279S26 252 17 209"/>
+              <g stroke="var(--accent)" stroke-width="3.5"><path d="M41 50l-11-9m23-4-5-13m-19 42-14-1M248 208l9-8m-3 20 15-3"/></g>
+              <path fill="#f4d758" stroke="#27344a" stroke-width="2" d="M188 48q2 17 15 17-12 3-12 17-3-13-16-15 13-4 13-19ZM20 169q2 11 11 12-10 2-10 12-3-11-11-11 10-3 10-13Z"/>
+              <path d="M244 157c12-9 16 5-1 12-14-10-7-20 1-12Z" fill="#ff8563" stroke="#27344a" stroke-width="1.8"/>
+            </svg>
+            <img class="person" src="/optimized/hresh-person-idle.png" width="575" height="768" alt="">
+            <img class="corgi" src="/optimized/hresh-corgi-sit.png" width="640" height="640" alt="">
+            <span class="pet-hint">摸摸我
+              <svg viewBox="0 0 45 36" aria-hidden="true"><path d="M5 2Q44 3 29 30m-5-12 4 14 13-7"/></svg>
             </span>
+            <span class="bubble" role="status"></span>
+          </button>
+          <div class="welcome-links">
+            <a class="primary" href="#timeline">翻看我的年轮 <span aria-hidden="true">↓</span></a>
+            <a href="#works">逛逛全部小物 →</a>
+            <a class="wechat-contact" href="/wechat-qr.png">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 3 19l5-2a10 10 0 0 0 3 0m7-7c0-4-4-7-8-7-8 0-12 8-5 12"/><path d="M21 18l1 3-4-1c-10 2-11-10-2-10 5 0 9 4 5 8Z"/><path d="M7 9h.1M12 9h.1M15 15h.1M19 15h.1" stroke-width="2.6"/></svg>加微信聊聊</a>
           </div>
-        </div>
-        <div class="stage-bar frame">
-          <a href="#selected" class="scroll-cue" aria-label="向下浏览精选作品"><span></span>SCROLL TO EXPLORE</a>
-          <div class="exhibit">
-            <div class="exhibit-text" aria-live="off" aria-atomic="true">
-              <span class="serial">01 <i aria-hidden="true"></i> 03</span>
-              <a href="/products/nature-museum/">儿童 3D 自然博物馆</a>
-            </div>
-            <div class="controls" hidden>
-              <button type="button" aria-label="上一件作品" class="previous">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
-              </button>
-              <button type="button" aria-label="下一件作品" class="next">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-              </button>
-              <button type="button" aria-label="暂停动效" class="motion" hidden><span></span></button>
-            </div>
+        </article>
+        <article class="paper gashapon" aria-label="人生碎片扭蛋机">
+          <div class="pick">
+            <h2>随手翻一页</h2>
+            <!-- workshop pick -->
+            <a href="/products/">全部作品 →</a>
           </div>
+          <div class="dispenser" hidden>
+            <button class="crank" type="button">
+              <svg class="machine" viewBox="0 0 256 330" stroke="#203654" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="enamel">
+                    <stop stop-color="#ffbd48"/><stop offset=".18" stop-color="#ffe885"/><stop offset=".62" stop-color="#ffdb57"/><stop offset="1" stop-color="#ffac30"/>
+                  </linearGradient>
+                  <radialGradient id="glass" cx=".42" cy=".37" r=".64">
+                    <stop stop-color="#fffdf0"/><stop offset=".64" stop-color="#e2f6ff"/><stop offset=".89" stop-color="#a4d9fa"/><stop offset="1" stop-color="#6ba4da"/>
+                  </radialGradient>
+                  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+                    <feTurbulence type="fractalNoise" baseFrequency=".33" numOctaves="3" result="grain"/>
+                    <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="B"/>
+                  </filter>
+                  <g id="capsule" stroke-width="2.5">
+                    <circle r="22" fill="#fffcf1"/>
+                    <path d="M-22 0a22 22 0 0 1 44 0Q0 7-22 0Z" fill="currentColor"/>
+                    <path d="M19-10Q21 18-11 18A21 21 0 0 0 19-10Z" fill="#204571" opacity=".16" stroke="none"/>
+                    <path d="M-13-8Q-11-13-6-14" stroke="white" stroke-width="4"/>
+                    <path d="M-19 5q18 6 37 0" stroke-width="1.2"/>
+                  </g>
+                  <path id="shine" fill="#ffda48" d="M0-13Q1-2 10 0 1 2 0 13-2 2-10 0-2-2 0-13Z"/>
+                  <path id="star" fill="#ffed85" d="M0-12 4-4 13-3 6 3 8 12 0 8-8 12-6 3-13-3-4-4Z"/>
+                </defs>
+                <ellipse cx="131" cy="301" rx="109" ry="12" fill="#ac6d22" opacity=".21" stroke="none"/>
+                <g filter="url(#pencil)">
+                  <use href="#shine" x="25" y="77"/>
+                  <use href="#shine" x="233" y="174"/>
+                  <path d="M211 52l6-13m5 22 13-9m-6 20 14-1M25 151l-11-6m9 18-15 2" stroke="#287bd2" stroke-width="4"/>
+                  <circle cx="129" cy="126" r="95" fill="url(#glass)" stroke-width="4"/>
+                  <circle cx="129" cy="126" r="89" stroke="#fff" opacity=".85" stroke-width="2"/>
+                  <path d="M66 53q14-25 62-25t63 25c4 7-3 10-10 8q-50-13-104 0-16 4-11-8Z" fill="url(#enamel)"/>
+                  <path d="M79 49q9-8 21-10" stroke="white" stroke-width="5"/>
+                  <use href="#star" transform="translate(129 28) scale(1.37)"/>
+                  <use href="#capsule" transform="translate(66 132) rotate(-42)" color="#62bdf8"/>
+                  <use href="#capsule" transform="translate(191 127) rotate(32)" color="#ff887a"/>
+                  <!-- A tiny corgi peeks over the capsules. -->
+                  <path fill="#ec983d" d="M90 108Q78 55 94 69L113 86Q128 81 145 86L164 68Q179 59 169 110C200 173 59 170 90 108Z"/>
+                  <path fill="#ffb19a" stroke-width="1.8" d="M94 98l-2-19 12 11m48 0 12-12-1 20"/>
+                  <path fill="#fffaf0" stroke="none" d="M129 87c-7 1-5 22-17 28-9 6-17-2-23 5q-1 28 40 28t40-28c-10-6-16 3-25-5-10-7-9-28-15-28"/>
+                  <path d="M106 110q4-9 10-1m26 0q5-8 10 1m-33 12q6 7 10-1 4 8 10 1"/>
+                  <path fill="#203654" d="M125 116q4-2 8 0l-4 4Z"/>
+                  <path d="M101 118h5m46 0h5" stroke="#ff9a81" stroke-width="5"/>
+                  <g class="capsules">
+                    <use href="#capsule" transform="translate(77 163) rotate(33)" color="#ff8970"/>
+                    <use href="#capsule" transform="translate(116 157) rotate(-28)" color="#ffd335"/>
+                    <use href="#capsule" transform="translate(154 153) rotate(23)" color="#7fcbb9"/>
+                    <use href="#capsule" transform="translate(188 165) rotate(-41)" color="#ffda48"/>
+                    <use href="#capsule" transform="translate(94 189) rotate(-18)" color="#6cb7ff"/>
+                    <use href="#capsule" transform="translate(138 187) rotate(25)" color="#ff877a"/>
+                    <use href="#capsule" transform="translate(173 195) rotate(-33)" color="#a599f5"/>
+                  </g>
+                  <path stroke="#fff" stroke-width="8" d="M72 82q-12 12-16 29m-2 12v4m146-36q9 15 9 30" opacity=".87"/>
+                  <path fill="url(#enamel)" stroke-width="4" d="M65 201l127-2q13 0 15 13l10 70H41l10-69q2-11 14-12Z"/>
+                  <path d="M64 220l-6 46" stroke="#fff8cf" stroke-width="6"/>
+                  <rect x="48" y="193" width="162" height="17" rx="8" fill="url(#enamel)"/>
+                  <path d="M59 198h98" stroke="#fffce7" stroke-width="3"/>
+                  <circle cx="103" cy="246" r="28" fill="#fff8de"/>
+                  <circle cx="103" cy="246" r="21" fill="#307dd0"/>
+                  <g class="knob">
+                    <rect x="94" y="222" width="18" height="48" rx="8" fill="#fffcf0"/>
+                    <path d="M106 231v30" stroke="#c1d6e8" stroke-width="4"/>
+                  </g>
+                  <path d="M149 265v-16a22 22 0 0 1 44 0v16Z" fill="#3b5580"/>
+                  <path d="M155 248q2-15 16-15t17 14" stroke="#233958" stroke-width="5"/>
+                  <rect x="145" y="260" width="52" height="10" rx="4" fill="#fff5cb"/>
+                  <rect x="36" y="278" width="187" height="22" rx="9" fill="#367fcf" stroke-width="4"/>
+                  <path d="M46 284h164" stroke="#9bd7ff" stroke-width="4"/>
+                  <use href="#capsule" transform="translate(43 291) rotate(-31) scale(1.18)" color="#ff816c"/>
+                  <use href="#shine" x="24" y="242"/>
+                </g>
+                <g class="prize"><use href="#capsule" color="#55acff"/></g>
+              </svg>
+              <span class="turn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 7M15 9l5 3 2-6" stroke-width="2.5"/></svg><span>扭一颗试试</span></span>
+            </button>
+            <div class="invitation">
+              <span>✦ 随机翻一页</span>
+              <h2>人生碎片扭蛋机</h2>
+              <p>一篇旧字，还是二七？</p>
+            </div>
+            <div class="prize-card" role="status" aria-atomic="true"></div>
+            <span class="discovered">已翻阅 <b>0</b> / __PAGE_COUNT__ 枚碎片</span>
+            <template><!-- fragment cards --></template>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="frame band" id="timeline" aria-labelledby="timeline-title">
+        <header class="section-head">
+          <h2 id="timeline-title"><small>02 / TIMELINE</small>我的年轮</h2>
+        </header>
+        <ol class="years-list">
+          <li><strong>2018 – 2021 · 毕业、去上海与回武汉</strong><p>2018 年 7 月毕业去上海做程序员，从 2019 年起在 CSDN、掘金、知乎写下技术笔记；2021 年 7 月回到家乡湖北的武汉继续生活与写作。</p></li>
+          <li id="erqi"><strong>2023 – 2024 · 迎来「二七」与沉潜写字</strong><p>2023 年 4 月 27 日接回 3 个月大的三花柯基「二七」（现在快 4 岁了）。这两年换到小公司工作，平时继续学技术、写文章，累计攒下 <b>301 篇原创</b>、120.7 万+ 阅读。</p></li>
+          <li><strong>2025 – 2026 · 陆续做出这些重点产品</strong><p>2025 年 6 月上线第一个产品《通辽宇宙知识库》初版、做了摸鱼阅读器《ReadCover》；2026 年重构《通辽宇宙》新版，陆续上线《云烟花》《聚会约朋友报名》《收链》《宠物照护助手》《儿童 3D 自然博物馆》《羊毛线报站》《亲子活动雷达》并开源 macOS 桌面端应用《DevNook》。</p></li>
+          <li><strong>2026 年底 · 安放进这间小屋</strong><p>把毕业 <b>8 年来的足迹</b>、7 年字迹、二七和这些打磨出来的网站、小程序与 App 收进这本手账，准备开始用视频记录下去。</p></li>
+        </ol>
+      </section>
+
+      <section class="frame band" id="works" aria-labelledby="toys-title">
+        <header class="section-head">
+          <h2 id="toys-title"><small>03 / LIVING ROOM</small>客厅里的小玩具</h2>
+          <a href="#selected">先看代表作 ↓</a>
+        </header>
+        <div class="toys">
+        <article class="paper toy reader">
+          <h2>
+            <svg class="sticker" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#65adff" d="M3 9q9-3 17 3 7-6 17-3v24q-9-3-17 2-8-5-17-2Z"/>
+              <path fill="#fffdf5" d="M6 5q8-2 14 4 6-6 14-4v23q-7-2-14 4-5-5-14-4ZM20 9v23"/>
+              <path fill="#f4d758" d="M25 6v11l3-3 3 2V5Z"/><path d="m10 13 6 2m-6 4 6 2"/>
+            </svg>
+            一键摸鱼伪装
+          </h2>
+          <div class="playground document">
+            <div aria-live="polite">
+              <div class="novel"><strong>第七章　会说话的柯基</strong><p>「别回头。」柯基压低了声音，<br>「你老板就站在你身后。」</p></div>
+              <div class="report" hidden><strong>季度项目进度表</strong><table><tbody><tr><th>需求梳理</th><td>已完成</td></tr><tr><th>方案评审</th><td>进行中</td></tr></tbody></table></div>
+            </div>
+            <button type="button" class="action disguise" hidden>老板来了！</button>
+          </div>
+          <a href="/products/readcover/">去体验 ReadCover ↗</a>
+        </article>
+        <article class="paper toy fireworks">
+          <h2>
+            <svg class="sticker" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#f4d758" d="M17 4Q19 18 31 19 19 21 17 35 15 22 3 19 15 18 17 4Z"/>
+              <path fill="#ff9163" d="M31 2q0 7 6 8-6 1-6 8-1-7-7-8 6-1 7-8Z"/>
+              <path d="m7 8 2 3m16 16 3 4m-21-4-3 4m29-5 3-2" stroke="#2b7fd8" stroke-width="3"/>
+            </svg>
+            点一下，放朵烟花
+          </h2>
+          <button type="button" class="playground sky" aria-label="在夜空放烟花" disabled>
+            <canvas aria-hidden="true"></canvas>
+            <span class="burst-count" role="status">0 朵</span>
+            <span class="sky-hint">点点夜空，放一朵烟花 ✧</span>
+          </button>
+          <a href="https://www.yunyanhua.top" target="_blank" rel="noopener">进入全国共享夜空 ↗</a>
+        </article>
+        <article class="paper toy archive">
+          <h2>
+            <svg class="sticker" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#f0ac39" d="M3 32V7q0-2 2-2h10l4 5h14v22Z"/>
+              <path fill="white" d="m8 12 21-6 5 18-21 4Z"/>
+              <path fill="#f4d758" d="M3 33 7 15h31l-4 18Z"/><path d="M12 21h9m-10 4h5"/>
+            </svg>
+            通辽宇宙线索抽签
+          </h2>
+          <div class="playground dossier">
+            <svg class="seal" viewBox="0 0 90 90" aria-hidden="true">
+              <circle cx="45" cy="45" r="41"/><circle cx="45" cy="45" r="36" stroke-dasharray="2 3"/>
+              <circle cx="45" cy="45" r="23"/><ellipse cx="45" cy="45" rx="11" ry="23"/><path d="M22 45h46M25 34q20 7 40 0M25 56q20-7 40 0M45 22v46"/>
+            </svg>
+            <div aria-live="polite" aria-atomic="true">
+              <small>线索 01 / 04</small>
+              <strong>莫罗尼</strong>
+              <p>科摩罗的首都</p>
+            </div>
+            <a href="/manuscripts/demo.html#tongliao">《奇葩小国》第 3 集 ↗</a>
+            <button class="action draw" type="button" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M12 12h.1M16 16h.1"/></svg>再抽一条线索
+            </button>
+          </div>
+          <a href="/products/tongliao-universe/">翻开通辽宇宙档案 ↗</a>
+        </article>
         </div>
       </section>
       <section class="frame band" id="selected" aria-labelledby="work-title">
         <header class="section-head">
-          <h2 id="work-title"><small>01 / SELECTED WORK</small>精选作品</h2>
-          <a href="/products/">全部 __PRODUCT_COUNT__ 件作品 <span aria-hidden="true">→</span></a>
+          <h2 id="work-title">先逛这三件代表作</h2>
+          <a href="#browse">更多实用小物 <span aria-hidden="true">→</span></a>
         </header>
         <div class="projects">
           <a class="feature" href="/products/tongliao-universe/">
@@ -157,7 +319,7 @@
             <picture data-cover="chain">
               <img src="/works/covers/linkbox-480.webp" srcset="/works/covers/linkbox-480.webp 480w, /works/covers/linkbox-960.webp 960w" sizes="(min-width:768px) min(28vw, 420px), 88vw" loading="lazy" width="480" height="270" alt="">
             </picture>
-            <div><small>iOS</small><h3>收链 LinkBox</h3><p>先存下网页，回头再整理</p></div>
+            <div><small>iOS</small><h3>收链 / LinkBox</h3><p>先存下网页，回头再整理</p></div>
           </a>
           <a class="feature" href="/products/nature-museum/">
             <picture data-cover="wings">
@@ -167,11 +329,22 @@
           </a>
         </div>
       </section>
+      <section class="frame paper browse" id="browse" aria-labelledby="browse-title">
+        <h2 id="browse-title">更多实用小物</h2>
+        <a href="/products/">查看全部 __PRODUCT_COUNT__ 件作品 →</a>
+        <!-- workshop preview -->
+      </section>
+
       <section class="frame band" id="journal" aria-labelledby="notes-title">
         <header class="section-head">
-          <h2 id="notes-title"><small>02 / JOURNAL</small>开发手记</h2>
+          <h2 id="notes-title"><small>04 / JOURNAL</small>书桌与字迹</h2>
           <a href="/manuscripts/">全部产品拆解 <span aria-hidden="true">→</span></a>
         </header>
+        <div class="stamps">
+          <div><strong>7 年</strong>持续写作 <small>2019–2026</small></div>
+          <div><strong>301 篇</strong>原创文章 <small>三平台去重</small></div>
+          <div><strong>120.7 万+</strong>累计阅读 <small>掘金与 CSDN</small></div>
+        </div>
         <div class="journal-grid">
           <article class="lead-story">
             <p class="kicker">通辽宇宙知识库</p>
@@ -179,32 +352,80 @@
             <p>我还记得视频里的人物，却想不起他出现在哪一期。做通辽宇宙时，我把人物、国家和视频出处连在了一起。拿科摩罗来说，沿着人名就能一路翻回原片。</p>
             <a href="/manuscripts/demo.html#tongliao">看线索怎么连起来 <span aria-hidden="true">→</span></a>
           </article>
-          <div class="note-list">
-            <a href="/manuscripts/demo.html#linkbox"><small>收链 LinkBox</small><strong>为什么把收藏和整理分开？</strong><span aria-hidden="true">→</span></a>
-            <a href="/manuscripts/#devnook"><small>DevNook</small><strong>端口 3001 被谁占着？</strong><span aria-hidden="true">→</span></a>
-            <a href="https://zhuanlan.zhihu.com/p/2053590182176225236" target="_blank" rel="noopener"><small>云锦人物志 · 知乎</small><strong>从小说原文里，找出人物的衣着描写</strong><span aria-hidden="true">↗</span></a>
-            <a href="/manuscripts/#frame-loom"><small>FrameLoom</small><strong>把一份讲稿拆成可以修改的分镜</strong><span aria-hidden="true">→</span></a>
-            <a href="https://github.com/Acorn2/hresh-erqi-illustrations" target="_blank" rel="noopener"><small>二七 · GitHub</small><strong>用角色讲清文章里的动作和流程</strong><span aria-hidden="true">↗</span></a>
-          </div>
+          <fieldset class="bookmarks">
+            <legend>文章分组</legend>
+            <input id="recent" type="radio" name="writing" checked><label for="recent">2026 故事与复盘</label>
+            <input id="early" type="radio" name="writing"><label for="early">早期高阅读技术笔记</label>
+            <!-- journal bookmarks -->
+          </fieldset>
         </div>
+        <nav class="bookshelf" aria-label="写作平台">
+          <span>我的书架</span>
+          <a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a>
+          <a href="https://juejin.cn/user/2664871918047063" target="_blank" rel="noopener">掘金 ↗</a>
+          <a href="https://blog.csdn.net/Herishwater" target="_blank" rel="noopener">CSDN ↗</a>
+        </nav>
       </section>
+
       <section id="about" class="frame band about" aria-labelledby="about-title">
-        <img src="/optimized/hresh-avatar-256.png" width="112" height="112" alt="赫什和柯基" loading="lazy">
-        <div>
-          <h2 id="about-title"><small>03 / ABOUT</small>关于我</h2>
-          <p>我是赫什，喜欢从日常的小麻烦里找灵感。做完一个产品，我也会写下为什么这么做，哪些地方又改了主意。</p>
-          <p>我在知乎聊产品，在掘金写开发实践，也在 B 站做通辽宇宙相关的视频。</p>
+        <article class="postcard">
+          <span class="postmark" aria-hidden="true">HRESH STUDIO</span>
+          <img src="/optimized/hresh-avatar-256.png" width="112" height="112" alt="赫什和柯基" loading="lazy">
+          <h2 id="about-title"><small>05 / POSTCARD</small>关于赫什</h2>
+          <p>我是赫什，和二七一起住在这本手账里。我在知乎写做小工具的故事，在掘金和 CSDN 留技术笔记，也在 B 站顺着一句梗，翻找通辽宇宙里的老线索。</p>
+          <div class="stickers">
+            <span>🐶 快 4 岁的三花柯基「二七」</span><span>✍️ 7 年 301 篇字</span>
+            <span>☕ 从日常麻烦找灵感</span><span>🎬 通辽宇宙野生档案员</span>
+          </div>
           <nav aria-label="联系与公开账号">
             <a class="wechat-contact" href="/wechat-qr.png">微信联系</a>
             <a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a>
             <a href="https://juejin.cn/user/2664871918047063" target="_blank" rel="noopener">掘金 ↗</a>
+            <a href="https://blog.csdn.net/Herishwater" target="_blank" rel="noopener">CSDN ↗</a>
             <a href="https://space.bilibili.com/58333954" target="_blank" rel="noopener">哔哩哔哩 ↗</a>
             <a href="https://github.com/Acorn2" target="_blank" rel="noopener">GitHub ↗</a>
           </nav>
-        </div>
+        </article>
+        <article class="letter">
+          <p class="salutation">给路过的你 · 留一本自己的人生手账</p>
+          <h3>不一定要懂代码，<br>也不一定要买服务器</h3>
+          <p>朋友圈里的照片会沉下去，常用的平台也会变。哪怕是一张存在自己电脑里、双击就能打开的离线网页，也能收好你走过的路、养过的小动物、看过的风景和认真写下的字。</p>
+          <div class="stickers">
+            <span>📅 成长年轮时间线</span><span>📸 旅行与生活相册</span>
+            <span>📚 书影音与摘抄</span><span>🐾 宠物/孩子日记</span>
+          </div>
+          <a class="wechat-contact" href="/wechat-qr.png">想给自己做一本离线人生手账？来聊聊思路 →</a>
+        </article>
       </section>
     </main>
-    <footer class="site-footer"><span>© Hresh赫什</span><div><a href="/products/">作品集</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
+    <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><div><a href="/products/">作品集</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
+    <dialog id="night-exhibit" aria-labelledby="night-title">
+      <canvas aria-hidden="true"></canvas>
+      <div class="sculpture" aria-hidden="true"><img hidden alt=""></div>
+      <div class="night-bar">
+        <h2 id="night-title"><span aria-hidden="true">✦</span> 秘密星河 <small>· HRESH NIGHT EXHIBIT</small></h2>
+        <button class="night-exit" type="button" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          开灯回手账
+        </button>
+      </div>
+      <div class="plinth">
+        <div aria-live="polite" aria-atomic="true">
+          <h3><span></span><strong></strong></h3>
+          <div class="art-note"><span></span><a hidden>查看作品 ↗</a></div>
+        </div>
+        <div class="art-list" role="group" aria-label="选择展品">
+          <button type="button" data-work="/products/nature-museum/" data-note="儿童 3D 自然博物馆 · 与孩子一起转动蝴蝶标本"><span>01</span> 燕尾蝶</button>
+          <button type="button" data-work="/products/tongliao-universe/" data-note="通辽宇宙知识库 · 顺着线索找回那期视频"><span>02</span> 星轨地球</button>
+          <button type="button" data-work="/products/linkbox/" data-note="收链 LinkBox · 先存下网页，回头再整理"><span>03</span> 光之链环</button>
+          <button type="button" data-note="秘密星河守门员 · 拨动星砂给它挠挠下巴 ✨"><span>04</span> 星空柯基</button>
+        </div>
+        <div class="art-tools" hidden>
+          <button type="button" class="scatter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5Q10 13 17 14Q10 15 9 23Q8 15 1 14Q8 13 9 5ZM18 1v8m-4-4h8m-2 11v5m-2.5-2.5h5"/></svg>吹散星砂</button>
+          <button type="button" class="motion"></button>
+        </div>
+      </div>
+    </dialog>
     <dialog class="contact-dialog" id="wechat-contact" aria-labelledby="wechat-title" aria-describedby="wechat-instructions">
       <div class="contact-panel">
         <form method="dialog">

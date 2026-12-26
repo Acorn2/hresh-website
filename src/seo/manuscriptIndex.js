@@ -30,7 +30,7 @@ function renderEntry(product, openByDefault = false) {
 
 export function renderManuscriptIndex() {
   let openedFirst = false;
-  const groups = sections.map(group => `<section class="brief-group"><h2>${escapeHtml(group.label)}</h2>
+  const groups = sections.filter(group => group.products.some(manuscriptHref)).map(group => `<section class="brief-group"><h2>${escapeHtml(group.label)}</h2>
     <ul>${group.products.map(product => {
       const hasBrief = manuscriptBriefs.has(product.name);
       const shouldOpen = hasBrief && !openedFirst;
@@ -40,7 +40,7 @@ export function renderManuscriptIndex() {
   return `<!doctype html>
 <html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#05070d">
+  <meta name="theme-color" content="#fff9ec" />
   <title>产品拆解 · Hresh赫什</title><meta name="description" content="浏览 Hresh 的产品拆解，从使用场景看到具体结果。">
   <link rel="canonical" href="https://www.hreshhao.com/manuscripts/">
   <link rel="icon" href="/optimized/hresh-favicon.png"><link rel="stylesheet" href="/fonts/fonts.css">

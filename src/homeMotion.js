@@ -1,251 +1,226 @@
-import { createStage } from './lib/particleStage.js';
-
-const hero = document.querySelector('.intro');
-const canvas = hero.querySelector('canvas');
-const sculpture = hero.querySelector('.sculpture');
-const cursor = sculpture.querySelector('.sculpture-cursor');
+const dialog = document.querySelector('#night-exhibit');
+const entry = document.querySelector('.night-entry');
+const exit = dialog.querySelector('.night-exit');
+const canvas = dialog.querySelector('canvas');
+const sculpture = dialog.querySelector('.sculpture');
 const poster = sculpture.querySelector('img');
-const toggle = hero.querySelector('.motion');
-const controls = hero.querySelector('.controls');
-const exhibition = hero.querySelector('.exhibit');
-const exhibit = exhibition.querySelector('.exhibit-text a');
-const serial = hero.querySelector('.serial');
-const meter = serial.querySelector('i');
-const slideshowInterval = 12;
-const hintKey = 'hresh-sculpture-hint';
+const tools = dialog.querySelector('.art-tools');
+const toggle = tools.querySelector('.motion');
+const items = [...dialog.querySelectorAll('.art-list button')];
+const link = dialog.querySelector('.art-note a');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
-const cards = [...document.querySelectorAll('#selected .feature')];
-const works = ['nature-museum', 'tongliao-universe', 'linkbox'].map(slug =>
-  cards.find(card => card.pathname === '/products/' + slug + '/'));
-
+const background = document.querySelectorAll('.site-masthead, main, .site-footer');
 const state = {
-  from: 0, to: 0, progress: 1, time: 0, scatter: preference.matches ? 0 : .77, drift: 0, force: 0,
+  from: 0, to: 0, progress: 1, time: 0, scatter: 0, force: 0,
   aim: { x: 0, y: 0 }, cursor: { x: 0, y: 0 },
 };
-let stage;
-let paused = preference.matches;
-let visible = true;
+
+let stage, loading, frame, last, press, opener, center, fade;
 let selected = 0;
-let active = false;
-let automatic = true;
-let elapsed = 0;
-let frame;
-let last = 0;
 let radius = 1;
-let center;
-let scroll = 0;
-let press;
-let swiped = false;
-let hintTimer;
-let hintSeen = false;
-
-try {
-  hintSeen = sessionStorage.getItem(hintKey) === '1';
-} catch {
-  // The hint still works when session storage is unavailable.
-}
-
-function dismissHint() {
-  clearTimeout(hintTimer);
-  hintTimer = undefined;
-  hero.classList.remove('show-sculpture-hint');
-}
-
-function rememberHint() {
-  hintSeen = true;
-  try { sessionStorage.setItem(hintKey, '1'); } catch { /* Storage is optional. */ }
-}
-
-function offerHint() {
-  if (hintSeen || hintTimer || document.hidden) return;
-  hintTimer = setTimeout(() => {
-    rememberHint();
-    hero.classList.add('show-sculpture-hint');
-    hintTimer = setTimeout(dismissHint, 4900);
-  }, 1150);
-}
+let paused = preference.matches;
+let active = false;
+let pulseTime = 0;
+const visible = () => dialog.open && !dialog.classList.contains('closing') && !document.hidden;
 
 function caption() {
-  const current = works[selected];
-  exhibit.href = current.href;
-  exhibit.textContent = current.querySelector('h3').textContent;
-  serial.firstChild.nodeValue = '0' + (selected+1) + ' ';
-  hero.dataset.project = String(selected);
+  const current = items[selected];
+  dialog.dataset.project = selected;
+  items.forEach((item,i) => item.setAttribute('aria-pressed', i === selected));
+  dialog.querySelector('h3 span').textContent = current.firstElementChild.textContent;
+  dialog.querySelector('h3 strong').textContent = current.lastChild.textContent.trim();
+  dialog.querySelector('.art-note span').textContent = current.dataset.note;
+  link.hidden = !current.dataset.work;
+  if (link.hidden) link.removeAttribute('href');
+  else link.href = current.dataset.work;
 }
 
 function fallback() {
   cancelAnimationFrame(frame);
   stage = null;
-  canvas.hidden = toggle.hidden = true;
-  hero.classList.remove('is-autoplaying', 'has-pointer');
-  poster.src = '/works/showcase/particles-' + selected + '.webp';
+  canvas.hidden = tools.hidden = true;
+  poster.src = selected === 3 ? '/optimized/hresh-corgi-sit.png' : '/works/showcase/particles-' + selected + '.webp';
   poster.hidden = false;
 }
 
 function resize() {
-  if (!stage) return;
+  if (!visible() || !stage) return;
   const rect = canvas.getBoundingClientRect();
   const art = sculpture.getBoundingClientRect();
-  center = { x: art.left + art.width/2 - rect.left, y: art.top + art.height*.535 - rect.top };
-  radius = Math.min(art.width,art.height)*.415;
+  center = { x: rect.width/2, y: art.top - rect.top + art.height/2 };
+  radius = Math.min(art.width * .415, art.height * .535);
   stage.resize(rect,center,radius);
   stage.paint(state);
 }
 
-async function choose(direction, manual = true) {
-  if (manual) {
-    automatic = false;
-    exhibit.parentElement.setAttribute('aria-live', 'polite');
-    rememberHint();
-    dismissHint();
-    hero.classList.remove('is-autoplaying');
-  }
-  const next = (selected+direction+works.length) % works.length;
-  selected = next;
-  elapsed = 0;
-  if (automatic) meter.style.setProperty('--elapsed', 0);
+async function choose(index) {
+  selected = (index + items.length) % items.length;
+  const next = selected;
+  caption();
   if (!stage) {
-    caption();
-    fallback();
+    if (canvas.hidden) fallback();
     return;
   }
-  await stage.prepare(next);
-  if (next !== selected || !stage) return;
-  caption();
+  try {
+    await stage.prepare(next);
+  } catch {
+    if (next === selected) fallback();
+    return;
+  }
+  if (!stage || next !== selected) return;
   state.from = state.progress < .5 ? state.from : state.to;
   state.to = next;
-  state.progress = paused || state.from === next ? 1 : 0;
-  if (paused) stage.paint(state);
+  state.progress = paused || preference.matches || state.from === next ? 1 : 0;
+  if (paused && visible()) stage.paint(state);
 }
 
 function tick(now) {
-  // run() resets the clock on resume. A slow frame must not stretch the intro.
   const dt = last ? (now-last)/1000 : 0;
-  const maxRate = document.documentElement.clientWidth < 768 ? 30 : 60;
+  const maxRate = canvas.clientWidth < 768 ? 30 : 60;
   if (last && dt < 1/maxRate-.002) {
     frame = requestAnimationFrame(tick);
     return;
   }
   last = now;
-  const focus = document.activeElement;
-  if (automatic && !active && !exhibition.matches(':hover') &&
-      !(hero.contains(focus) && focus.matches(':focus-visible'))) {
-    elapsed += dt;
-    meter.style.setProperty('--elapsed', Math.min(elapsed / slideshowInterval, 1));
-    if (elapsed >= slideshowInterval) void choose(1, false);
+  if (!paused) {
+    state.time += dt;
+    state.progress = Math.min(1,state.progress + dt/1.35);
+    if (state.progress === 1) state.from = state.to;
+    state.force += (Number(active)-state.force)*Math.min(1,dt*8);
+    for (const axis of ['x','y']) {
+      const target = active ? Math.max(-1,Math.min(1,state.cursor[axis])) : 0;
+      state.aim[axis] += (target-state.aim[axis])*Math.min(1,dt*4);
+    }
   }
-  state.time += dt;
-  state.progress = Math.min(1,state.progress + dt/1.45);
-  if (state.progress === 1) state.from = state.to;
-  state.scatter = .77 * Math.max(0,1-state.time/1.55)**3;
-  state.drift += (scroll-state.drift)*Math.min(1,dt*6);
-  state.force += (Number(active)-state.force)*Math.min(1,dt*8);
-  for (const axis of ['x','y']) {
-    const target = active ? Math.max(-1,Math.min(1,state.cursor[axis])) : 0;
-    state.aim[axis] += (target-state.aim[axis])*Math.min(1,dt*4);
-  }
-  stage.paint(state, dt);
-  frame = requestAnimationFrame(tick);
+  pulseTime = Math.max(0,pulseTime-dt);
+  state.scatter = Math.min(1,(1.6-pulseTime)*5) * (pulseTime/1.4)**2;
+  stage.paint(state,dt);
+  if (!paused || pulseTime) frame = requestAnimationFrame(tick);
 }
 
 function run() {
   cancelAnimationFrame(frame);
   last = 0;
-  if (!stage) return;
-  const label = paused ? '播放动效' : '暂停动效';
-  toggle.setAttribute('aria-label',label);
-  toggle.title = label;
-  hero.classList.toggle('paused',paused);
-  if (paused) {
-    hero.classList.remove('has-pointer');
-    state.time = Math.max(state.time, 1.55);
-    state.from = state.to;
-    state.progress = 1;
-    state.scatter = state.drift = state.force = 0;
-    stage.paint(state);
-  } else if (visible && !document.hidden) {
-    frame = requestAnimationFrame(tick);
+  if (!stage || !visible()) return;
+  toggle.textContent = paused ? '播放' : '暂停';
+  dialog.classList.toggle('paused',paused);
+  if (!paused || pulseTime) frame = requestAnimationFrame(tick);
+  else stage.paint(state);
+}
+
+function pause(value) {
+  paused = value;
+  pulseTime = state.scatter = state.force = 0;
+  state.progress = 1;
+  run();
+}
+
+function scatter() {
+  if (!stage || !visible()) return;
+  if (preference.matches) {
+    canvas.animate([{ opacity: .76 }, { opacity: 1 }], 300);
+    return;
   }
+  pulseTime = 1.6;
+  run();
+}
+
+async function openGallery() {
+  if (dialog.open && !dialog.classList.contains('closing')) return;
+  if (!dialog.open) {
+    opener = document.activeElement === document.body ? entry : document.activeElement;
+    dialog.showModal();
+    background.forEach(element => { element.inert = true; });
+  }
+  dialog.classList.remove('closing');
+  fade?.cancel();
+  exit.focus({ preventScroll: true });
+  if (!preference.matches) fade = dialog.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], 360);
+  caption();
+  if (!loading) {
+    loading = import('./lib/particleStage.js').then(({ createStage }) => {
+      stage = createStage(canvas);
+      if (!stage) fallback();
+    }).catch(fallback);
+  }
+  await loading;
+  if (!stage) return;
+  tools.hidden = false;
+  if (!visible()) return;
+  resize();
+  if (state.to !== selected) await choose(selected);
+  run();
+}
+
+async function closeGallery() {
+  if (!dialog.open || dialog.classList.contains('closing')) return;
+  dialog.classList.add('closing');
+  cancelAnimationFrame(frame);
+  active = false;
+  press = null;
+  pulseTime = state.scatter = state.force = 0;
+  state.progress = 1;
+  if (location.hash === '#night-exhibit') {
+    history.replaceState(history.state,'',location.pathname + location.search);
+  }
+  if (!preference.matches) {
+    fade = dialog.animate([{ opacity: getComputedStyle(dialog).opacity }, { opacity: 0, offset: .6 }, { opacity: 0 }], 240);
+    await fade.finished.catch(() => {});
+    if (!dialog.classList.contains('closing')) return;
+  }
+  background.forEach(element => { element.inert = false; });
+  dialog.close();
+  opener?.focus({ preventScroll: true });
+  dialog.classList.remove('closing');
 }
 
 function point(event) {
-  if (!stage || paused || !center) return;
-  const rect = canvas.getBoundingClientRect();
-  state.cursor.x = (event.clientX-rect.left-center.x)/radius;
-  state.cursor.y = (center.y+rect.top-event.clientY)/radius;
-  active = true;
-  if (event.pointerType === 'mouse') {
-    const bounds = sculpture.getBoundingClientRect();
-    cursor.style.transform = `translate(${event.clientX - bounds.left}px, ${event.clientY - bounds.top}px)`;
-    hero.classList.add('has-pointer');
+  if (!stage || paused || !center || event.target.closest('button,a')) {
+    active = false;
+    return;
   }
+  state.cursor.x = (event.clientX-center.x)/radius;
+  state.cursor.y = (center.y-event.clientY)/radius;
+  active = true;
 }
 
-function leaveSculpture() {
-  active = false;
-  hero.classList.remove('has-pointer');
-}
-
-controls.hidden = false;
-sculpture.querySelector('button').hidden = false;
-hero.querySelector('.previous').addEventListener('click', () => choose(-1));
-hero.querySelector('.next').addEventListener('click', () => choose(1));
-sculpture.addEventListener('pointermove',point);
-sculpture.addEventListener('pointerdown', event => {
-  swiped = false;
-  press = event.clientX;
+dialog.addEventListener('pointermove',point);
+dialog.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || event.target.closest('button,a')) return;
+  press = event;
+  dialog.setPointerCapture(event.pointerId);
   point(event);
 });
-sculpture.addEventListener('pointerleave', leaveSculpture);
-sculpture.addEventListener('pointercancel', () => { leaveSculpture(); press = undefined; });
-sculpture.addEventListener('pointerup', event => {
+dialog.addEventListener('pointerleave', () => { active = false; });
+dialog.addEventListener('pointercancel', () => { active = false; press = null; });
+dialog.addEventListener('pointerup', event => {
+  if (event.pointerId !== press?.pointerId) return;
   if (event.pointerType !== 'mouse') active = false;
-  const delta = event.clientX - press;
-  press = undefined;
-  if (Math.abs(delta) > 36) {
-    swiped = true;
-    void choose(delta > 0 ? -1 : 1);
-  }
+  const dx = event.clientX - press.clientX;
+  const dy = event.clientY - press.clientY;
+  press = null;
+  if (Math.abs(dx) > Math.max(36,Math.abs(dy))) choose(selected + (dx > 0 ? -1 : 1));
+  else if (Math.hypot(dx,dy) < 10) scatter();
 });
-sculpture.addEventListener('click', event => {
-  if (!swiped || !event.detail) void choose(1);
+dialog.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  choose(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+  items[selected].focus({ preventScroll: true });
 });
-sculpture.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    void choose(event.key === 'ArrowLeft' ? -1 : 1);
-  }
-});
-toggle.addEventListener('click', () => { paused = !paused; run(); });
-preference.addEventListener('change', () => { paused = preference.matches; run(); });
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) dismissHint();
-  run();
-});
+items.forEach((item,i) => item.addEventListener('click',() => choose(i)));
+tools.querySelector('.scatter').addEventListener('click',scatter);
+toggle.addEventListener('click', () => pause(!paused));
+preference.addEventListener('change', () => pause(preference.matches));
 canvas.addEventListener('webglcontextlost',fallback);
-new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting !== visible) {
-    visible = entry.isIntersecting;
-    run();
-  }
-  if (entry.intersectionRatio >= .5) offerHint();
-  else dismissHint();
-}, { threshold: [0, .5] }).observe(hero);
-new ResizeObserver(resize).observe(hero);
-window.addEventListener('scroll', () => {
-  scroll = Math.min(.9, Math.max(0,window.scrollY/hero.offsetHeight-.08));
-}, {passive:true});
-
-try {
-  stage = createStage(canvas);
-  if (stage) {
-    resize();
-    poster.hidden = true;
-    toggle.hidden = false;
-    hero.classList.add('is-autoplaying');
-    run();
-  } else fallback();
-} catch (error) {
-  console.warn('使用静态作品预览',error);
-  fallback();
-}
+new ResizeObserver(resize).observe(sculpture);
+document.addEventListener('visibilitychange', () => { resize(); run(); });
+entry.addEventListener('click', openGallery);
+exit.addEventListener('click', closeGallery);
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeGallery(); });
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#night-exhibit') openGallery();
+  else closeGallery();
+});
+entry.hidden = false;
+if (location.hash === '#night-exhibit') openGallery();

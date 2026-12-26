@@ -3,18 +3,25 @@ import { createElement as h } from 'react';
 export default function SiteHeader({ section }) {
   const home = section === 'home' ? '' : '/';
   const nav = [
+    [home + '#timeline', '年轮', false],
     ['/products/', '作品', section === 'directory' || section === 'product'],
-    [home + '#journal', '手记', section === 'manuscripts'],
+    [home + '#journal', '字迹', section === 'manuscripts'],
     [home + '#about', '关于我', false],
   ];
   return h('header', { className: 'site-masthead' }, h('div', { className: 'masthead-inner' },
     h('a', { className: 'site-wordmark', href: '/', 'aria-label': 'Hresh赫什，返回首页' },
-      h('svg', { viewBox: '0 0 42 34', width: 36, height: 30, 'aria-hidden': true },
-        h('path', { fill: 'currentColor', d: 'M10 2h8L7 32H0zm23 0h8L30 32h-8z' }),
-        h('path', { fill: 'var(--accent)', d: 'M17 13h12l-4 8H13z' })),
-      'Hresh'),
+      h('img', { src: '/optimized/hresh-avatar-256.png', width: 42, height: 42, alt: '' }),
+      'Hresh', h('span', { 'aria-hidden': true }, '.')),
     h('nav', { 'aria-label': '主导航' }, ...nav.map(([href,label,current]) =>
       h('a', { key: href, href, 'aria-current': current ? 'location' : undefined }, label))),
-    h('a', { className: 'source-link', href: 'https://github.com/Acorn2', target: '_blank', rel: 'noopener' },
-      'GitHub', h('span', { 'aria-hidden': true }, '↗'))));
+    h('div', { className: 'masthead-tools' },
+      h('a', { className: 'source-link', href: 'https://github.com/Acorn2', target: '_blank', rel: 'noopener' },
+        'GitHub', h('span', { 'aria-hidden': true }, '↗')),
+      section === 'home' && h('button', {
+        type: 'button', className: 'night-entry', hidden: true, 'aria-label': '夜间彩蛋',
+        'aria-haspopup': 'dialog', 'aria-controls': 'night-exhibit',
+      },
+        h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true },
+          h('path', { d: 'M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2M18 1l1.2 3.8L23 6l-3.8 1.2L18 11l-1.2-3.8L13 6l3.8-1.2Z' })),
+        h('span', null, '夜间彩蛋')))));
 }

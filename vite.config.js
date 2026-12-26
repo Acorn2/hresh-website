@@ -3,7 +3,8 @@ import { defineConfig } from 'vite';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SiteHeader from './src/components/SiteHeader.js';
-import { sections } from './src/seo/portfolioDirectory.js';
+import { journalBookmarks, fragmentCards, pageCount } from './src/seo/lifeJournal.js';
+import { sections, workshopPreview, workshopPick } from './src/seo/portfolioDirectory.js';
 import { getProductHref, productPages } from './src/seo/productPages.js';
 
 function staticDirectoryIndex() {
@@ -54,6 +55,11 @@ export default defineConfig({
             };
           });
           return html.replace('<!-- site masthead -->', () => renderToStaticMarkup(createElement(SiteHeader, { section: 'home' })))
+            .replace('<!-- workshop pick -->', () => workshopPick)
+            .replace('<!-- workshop preview -->', () => workshopPreview)
+            .replace('<!-- journal bookmarks -->', () => journalBookmarks)
+            .replace('<!-- fragment cards -->', () => fragmentCards)
+            .replace('__PAGE_COUNT__', String(pageCount))
             .replaceAll('__PRODUCT_COUNT__', String(products.length))
             .replace('__FEATURE_COUNT__', String(items.length))
             .replace('__ITEM_LIST__', () => JSON.stringify(items).replaceAll('<', '\\u003c'));

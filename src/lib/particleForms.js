@@ -118,12 +118,12 @@ function butterfly(rand, put) {
   put(x+(rand()-.5)*haze*2, y+(rand()-.5)*haze*2, z+(rand()-.5)*haze*2, light, rgb, size);
 }
 
-function planet(rand, put, map) {
+function planet(rand, put, { map }) {
   const u = rand(), a = tau*rand();
   if (u < .14) {
     const angle = rand() < .6 ? -.32 : .51;
     const r = .97 + .08 * rand() + .14*sin(3*angle);
-    const x = r*cos(a), y = r*.18*sin(a);
+    const x = r*cos(a), y = -r*.22*sin(a);
     put(x*cos(angle)-y*sin(angle), y*cos(angle)+x*sin(angle), r*.89*sin(a),
       .17 + .8*rand()**6, [.34,.92,1], .85 + rand());
     return;
@@ -163,7 +163,85 @@ function chain(rand, put) {
     highlight,link>0 ? [1,.48,.13] : [.24,.64,1],1.25+rand()**2*1.3);
 }
 
-export function createForm(index, count, map) {
+const gold = [1, .66, .24];
+const moon = [.88, .96, 1];
+const cobalt = [.24, .54, 1];
+
+export async function loadCorgi() {
+  const { data, width, height } = await pixels('/optimized/hresh-corgi-sit.png');
+  const body = [], edges = [];
+  // Compare alpha as well as luminance so dark fur still has a sharp outer rim.
+  for (let y = 1; y < height-1; y++) {
+    for (let x = 1; x < width-1; x++) {
+      const i = (y*width+x)*4;
+      if (data[i+3] <= 45) continue;
+      let gradient = 0;
+      for (const j of [i-4,i+4,i-width*4,i+width*4]) {
+        gradient = Math.max(gradient, abs(data[i+3]-data[j+3]),
+          abs(data[i+1]-data[j+1]), abs(data[i+2]-data[j+2]));
+      }
+      // Discard the translucent sticker trim, keeping the ink immediately inside.
+      if (data[i+3] < 250) continue;
+      if (data[i+2] > 180 && (
+        (data[i-12+3] < 200 && data[i+12+3] < 200) ||
+        (data[i-width*12+3] < 200 && data[i+width*12+3] < 200)
+      )) continue;
+      if (gradient > 68) edges.push(i);
+      else body.push(i);
+    }
+  }
+  if (!edges.length || !body.length) throw Error('Empty corgi silhouette');
+  return { data, width, height, body, edges };
+}
+
+function corgi(rand, put, { dog }) {
+  const { data, width, height, edges, body } = dog;
+  const part = rand();
+  if (part < .018) {
+    const a = rand()*tau, r = .85+.46*rand();
+    put(r*cos(a), r*sin(a), rand()-.5, .24+rand()*.65, rand()<.45 ? gold : moon, .8+rand()*1.75);
+    return;
+  }
+  const edge = part < .288;
+  const pool = edge ? edges : body;
+  const i = pool[Math.floor(rand()*pool.length)];
+  const u = (i/4 % width + rand())/width;
+  const v = (Math.floor(i/4 / width) + rand())/height;
+  const x = (u-.533)*2, y = (.51-v)*2;
+  // Continuous relief: chest, cheek and projecting muzzle. Keep the pen lines
+  // on the same surface as the fur, including when the head tilts.
+  const dome = (cx,cy,w,h) => Math.exp(-(((x-cx)/w)**2 + ((y-cy)/h)**2));
+  const z = .29*dome(.12,-.31,.57,.4) + .34*dome(-.32,.29,.32,.31)
+    + .21*dome(-.61,.23,.18,.14) - .1 + .024*(rand()-.5);
+  const ink = data[i] < 125;
+  const face = u < .39 && v > .28 && v < .47;
+  const glint = face && data[i+2] > 185 && abs(u-.35)<.006 && abs(v-.335)<.006;
+  let rgb = ink ? cobalt : data[i]-data[i+2] > 78 ? gold : moon;
+  let size = 1.09 + 1.34*rand()**2;
+  let light = (edge ? .64 : .34) + .47*rand();
+  // Keep a clean shadow line on the muzzle. Light the adjacent cream fur
+  // instead of filling the nose, smile and pupils with bright points.
+  if (face && !ink) {
+    light *= 1.18;
+    size *= 1.08;
+    if (edge) rgb = gold;
+  }
+  if (rgb === gold) size *= 1.13;
+  if (ink && face) {
+    light = .055;
+    size = .72;
+  } else if (glint) {
+    light = 2;
+    size = 2;
+  } else if (rand() < .045) {
+    rgb = [1,.75,.35];
+    size *= 1.28;
+    light *= 1.65;
+  }
+  put(x,y,z,light,rgb,size);
+}
+
+export function createForm(index, count, assets = {}) {
   const rand = sequence(97+index*1701);
   const data = new Float32Array(count*8);
   let offset = 0;
@@ -177,14 +255,18 @@ export function createForm(index, count, map) {
     data[offset++] = color[2];
     data[offset++] = size;
   };
-  const sample = [butterfly, planet, chain][index];
-  for (let i = 0; i < count; i++) sample(rand,put,map);
+  const sample = [butterfly, planet, chain, corgi][index];
+  for (let i = 0; i < count; i++) sample(rand,put,assets);
   return data;
 }
 
-export async function loadMap() {
+export function loadMap() {
+  return pixels('/works/showcase/atlas-surface.png');
+}
+
+async function pixels(src) {
   const image = new Image();
-  image.src = '/works/showcase/atlas-surface.png';
+  image.src = src;
   await image.decode();
   const surface = document.createElement('canvas');
   surface.width = image.naturalWidth;

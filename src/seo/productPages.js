@@ -73,17 +73,16 @@ export const productPages = [
     ],
   },
   {
-    productName: '组局记 / Better Gathering',
-    headingBreakBefore: 'Better Gathering',
+    productName: '聚会约朋友报名',
     path: '/products/better-gathering/',
-    title: '组局记｜熟人聚会协作小程序｜Hresh赫什',
-    description: '用微信小程序一起提名聚会方案、投票和认领分工，聚会后把照片与回忆留在一起。',
-    audience: '适合需要一起安排聚会、分配任务并分享现场照片的亲友。',
+    title: '聚会约朋友报名｜熟人聚会约时间与报名小程序｜Hresh赫什',
+    description: '用微信小程序一起约聚会时间、限额报名候补与免登录 AA 算账，聚会后把照片与回忆留在一起。',
+    audience: '适合经常一起聚餐、打球、桌游或露营，需要约时间、报名和 AA 算账的熟人小群。',
     applicationType: 'MobileApplication',
     operatingSystem: '微信',
     faqs: [
-      ['怎么打开组局记？', '用微信扫描本页的小程序码，或在微信中搜索「组局记」。'],
-      ['聚会结束后还能做什么？', '参与者可以整理现场照片，查看回忆墙和月报。'],
+      ['怎么打开聚会约朋友报名？', '用微信扫描本页的小程序码，或在微信中搜索「聚会约朋友报名」。'],
+      ['聚会结束后还能做什么？', '参与者可以快速 AA 算账，并把现场照片收纳进聚会回忆相册。'],
     ],
   },
   {
