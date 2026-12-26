@@ -191,6 +191,8 @@ function renderProductPage(page, product) {
             <img src="${escapeHtml(product.qr.src)}" alt="${escapeHtml(product.name)}微信小程序码" width="160" height="160" />
             <p>${escapeHtml(product.qr.searchHint || '微信扫码打开小程序')}</p>
           </div>` : '';
+  const guide = page.guide ? `
+        <p class="lede">第一次来，可以从<a href="${escapeHtml(page.guide.href)}">${escapeHtml(page.guide.label)}</a>开始。${escapeHtml(page.guide.prompt)}</p>` : '';
   const capabilities = product.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
   const related = productPages.filter((item) => item.path !== page.path).map((item) => `<a href="${item.path}">${escapeHtml(item.productName)} <span aria-hidden="true">→</span></a>`).join('');
 
@@ -241,7 +243,7 @@ function renderProductPage(page, product) {
           <figcaption><span class="cover-label">${escapeHtml(product.visualCaption || product.category)}</span>${showcase?.controls || ''}</figcaption>
         </figure>
       </section>
-      <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2><ul class="capabilities">${capabilities}</ul></section>
+      <section class="content-block" aria-labelledby="capabilities-heading"><p class="eyebrow">CORE CAPABILITIES</p><h2 id="capabilities-heading">这个产品如何工作</h2>${guide}<ul class="capabilities">${capabilities}</ul></section>
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>
       <section class="content-block related" aria-labelledby="related-heading"><p class="eyebrow">MORE PRODUCTS</p><h2 id="related-heading">继续探索</h2><div>${related}</div></section>
     </main>

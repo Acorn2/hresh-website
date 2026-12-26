@@ -213,7 +213,10 @@ switchView(false, location.hash === '#erqi' ? erqi : 0);
 window.addEventListener('hashchange', () => {
   if (location.hash === '#erqi') switchView(false, erqi);
 });
-document.querySelector('.gashapon').addEventListener('click', event => {
+root.addEventListener('click', event => {
+  if (event.target.closest('.memory a')) stop();
+});
+document.addEventListener('click', event => {
   if (location.hash === '#erqi' && event.target.closest('a[href="#erqi"]')) switchView(false, erqi);
 });
 reduced.addEventListener('change', () => switchView(wall));

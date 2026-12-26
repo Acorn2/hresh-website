@@ -3,7 +3,7 @@ import { coverId, escapeHtml, optimizedWebp, previewHref } from './portfolioDire
 
 const stories = [
   ['2026-10 · 知乎', '我用 AI 帮阿姨做海报，差点把自己做成了“人肉接口”', 'https://zhuanlan.zhihu.com/p/2095568413053694567'],
-  ['2026-04 · 知乎', '我每周都请朋友来家里吃饭，后来做了个小程序把这些聚会留下来', 'https://zhuanlan.zhihu.com/p/2027010871646327849'],
+  ['手记拆解', '只记得一个人名，怎么找回那期视频？', '/manuscripts/demo.html#tongliao'],
   ['2026-10 · 知乎', '给孩子做自然科普网站，我为什么没让它一打开就讲解？', 'https://zhuanlan.zhihu.com/p/2091561829629805726'],
   ['2026-09 · 知乎', '除了《通辽宇宙》，我还做了 11 个产品', 'https://zhuanlan.zhihu.com/p/2084700685862429136'],
   ['手记拆解', '为什么把收藏和整理分开？（收链 LinkBox）', '/manuscripts/demo.html#linkbox'],
@@ -41,8 +41,13 @@ const labels = { tools: '实用小物', writing: '一篇旧字', life: '生活�
 const pages = [
   ...fragments('tools', ['bank-radar', 'city-fun-radar', 'linkbox', 'readcover', 'pets-care', 'better-gathering', 'tabnest']),
   ...[...stories, ...notes].map(([caption, title, href]) => ({ kind: 'writing', id: href, caption, title, href })),
-  { kind: 'life', id: 'erqi', title: '三花柯基「二七」', caption: '2023 年 4 月接回家，快 4 岁啦。', href: '#erqi', image: '/optimized/hresh-corgi-sit.png' },
-  ...fragments('life', ['travel-planning', 'nature-museum', 'tongliao-universe', 'cloud-fireworks']),
+  { kind: 'life', id: 'erqi', title: '三花柯基「二七」', caption: '名字就藏在到家那天的日期里。', href: '#erqi', image: '/optimized/hresh-corgi-sit.png' },
+  { kind: 'life', id: 'feast', title: '二七的邀请函', caption: '请小伙伴们携带家长赴宴。', href: '#invite', image: '/life/feast-small.jpg' },
+  { kind: 'life', id: 'kitchen', title: '我的美食视频号', caption: '视频停了，饭还在做。', href: '#channel', image: '/life/kitchen-small.jpg' },
+  { kind: 'life', id: 'ball', title: '二七的小黄帽', caption: '还有一只蓝皮球。', href: '#album', image: '/life/ball-small.jpg' },
+  { kind: 'life', id: 'ride', title: '骑车去东湖', caption: '朋友买了辆车，我也跟着入了坑。', href: '#east-lake' },
+  ...fragments('life', ['travel-planning']),
+  ...fragments('tools', ['nature-museum', 'tongliao-universe', 'cloud-fireworks']),
   ...fragments('open', ['devnook', 'frame-loom', 'chinese-native-editor', 'xhs-cover']),
 ];
 

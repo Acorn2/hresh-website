@@ -63,7 +63,8 @@ function gashapon() {
     if (crank.hasAttribute('aria-disabled')) return;
     const last = [...discovered].at(-1);
     const pool = cards.filter(card => discovered.size < cards.length ? !discovered.has(name(card)) : name(card) !== last);
-    const card = pool[Math.floor(Math.random() * pool.length)] || cards[0];
+    const choices = discovered.size ? pool : pool.filter(card => card.dataset.kind === 'life');
+    const card = choices[Math.floor(Math.random() * choices.length)] || cards[0];
     crank.setAttribute('aria-disabled', 'true');
     try {
       if (!reduced.matches && crank.animate) await spin();
@@ -82,7 +83,7 @@ function greet() {
   const person = friends.querySelector('.person');
   const corgi = friends.querySelector('.corgi');
   const bubble = friends.querySelector('.bubble');
-  const lines = ['汪！再摸一下嘛～', '老板来了，快点黄按钮！', '点右上角的月亮，有秘密星河哦！', '请给我放朵烟花吧！', '今天也要记得遛我呀。'];
+  const lines = ['汪！再摸一下嘛～', '我叫二七，四月二十七号到的家。', '点右上角的月亮，有秘密星河哦！', '我请客，赫什做饭！', '今天也要记得遛我呀。'];
   const frames = ['run-1', 'run-2', 'run-3', 'run-2', 'run-1', 'run-2', 'run-3', 'arrive'];
   const path = (who, pose) => `/optimized/hresh-${who}-${pose}.png`;
   let line = 0;

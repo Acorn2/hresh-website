@@ -1,0 +1,20 @@
+html:has(.paper-dialog[open]) { overflow: hidden; }
+.paper-dialog {
+  border: var(--paper-border); border-radius: 16px; color: var(--ink); background: var(--bg);
+  width: min(92vw, 46rem); max-height: 92dvh; padding: clamp(1rem, 3vw, 2rem); box-shadow: var(--shadow);
+}
+.paper-dialog::backdrop { background: #122337a8; }
+.paper-dialog > form[method=dialog] { position: absolute; right: .65rem; top: .65rem; }
+.paper-dialog > form[method=dialog] button, .paging button {
+  display: block; border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem;
+  line-height: 1; border: var(--paper-border); background: var(--bg-elevated); box-shadow: 1px 2px var(--ink);
+}
+.paper-dialog > form[method=dialog] button:hover, .paging button:hover { background: var(--sun); }
+#viewer { padding: .8rem; width: fit-content; max-width: 94vw; }
+#viewer img { display: block; max-width: 100%; height: auto; max-height: 70dvh; margin: auto; border-radius: 6px; }
+.paging { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; text-align: center; padding-top: .8rem; }
+.paging strong { display: block; }
+#invite summary svg { width: 1.65rem; stroke: var(--ink); stroke-width: 1.6; vertical-align: middle; margin-right: .5rem; }
+#invite blockquote { background: #fffdf6; border: 1px solid #d5b97b; padding: 1.1rem; margin: .2rem 0; box-shadow: var(--paper-shadow); }
+#invite footer { text-align: right; font-size: .87rem; margin-top: .8rem; }
+.paging button:disabled { visibility: hidden; }

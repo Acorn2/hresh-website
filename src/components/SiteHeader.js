@@ -4,6 +4,7 @@ export default function SiteHeader({ section }) {
   const home = section === 'home' ? '' : '/';
   const nav = [
     [home + '#timeline', '年轮', false],
+    [home + '#life', '生活', section === 'album'],
     ['/products/', '作品', section === 'directory' || section === 'product'],
     [home + '#journal', '字迹', section === 'manuscripts'],
     [home + '#about', '关于我', false],

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>生活相册 · 二七成长与赫什的厨房｜Hresh赫什</title>
+    <meta name="description" content="赫什的生活相册。翻翻二七长大的照片、回武汉后做的家常菜，拆开一封请小伙伴带上家长来吃饭的邀请函。">
+    <link rel="canonical" href="https://www.hreshhao.com/album/">
+    <meta name="theme-color" content="#fff9ec">
+    <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png">
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/site-shell.css">
+    <link rel="stylesheet" href="/src/album.css">
+    <script type="module">
+      import { enableViewer } from '/src/photoViewer.js';
+      enableViewer([...document.querySelectorAll('.snapshot > a[data-date]')]);
+      const invite = document.querySelector('#invite');
+      document.querySelector('.see-invite').addEventListener('click', () => { invite.open = true; });
+      if (location.hash === '#invite') invite.open = true;
+    </script>
+  </head>
+  <body>
+    <!-- site masthead -->
+    <main>
+      <a class="back" href="/#life">← 回到下班以后</a>
+      <header class="album-title">
+        <div>
+          <small>HRESH / PHOTO ALBUM</small>
+          <h1>生活相册</h1>
+          <p>我的相册里，很少有我。倒是有一桌桌饭，和一只叫二七的柯基。</p>
+        </div>
+        <div class="album-doodle" aria-hidden="true">
+          <svg viewBox="0 0 300 130" fill="none" stroke="#276caa" stroke-width="2.5" stroke-linecap="round">
+            <path stroke-dasharray="5 8" d="M4 101C57 137 114 39 74 48S86 134 194 79"/>
+            <path d="M147 25l12 9m-1-24 10 14m-12 24-14-3"/>
+            <path fill="#ffd755" stroke="#1d2433" d="M38 26q1 15 15 16-14 1-16 15-1-14-15-16 14-1 16-15Z"/>
+          </svg>
+          <img src="/optimized/hresh-corgi-arrive.png" alt="">
+        </div>
+      </header>
+      <section class="collection" aria-label="照片">
+        <!-- album photos -->
+        <aside class="keepsake">
+          <span>2024.04.26</span>
+          <!-- party invitation -->
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><a href="/#first-page">写下我的第一页 →</a></footer>
+    <!-- photo viewer -->
+  </body>
+</html>

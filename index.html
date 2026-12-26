@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Hresh赫什（独立开发者）的个人网站与数字手账：记录 2018–2026 人生年轮、柯基二七、301 篇博客，以及通辽宇宙知识库、ReadCover 等 AI 工具。" />
+    <meta name="description" content="赫什在武汉的生活手账。跟柯基二七散步，翻看从上海回武汉后的家常饭、聚会和写过的文章，逛逛用 AI 做的小工具，也给自己留下一页。" />
     <meta name="keywords" content="Hresh赫什,赫什的人生小屋,独立开发者,个人网站,数字手账,人生时间线,AI工具,通辽宇宙知识库,ReadCover,摸鱼阅读器,收链LinkBox,儿童3D自然博物馆,聚会约朋友报名,宠物照护助手,DevNook" />
     <meta name="author" content="Hresh赫什" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -13,13 +13,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hresh赫什" />
     <meta property="og:title" content="赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账" />
-    <meta property="og:description" content="Hresh赫什（独立开发者）的个人网站与数字手账：记录 2018–2026 人生年轮、柯基二七、301 篇博客，以及通辽宇宙知识库、ReadCover 等 AI 工具。" />
+    <meta property="og:description" content="赫什在武汉的生活手账。跟柯基二七散步，翻看从上海回武汉后的家常饭、聚会和写过的文章，逛逛用 AI 做的小工具，也给自己留下一页。" />
     <meta property="og:url" content="https://www.hreshhao.com/" />
     <meta property="og:image" content="https://www.hreshhao.com/optimized/hresh-avatar-256.png" />
     <meta property="og:image:alt" content="Hresh赫什与三花柯基二七头像" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账" />
-    <meta name="twitter:description" content="Hresh赫什（独立开发者）的个人网站与数字手账：记录 2018–2026 人生年轮、柯基二七、301 篇博客，以及通辽宇宙知识库、ReadCover 等 AI 工具。" />
+    <meta name="twitter:description" content="赫什在武汉的生活手账。跟柯基二七散步，翻看从上海回武汉后的家常饭、聚会和写过的文章，逛逛用 AI 做的小工具，也给自己留下一页。" />
     <meta name="twitter:image" content="https://www.hreshhao.com/optimized/hresh-avatar-256.png" />
     <script type="application/ld+json">
       {
@@ -99,6 +99,7 @@
     <link rel="stylesheet" href="/studio.css">
     <link rel="stylesheet" href="/cover-transition.css">
     <script async src="/cover-transition.js" blocking="render"></script>
+    <script type="module" src="/src/life.js"></script>
     <script type="module" src="/src/workshop.js"></script>
     <script type="module" src="/src/timeline/index.js"></script>
     <script type="module" src="/src/homeMotion.js"></script>
@@ -120,7 +121,7 @@
           <p class="byline">人生手账 · Hresh 赫什</p>
           <a class="tape" href="#timeline">✦ 2018–2026 持续记录</a>
           <h1>把走过的路、写过的字，<br>和<span>认真活过的痕迹<svg viewBox="0 0 256 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q120 -3 250 7Q122 6 56 16"/></svg></span><br>留下来。</h1>
-          <p class="bio">31 岁普通程序员，写了 7 年博客，养着快 4 岁的三花柯基「二七」，也爱用 AI 做些顺手的小东西。</p>
+          <p class="bio">我是赫什，住在武汉的程序员。写了 7 年博客，爱用 AI 做些小东西。下班后做饭、遛二七，偶尔骑车去东湖。</p>
           <button class="friends" type="button" aria-label="和赫什打招呼，摸摸柯基" disabled>
             <svg class="doodles" viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path fill="var(--bg-sky)" d="M17 209C-6 116 87 58 161 71S258 150 281 201S250 282 146 279S26 252 17 209"/>
@@ -137,9 +138,8 @@
           </button>
           <div class="welcome-links">
             <a class="primary" href="#timeline">翻看我的年轮 <span aria-hidden="true">↓</span></a>
-            <a href="#works">逛逛全部小物 →</a>
-            <a class="wechat-contact" href="/wechat-qr.png">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 3 19l5-2a10 10 0 0 0 3 0m7-7c0-4-4-7-8-7-8 0-12 8-5 12"/><path d="M21 18l1 3-4-1c-10 2-11-10-2-10 5 0 9 4 5 8Z"/><path d="M7 9h.1M12 9h.1M15 15h.1M19 15h.1" stroke-width="2.6"/></svg>加微信聊聊</a>
+            <a href="#album">认识二七 →</a>
+            <a href="#first-page">我也想记录 →</a>
           </div>
         </article>
         <article class="paper gashapon" aria-label="人生碎片扭蛋机">
@@ -226,7 +226,7 @@
             <div class="invitation">
               <span>✦ 随机翻一页</span>
               <h2>人生碎片扭蛋机</h2>
-              <p>一篇旧字，还是二七？</p>
+              <p>今天会翻到谁的故事？</p>
             </div>
             <div class="prize-card" role="status" aria-atomic="true"></div>
             <span class="discovered">已翻阅 <b>0</b> / __PAGE_COUNT__ 枚碎片</span>
@@ -242,15 +242,83 @@
         </header>
         <ol class="years-list">
           <li><strong>2018 – 2021 · 毕业、去上海与回武汉</strong><p>2018 年 7 月毕业去上海做程序员，从 2019 年起在 CSDN、掘金、知乎写下技术笔记；2021 年 7 月回到家乡湖北的武汉继续生活与写作。</p></li>
-          <li id="erqi"><strong>2023 – 2024 · 迎来「二七」与沉潜写字</strong><p>2023 年 4 月 27 日接回 3 个月大的三花柯基「二七」（现在快 4 岁了）。这两年换到小公司工作，平时继续学技术、写文章，累计攒下 <b>301 篇原创</b>、120.7 万+ 阅读。</p></li>
-          <li><strong>2025 – 2026 · 陆续做出这些重点产品</strong><p>2025 年 6 月上线第一个产品《通辽宇宙知识库》初版、做了摸鱼阅读器《ReadCover》；2026 年重构《通辽宇宙》新版，陆续上线《云烟花》《聚会约朋友报名》《收链》《宠物照护助手》《儿童 3D 自然博物馆》《羊毛线报站》《亲子活动雷达》并开源 macOS 桌面端应用《DevNook》。</p></li>
+          <li><strong>2021 – 2022 · 回武汉学做饭</strong><p>回武汉后才开始自己做饭。2022 年上半年还做过一阵美食视频号。<a href="#kitchen">看看我家的饭桌 →</a></p></li>
+          <li id="erqi"><strong>2023 – 2024 · 家里多了个二七</strong><p>2023 年 4 月 27 日，帮朋友照顾一只三个月大的柯基，养着养着就成了自己的。第二年，二七请朋友们来家里吃饭。<a href="#party">看看那天的邀请函 →</a></p></li>
+          <li><strong>2025 – 2026 · 从写文章到做产品</strong><p>2025 年 6 月上线第一个产品《通辽宇宙知识库》初版、做了摸鱼阅读器《ReadCover》；2026 年重构《通辽宇宙》新版，陆续上线《云烟花》《聚会约朋友报名》《收链》《宠物照护助手》《儿童 3D 自然博物馆》《羊毛线报站》《亲子活动雷达》并开源 macOS 桌面端应用《DevNook》。</p></li>
           <li><strong>2026 年底 · 安放进这间小屋</strong><p>把毕业 <b>8 年来的足迹</b>、7 年字迹、二七和这些打磨出来的网站、小程序与 App 收进这本手账，准备开始用视频记录下去。</p></li>
         </ol>
       </section>
 
+      <section class="frame band" id="life" aria-labelledby="life-title">
+        <header class="section-head">
+          <h2 id="life-title"><small>03 / LIFE</small>下班以后</h2>
+          <a class="album-entry" href="/album/">翻开生活相册 <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="scrapbook">
+          <article id="album">
+            <a class="print" href="/life/ball.jpg" data-date="2026.04.25">
+              <img src="/life/ball.jpg" width="900" height="1200" loading="lazy" alt="二七戴着小黄帽，在草地上叼着蓝球">
+              <span>小黄帽，蓝皮球</span>
+            </a>
+            <div>
+              <small>到家于 2023.04.27 <span id="together"></span></small>
+              <h3>四月二十七号，叫你二七吧</h3>
+              <p>朋友忙，我把这只三个月大的三花柯基接了回来，顺手拿当天的日期给它取了名。本来只是帮忙，养着养着就舍不得了。</p>
+              <p>后来翻相册才发现，到家满一个月，拍到了它和小龙虾对视。又过了一个月，拍到了它在小风扇旁边眨眼。</p>
+              <a class="ink-link" href="#erqi">跟二七走回那一天 →</a>
+            </div>
+          </article>
+          <article id="kitchen">
+            <a class="print" href="/life/kitchen.jpg" data-date="2021.09.13">
+              <img src="/life/kitchen.jpg" width="1200" height="900" loading="lazy" alt="我家的饭桌上摆着小龙虾、春卷、青菜和汤">
+              <span>今天有小龙虾</span>
+            </a>
+            <div>
+              <small>武汉 · 家里的厨房</small>
+              <h3>你负责点菜，我负责做</h3>
+              <p>回武汉以后才开始做饭。外面的饭吃不惯，租的房子里正好有口锅。下班切切菜、炒两个菜，眼睛也能离开屏幕一阵子。</p>
+              <p>朋友来家里吃饭，点糖醋排骨、炒鸡都行。没做过的，上网搜搜也能学个七七八八。包子就算了，发面、揉面，实在不在行。</p>
+              <details id="channel">
+                <summary>2022 年上半年，我还做过美食视频号</summary>
+                <p>拍了一两个月，攒了几十条视频。自己吃着挺香，拍出来看着却没什么食欲。视频就没接着拍，饭倒是一直在做。</p>
+              </details>
+            </div>
+          </article>
+          <article id="party">
+            <a class="print" href="/life/feast.jpg" data-date="2024.04.27">
+              <img src="/life/feast.jpg" width="1120" height="1200" loading="lazy" alt="二七到家一周年那天，我给来做客的朋友做的一桌菜">
+              <span>二七请客，我掌勺</span>
+            </a>
+            <div>
+              <small>2024.04.27 · 到家一周年</small>
+              <h3>请带上你的家长来吃饭</h3>
+              <p>给二七过生日那天，我喊了朋友来家里吃饭。前一天，二七先给自己的小伙伴们发了封邀请函。最有意思的是最后那句附言。</p>
+              <!-- party invitation -->
+            </div>
+          </article>
+          <article id="east-lake">
+            <svg viewBox="0 0 190 146" fill="none" stroke="#263854" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="138" cy="31" r="20" fill="#ffda53" stroke="none"/>
+              <path d="M5 80Q46 30 78 63T135 58Q154 45 184 76" fill="#a6d6ad"/>
+              <path d="M5 80Q90 74 185 79L181 113 8 115Z" fill="#a9dcf6" stroke="none"/>
+              <path d="M6 80Q135 75 185 79M70 91h20m5 7h12m44-8h20M15 36q8-6 14 0 6-8 15-4m8 12q6-7 12-1 6-6 12-2M7 134q87-5 174-1"/>
+              <g fill="#fffdf1" fill-opacity=".8" stroke-width="5"><circle cx="49" cy="107" r="25"/><circle cx="142" cy="107" r="25"/></g>
+              <path d="M49 107l24-36 15 36H49m39 0 37-34H74m-6-13 6 13m68 34-24-54h18q10 2 0 10M56 60h20" stroke-width="5"/>
+              <path d="M49 107l24-36 15 36H49m39 0 37-34H74m68 34-20-45" stroke="#f59049" stroke-width="2.5"/>
+              <circle cx="88" cy="107" r="6" fill="#ffda53"/><path d="M88 107l7 11h7"/>
+            </svg>
+            <div>
+              <small>武汉 · 东湖</small>
+              <h3>骑慢一点，看看东湖</h3>
+              <p>平时没多少时间去健身房，想活动活动就出去跑步。后来朋友买了自行车，我也跟着入了坑。骑着山地车绕东湖，速度快不快倒无所谓。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="frame band" id="works" aria-labelledby="toys-title">
         <header class="section-head">
-          <h2 id="toys-title"><small>03 / LIVING ROOM</small>客厅里的小玩具</h2>
+          <h2 id="toys-title"><small>04 / LIVING ROOM</small>客厅里的小玩具</h2>
           <a href="#selected">先看代表作 ↓</a>
         </header>
         <div class="toys">
@@ -350,7 +418,7 @@
 
       <section class="frame band" id="journal" aria-labelledby="notes-title">
         <header class="section-head">
-          <h2 id="notes-title"><small>04 / JOURNAL</small>书桌与字迹</h2>
+          <h2 id="notes-title"><small>05 / JOURNAL</small>书桌与字迹</h2>
           <a href="/manuscripts/">全部产品拆解 <span aria-hidden="true">→</span></a>
         </header>
         <div class="stamps">
@@ -360,10 +428,10 @@
         </div>
         <div class="journal-grid">
           <article class="lead-story">
-            <p class="kicker">通辽宇宙知识库</p>
-            <h3>只记得一个人名，<br>怎么找回那期视频？</h3>
-            <p>我还记得视频里的人物，却想不起他出现在哪一期。做通辽宇宙时，我把人物、国家和视频出处连在了一起。拿科摩罗来说，沿着人名就能一路翻回原片。</p>
-            <a href="/manuscripts/demo.html#tongliao">看线索怎么连起来 <span aria-hidden="true">→</span></a>
+            <p class="kicker">从饭桌到小程序</p>
+            <h3>下周还来我家吃饭吗？</h3>
+            <p>朋友们每周来家里吃饭，得先凑个大家都有空的日子。等吃完散了，合照又夹在一长串聊天记录里。我就做了个小程序，约下一顿，也能翻看上一顿。</p>
+            <a href="https://zhuanlan.zhihu.com/p/2027010871646327849" target="_blank" rel="noopener">读这篇聚会手记 <span aria-hidden="true">↗</span></a>
           </article>
           <fieldset class="bookmarks">
             <legend>文章分组</legend>
@@ -384,11 +452,11 @@
         <article class="postcard">
           <span class="postmark" aria-hidden="true">HRESH STUDIO</span>
           <img src="/optimized/hresh-avatar-256.png" width="112" height="112" alt="赫什和柯基" loading="lazy">
-          <h2 id="about-title"><small>05 / POSTCARD</small>关于赫什</h2>
+          <h2 id="about-title"><small>06 / POSTCARD</small>关于赫什</h2>
           <p>我是赫什，和二七一起住在这本手账里。我在知乎写做小工具的故事，在掘金和 CSDN 留技术笔记，也在 B 站顺着一句梗，翻找通辽宇宙里的老线索。</p>
           <div class="stickers">
-            <span>🐶 快 4 岁的三花柯基「二七」</span><span>✍️ 7 年 301 篇字</span>
-            <span>☕ 从日常麻烦找灵感</span><span>🎬 通辽宇宙野生档案员</span>
+            <span>🐶 二七的家长</span><span>✍️ 写了 7 年博客</span>
+            <span>🍳 朋友点菜，我做饭</span><span>🎬 通辽宇宙野生档案员</span>
           </div>
           <nav id="contact" aria-label="联系与公开账号">
             <a class="wechat-contact" href="/wechat-qr.png">微信联系</a>
@@ -399,19 +467,34 @@
             <a href="https://github.com/Acorn2" target="_blank" rel="noopener">GitHub ↗</a>
           </nav>
         </article>
-        <article class="letter">
-          <p class="salutation">给路过的你 · 留一本自己的人生手账</p>
-          <h3>不一定要懂代码，<br>也不一定要买服务器</h3>
-          <p>朋友圈里的照片会沉下去，常用的平台也会变。哪怕是一张存在自己电脑里、双击就能打开的离线网页，也能收好你走过的路、养过的小动物、看过的风景和认真写下的字。</p>
-          <div class="stickers">
-            <span>📅 成长年轮时间线</span><span>📸 旅行与生活相册</span>
-            <span>📚 书影音与摘抄</span><span>🐾 宠物/孩子日记</span>
-          </div>
-          <a class="wechat-contact" href="/wechat-qr.png">想给自己做一本离线人生手账？来聊聊思路 →</a>
+        <article class="letter" id="first-page">
+          <p class="salutation">给路过的你</p>
+          <h3>每个人的一生，<br>都值得拥有一个网站。</h3>
+          <p>我的相册里，很少有我。可翻到那一桌菜，我就记得，那天是二七到家一周年。</p>
+          <p>你也有一张舍不得删的照片吗？写一句那天的事，第一篇手账就有了。哪怕只存在自己的电脑里，过几年也能翻出来看。</p>
+          <button class="action" id="write-page" type="button" hidden>写下我的第一页 →</button>
+          <a class="wechat-contact" href="/wechat-qr.png">想做一本自己的离线手账？来聊聊 →</a>
         </article>
       </section>
     </main>
     <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><div><a href="#about">关于赫什</a> · <a href="#contact" class="wechat-contact">联系我</a> · <a href="/products/">作品集</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
+    <!-- photo viewer -->
+    <dialog class="paper-dialog" id="editor" aria-labelledby="editor-title">
+      <form method="dialog"><button aria-label="关闭手账">×</button></form>
+      <h2 id="editor-title">我的第一页</h2>
+      <p>照片和文字只在本机处理，不会上传。请在刷新或离开前保存图片。</p>
+      <div class="editor-grid">
+        <form id="draft">
+          <label>哪一天？<input name="day" type="date" required autofocus></label>
+          <label>想记住什么？<textarea name="story" rows="3" maxlength="80" placeholder="那天，二七给朋友们发了张请柬。" required></textarea></label>
+          <label>选张照片（可选）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <button type="button" id="remove-photo" hidden>移除照片</button>
+          <p role="status"></p>
+          <button class="action" type="submit">保存为 PNG ↓</button>
+        </form>
+        <canvas width="1080" height="1350" aria-label="手账图片预览"></canvas>
+      </div>
+    </dialog>
     <dialog id="night-exhibit" aria-labelledby="night-title">
       <canvas aria-hidden="true"></canvas>
       <div class="sculpture" aria-hidden="true"><img hidden alt="秘密星河粒子雕塑预览"></div>

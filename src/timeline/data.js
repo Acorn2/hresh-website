@@ -20,19 +20,34 @@ export const entries = [
     link: '/#about', action: '看看现在的我',
   },
   {
+    date: '2021-09', kind: 'life', title: '回武汉后，自己开火了', photo: 'kitchen',
+    text: '这张照片拍在九月。小龙虾、春卷、青菜，摆满一桌。后来还试着拍过一阵美食视频。',
+    link: '#channel', action: '翻翻我的厨房笔记',
+  },
+  {
     date: '2022-04', kind: 'writing', title: '坚持写作，攒下 301 篇原创', art: 'books',
     text: '把 JVM 等工程笔记拆成一篇篇文章。回头数数，这几年在知乎、掘金和 CSDN 累计写了 301 篇原创，阅读合计超 120.7 万。',
     link: '/#journal', action: '翻写作书签',
   },
   {
     date: '2023-04', kind: 'life', title: '接回 3 个月大的「二七」', art: 'corgi-sit',
-    text: '2023 年 4 月 27 日，把当时 3 个月大的三花柯基二七接回家。现在它快 4 岁了，也是《宠物照护助手》和这本手账的主角。',
-    link: '/products/pets-care-assistant/', action: '看宠物照护助手',
+    text: '四月二十七号，帮朋友照顾一只小柯基，就用这天给它取了名。养着养着，二七成了自家的狗。',
+    link: '#album', action: '看看二七长大后的样子',
+  },
+  {
+    date: '2023-05', kind: 'life', title: '二七和小龙虾碰面了', art: 'corgi-arrive',
+    text: '5 月 27 日，二七到家刚好一个月。照片里，它跟一只举着钳子的小龙虾，面对面待在地板上。',
+    link: '#album', action: '再看看二七',
   },
   {
     date: '2023-08', kind: 'writing', title: '换了工作，沉下来啃技术', art: 'computer',
     text: '2023 年换到一家小公司。2023 到 2024 这两年没什么大起伏，下班后照旧啃 MySQL 底层、写技术文章，把基本功慢慢攒厚。',
     link: 'https://juejin.cn/user/2664871918047063', action: '翻掘金文章',
+  },
+  {
+    date: '2024-04', kind: 'life', title: '二七请客，我掌勺', photo: 'feast',
+    text: '到家一周年，二七邀请小伙伴来家里吃饭，特意在请柬上写了句「请你们的家长代收并通知你们」。',
+    link: '#invite', action: '拆开二七的邀请函',
   },
   {
     date: '2025-06', kind: 'web', title: '上线第一个产品《通辽宇宙》', cover: 'tongliao-universe',
@@ -55,8 +70,13 @@ export const entries = [
     link: '/products/tongliao-universe/', action: '翻新版档案',
   },
   {
-    date: '2026-04', kind: 'app', title: '从请朋友吃饭做出《聚会约朋友报名》', cover: 'better-gathering',
-    text: '每周请朋友来家里吃饭，于是做了微信熟人聚会小程序《聚会约朋友报名》：多人约时间、报名候补、AA 算账，再把合照收进回忆相册。',
+    date: '2026-04', kind: 'life', short: '二七叼球', title: '戴着小黄帽去玩球', photo: 'ball',
+    text: '四月二十五号，离二七到家三周年还有两天。草地上，小黄帽、粉围脖，嘴里还叼了个蓝球。',
+    link: '#album', action: '去看照片',
+  },
+  {
+    date: '2026-04', kind: 'app', short: '朋友聚会', title: '每周请朋友来家里吃饭', cover: 'better-gathering',
+    text: '朋友点菜，我做。在家吃饭更自在，也更亲近。后来做了个小程序，方便大家约时间、算饭钱、留合照。',
     link: '/products/better-gathering/', action: '翻聚会约朋友报名',
   },
   {
@@ -71,7 +91,7 @@ export const entries = [
   },
   {
     date: '2026-10', kind: 'web', title: '上线《儿童 3D 自然博物馆》', cover: 'nature-museum',
-    text: '面向 3–10 岁孩子的 3D 自然观察绘本网站：59 个动植物 3D 主题、中英文部位观察与自然故事，安静探索，没有闯关打扰。',
+    text: '陪 2–10 岁孩子转动 3D 模型，观察史前动物、今天的动物和植物。孩子可以自己选展品，想听时再点开讲解。',
     link: '/products/nature-museum/', action: '逛自然博物馆',
   },
   {

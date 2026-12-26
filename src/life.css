@@ -1,0 +1,86 @@
+@import './photoViewer.css';
+
+.scrapbook { display: grid; gap: 1.5rem; }
+.scrapbook article {
+  scroll-margin-top: 1.5rem; display: grid; gap: 1.3rem; align-items: center;
+  background: var(--bg-elevated); padding: clamp(1.2rem, 2.3vw, 2rem);
+  border: var(--paper-border); border-radius: 16px; box-shadow: var(--paper-shadow);
+}
+#album { background: repeating-linear-gradient(0deg, transparent 0 31px, #598cc515 31px 32px), #eef7ff; }
+#party { background: #fff1ca; }
+#east-lake { background: #e6f6ec; }
+#east-lake > svg { width: min(100%, 11rem); justify-self: center; }
+.scrapbook h3 { font: 700 clamp(1.2rem,1.7vw,1.55rem)/1.45 var(--display); margin: .32rem 0 .5rem; }
+.scrapbook small, .paging small { font: 600 .8rem/1.65 var(--mono); color: var(--link); }
+.scrapbook p { font-size: .96rem; color: #39475a; line-height: 1.86; }
+.scrapbook p + p, .letter p + p { margin-top: .6rem; }
+.print {
+  position: relative; width: min(96%, 20rem); justify-self: center; align-self: start;
+  padding: .55rem .55rem .35rem; border: 1px solid #59473341; background: white;
+  box-shadow: 1px 4px 6px #53381220; rotate: -3deg; text-align: center; cursor: zoom-in;
+}
+.print::after {
+  content: ''; position: absolute; right: .85rem; top: .9rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: #fffef5ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231d2433' stroke-width='2' fill='none' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6M7 10h6m-3-3v6'/%3E%3C/svg%3E") center / 1.1rem no-repeat;
+}
+.print::before {
+  content: ''; position: absolute; width: 43%; height: 1.35rem; top: -.72rem; left: 28%; rotate: 5deg;
+  background: repeating-linear-gradient(55deg, #fff4 0 4px, transparent 4px 9px), #ffdc74db;
+}
+#kitchen .print { rotate: 2deg; }
+#kitchen .print::before { background-color: #9fd3f7d6; rotate: -6deg; }
+#party .print::before { background-color: #ffafa2da; }
+.print img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+#album .print img { object-position: 40% 58%; }
+.print span { display: block; font-size: .85rem; padding: .45rem 0 .1rem; font-weight: 600; }
+.print:is(:focus-visible,:hover) { rotate: 0deg; box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: no-preference) {
+  .print { transition: rotate .2s ease-out, box-shadow .2s; }
+}
+.scrapbook summary, .ink-link, #remove-photo {
+  color: var(--link); font-size: .92rem; font-weight: 600; min-height: 44px; cursor: pointer; padding-block: .6rem;
+}
+.ink-link { display: inline-block; }
+.scrapbook details { margin-top: .65rem; border-top: 1px dashed var(--line-strong); scroll-margin-top: 4rem; }
+#first-page .action { align-self: start; margin: 1.2rem 0 .5rem; background: var(--ink); color: white; box-shadow: 1px 2px var(--ink); border-color: var(--ink); }
+#first-page .wechat-contact { margin-top: 0; font-size: .88rem; }
+#editor h2 { margin: 0 2.5rem .5rem 0; }
+#editor p { margin: .3rem 0 1rem; color: var(--muted); font-size: .88rem; }
+.editor-grid { display: grid; gap: 1.25rem; align-items: start; }
+#draft { min-width: 0; }
+#draft label { display: block; font-size: .92rem; font-weight: 600; }
+#draft input, #draft textarea {
+  width: 100%; min-height: 44px; margin: .3rem 0 .8rem; border-radius: 8px; border: 1px solid var(--line-strong);
+  padding: .55rem; background: white; font: 400 1rem/1.5 var(--sans); color: inherit; resize: vertical;
+}
+#draft input[type=file] { font-size: .85rem; }
+#draft [role=status] { color: #9c341b; margin: 0 0 .5rem; }
+#draft button:disabled { opacity: .6; cursor: wait; }
+#editor canvas { width: min(100%, 20rem); height: auto; justify-self: center; box-shadow: var(--paper-shadow); border: 1px solid var(--line); }
+@media (min-width: 38rem) {
+  .editor-grid { grid-template-columns: 1fr 1fr; }
+  .scrapbook article { grid-template-columns: 35% 1fr; }
+  .print { margin-top: 1rem; width: 100%; }
+  #album .print img { aspect-ratio: 3/4; }
+  #party .print img { aspect-ratio: 14/15; }
+}
+@media (min-width: 62rem) {
+  .scrapbook { grid-template-columns: 1fr 1fr; }
+  .scrapbook article { grid-template-columns: 42% 1fr; }
+  .print { align-self: center; }
+  #party:has(details[open]) .print { align-self: start; }
+  #album, #party { grid-column: 1; }
+  #kitchen, #east-lake { grid-column: 2; }
+  #kitchen { grid-row: 1 / 3; grid-template-columns: 1fr; gap: 1.55rem; }
+  #kitchen .print { width: 80%; margin-top: 0; }
+  #kitchen .print img { aspect-ratio: 1.7; }
+  #party { grid-row: 2 / 4; }
+  #east-lake { grid-row: 3; grid-template-columns: 28% 1fr; }
+}
+
+#life .album-entry {
+  padding: 0 1em; font-weight: 650; color: var(--ink); background: var(--sun);
+  border: var(--paper-border); border-radius: var(--radius-pill); box-shadow: 1px 2px var(--ink);
+}
+#life .album-entry span { color: inherit; }
+#life .album-entry:hover { background: #ffe887; }

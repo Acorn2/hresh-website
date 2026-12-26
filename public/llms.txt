@@ -22,7 +22,7 @@
 
 - [通辽宇宙知识库](https://www.hreshhao.com/products/tongliao-universe/)：小约翰可汗视频内容回查、国家人物档案与梗库工具（官网：https://www.tongliaouniverse.cn ）。
 - [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/)：iOS 本地网页链接收纳与稍后整理工具，支持分享面板一键保存、多标签与失效检测。
-- [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/)：面向 3–10 岁儿童与家长的 3D 动植物标本与自然科普探索网站（官网：https://naturemuseum.top ）。
+- [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/)：面向 2–10 岁孩子和陪伴者。[官网](https://naturemuseum.top/)收录 59 个展品，34 个可免注册免费体验，另外 25 个模型需要家庭会员。可从[九种恐龙的 3D 图鉴](https://naturemuseum.top/zh-CN/guides/dinosaurs-for-kids/)开始观察。
 - [ReadCover / 阅读掩护](https://www.hreshhao.com/products/readcover/)：本地离线隐蔽阅读与摸鱼阅读器，支持 TXT/EPUB、Word 伪装界面、失焦保护与老板键（官网：https://www.readcover.cn ）。
 - [DevNook](https://www.hreshhao.com/products/devnook/)：开源 macOS 菜单栏本地项目、开发服务与端口占用管理工具（官网：https://acorn2.github.io/devnook/ ）。
 - [聚会约朋友报名](https://www.hreshhao.com/products/better-gathering/)：熟人聚会约时间投票、限额报名候补与免登录 AA 算账微信小程序。

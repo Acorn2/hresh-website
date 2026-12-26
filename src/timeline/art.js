@@ -51,9 +51,9 @@ const drawings = {
 
 export function picture(entry) {
   const drawing = drawings[entry.art];
-  const source = entry.cover ? '/works/covers/' + entry.cover + '-480.webp' : '/optimized/hresh-' + entry.art + '.png';
+  const source = entry.photo ? '/life/' + entry.photo + '-small.jpg' : entry.cover ? '/works/covers/' + entry.cover + '-480.webp' : '/optimized/hresh-' + entry.art + '.png';
   const image = drawing ? `<svg viewBox="0 0 160 138" fill="none" stroke="#283142" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
     <path fill="#ffdb50" d="M136 5q1 12 12 13-11 1-12 13-1-12-11-13 10-1 11-13"/>${drawing}</svg>` :
     `<img src="${source}" alt="" draggable="false" />`;
-  return `<span aria-hidden="true" class="picture ${entry.cover ? 'cover' : entry.art}">${image}</span>`;
+  return `<span aria-hidden="true" class="picture ${entry.photo || entry.cover ? 'cover' : entry.art}">${image}</span>`;
 }
