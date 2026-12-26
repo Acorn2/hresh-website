@@ -50,7 +50,7 @@ export const pageCount = pages.length;
 export const fragmentCards = pages.map(({ kind, id, title, caption, image, href }) =>
   `<a data-fragment="${escapeHtml(id)}" data-kind="${kind}" href="${escapeHtml(href)}">
     <small>${labels[kind]}</small>
-    ${image ? `<img src="${image}" width="480" height="270" alt="">` : ''}
+    ${image ? `<img src="${image}" width="480" height="270" alt="${escapeHtml(`${title} — ${caption}`)}">` : ''}
     <strong>${escapeHtml(title)}</strong>
     <span>${escapeHtml(caption)} ${href.startsWith('http') ? '↗' : '→'}</span>
   </a>`).join('');

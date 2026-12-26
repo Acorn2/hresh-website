@@ -38,8 +38,8 @@ function renderProductHeading(name, breakBefore) {
 
 function renderProductsIndexPage() {
   const canonical = pageUrl('/products/');
-  const title = '作品与弯路｜赫什的人生小屋';
-  const description = `赫什折腾过的 ${portfolioProducts.length} 件小物与弯路，按${sections.map(group => group.label).join('、')}整理。`;
+  const title = '作品与弯路｜Hresh赫什 AI 工具与独立开发作品集';
+  const description = `Hresh赫什折腾过的 ${portfolioProducts.length} 件 AI 工具、效率软件、小程序与复盘案例，按${sections.map(group => group.label).join('、')}整理。`;
   if (sections.flatMap(group => group.products).length !== portfolioProducts.length) {
     throw new Error('Unrecognized portfolio directory group');
   }
@@ -95,7 +95,6 @@ function renderProductsIndexPage() {
     <meta name="author" content="Hresh赫什" />
     <meta name="theme-color" content="#fff9ec" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content="Hresh赫什" />
@@ -128,7 +127,7 @@ function renderProductsIndexPage() {
 ${directorySections}
       </div>
     </main>
-    <footer class="site-footer"><span>© Hresh赫什 · 用 AI 把想法做成产品</span><div><a href="/">返回首页</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
+    <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><div><a href="/">返回首页</a> · <a href="/#about">关于赫什</a> · <a href="/#contact">联系我</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
   </body>
 </html>`;
 }
@@ -175,6 +174,15 @@ function renderProductPage(page, product) {
           { '@type': 'ListItem', position: 3, name: product.name, item: canonical },
         ],
       },
+      ...(page.faqs?.length ? [{
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: page.faqs.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      }] : []),
     ],
   };
   const links = (product.links || []).map((link) => `<a class="button button-secondary" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">${escapeHtml(getProductLinkLabel(link))} <span aria-hidden="true">↗</span></a>`).join('');
@@ -196,7 +204,6 @@ function renderProductPage(page, product) {
     <meta name="author" content="Hresh赫什" />
     <meta name="theme-color" content="#fff9ec" />
     <link rel="canonical" href="${canonical}" />
-    <link rel="alternate" hreflang="zh-CN" href="${canonical}" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content="Hresh赫什" />
@@ -238,7 +245,7 @@ function renderProductPage(page, product) {
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>
       <section class="content-block related" aria-labelledby="related-heading"><p class="eyebrow">MORE PRODUCTS</p><h2 id="related-heading">继续探索</h2><div>${related}</div></section>
     </main>
-    <footer class="site-footer"><span>© Hresh赫什 · 用 AI 把想法做成产品</span><div><a href="/">返回首页</a> · <a href="/products/">全部作品</a></div></footer>
+    <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><div><a href="/">返回首页</a> · <a href="/#about">关于赫什</a> · <a href="/#contact">联系我</a> · <a href="/products/">全部作品</a></div></footer>
   </body>
 </html>`;
 }

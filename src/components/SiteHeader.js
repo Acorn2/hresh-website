@@ -10,7 +10,7 @@ export default function SiteHeader({ section }) {
   ];
   return h('header', { className: 'site-masthead' }, h('div', { className: 'masthead-inner' },
     h('a', { className: 'site-wordmark', href: '/', 'aria-label': 'Hresh赫什，返回首页' },
-      h('img', { src: '/optimized/hresh-avatar-256.png', width: 42, height: 42, alt: '' }),
+      h('img', { src: '/optimized/hresh-avatar-256.png', width: 42, height: 42, alt: 'Hresh赫什头像' }),
       'Hresh', h('span', { 'aria-hidden': true }, '.')),
     h('nav', { 'aria-label': '主导航' }, ...nav.map(([href,label,current]) =>
       h('a', { key: href, href, 'aria-current': current ? 'location' : undefined }, label))),

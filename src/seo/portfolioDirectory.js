@@ -28,7 +28,7 @@ function renderDirectoryItem(product) {
   const href = getProductHref(product);
   const internal = href?.startsWith('/');
   const status = product.status === '产品作品' ? '' : product.status;
-  const rowContent = `<picture data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.category)}" data-desc="${escapeHtml(product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="" width="96" height="54" loading="lazy" /></picture>
+  const rowContent = `<picture data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.category)}" data-desc="${escapeHtml(product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="96" height="54" loading="lazy" /></picture>
               <span class="directory-item-copy">
                 <strong>${escapeHtml(product.name)}</strong>
                 <span class="directory-item-meta">${escapeHtml(product.category)}</span>
@@ -79,7 +79,7 @@ function previewCard(product) {
   const destination = previewHref(product);
   const caption = getProductHref(product) ? product.visualCaption : product.status;
   return `<a href="${escapeHtml(destination)}">
-    <img src="${escapeHtml(optimizedWebp(product.cover, 480))}" width="480" height="270" loading="lazy" alt="">
+    <img src="${escapeHtml(optimizedWebp(product.cover, 480))}" width="480" height="270" loading="lazy" alt="${escapeHtml(`${product.name} — ${caption}`)}">
     <strong>${escapeHtml(product.name)}</strong>
     <span>${escapeHtml(caption)}</span>
   </a>`;

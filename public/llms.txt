@@ -1,0 +1,43 @@
+# Hresh赫什（赫什的人生小屋）
+
+> Hresh赫什（独立开发者、31 岁程序员）的个人网站与数字手账：记录 2018–2026 年的个人年轮、三花柯基「二七」、7 年 301 篇原创技术与产品写作（掘金与 CSDN 累计 120.7 万+ 阅读），以及用 AI 开发的网站、iOS App、微信小程序、Chrome 扩展与 macOS 桌面工具。
+
+- 官网主页：https://www.hreshhao.com/
+- 全部作品与弯路：https://www.hreshhao.com/products/
+- 产品拆解与开发手记：https://www.hreshhao.com/manuscripts/
+- 互动演示手记（LinkBox & 通辽宇宙）：https://www.hreshhao.com/manuscripts/demo.html
+
+## 关于作者
+
+- 称呼：Hresh赫什（Hresh / 赫什）
+- 身份：独立开发者，2018 年 7 月毕业后赴上海从事开发工作，2021 年 7 月回到武汉；2023 年 4 月 27 日领养三花柯基「二七」。
+- 写作与公开账号：
+  - 知乎：https://www.zhihu.com/people/hao-an-kang
+  - 掘金：https://juejin.cn/user/2664871918047063
+  - CSDN：https://blog.csdn.net/Herishwater
+  - 哔哩哔哩：https://space.bilibili.com/58333954
+  - GitHub：https://github.com/Acorn2
+
+## 重点公开作品
+
+- [通辽宇宙知识库](https://www.hreshhao.com/products/tongliao-universe/)：小约翰可汗视频内容回查、国家人物档案与梗库工具（官网：https://www.tongliaouniverse.cn ）。
+- [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/)：iOS 本地网页链接收纳与稍后整理工具，支持分享面板一键保存、多标签与失效检测。
+- [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/)：面向 3–10 岁儿童与家长的 3D 动植物标本与自然科普探索网站（官网：https://naturemuseum.top ）。
+- [ReadCover / 阅读掩护](https://www.hreshhao.com/products/readcover/)：本地离线隐蔽阅读与摸鱼阅读器，支持 TXT/EPUB、Word 伪装界面、失焦保护与老板键（官网：https://www.readcover.cn ）。
+- [DevNook](https://www.hreshhao.com/products/devnook/)：开源 macOS 菜单栏本地项目、开发服务与端口占用管理工具（官网：https://acorn2.github.io/devnook/ ）。
+- [聚会约朋友报名](https://www.hreshhao.com/products/better-gathering/)：熟人聚会约时间投票、限额报名候补与免登录 AA 算账微信小程序。
+- [宠物照护助手](https://www.hreshhao.com/products/pets-care-assistant/)：全免费手账风养宠记录微信小程序，支持驱虫疫苗周期提醒、体重曲线、花费统计与主粮配料对比。
+- [TabNest](https://www.hreshhao.com/products/tabnest/)：本地优先的 Chrome 新标签页工作台扩展（官网：https://www.hreshhao.org/tabnest/ ）。
+- [羊毛线报站](https://bank.readcover.cn)：汇总全国及港澳银行微信立减金、信用卡返现与 63+ 茶饮咖啡联名福利（网站与小程序已上线）。
+- [亲子活动雷达](https://city.readcover.cn)：覆盖北京、上海、深圳、成都、杭州、广州 6 城官方场馆亲子活动（网站与小程序已上线）。
+- [云上花火 / 云烟花](https://www.yunyanhua.top)：Canvas 粒子线上互动烟花与城市共享夜空。
+- [FrameLoom](https://www.hreshhao.com/products/frame-loom/)：把讲稿拆成分镜并本地渲染讲解视频的开源 Coding Agent Skill。
+- [Travel Planning](https://www.hreshhao.com/products/travel-planning/)：把出行计划整理成可分享旅行手账的 Codex 插件（二次开发）。
+- [今日头条发稿工作台](https://www.hreshhao.com/products/toutiao-ops/)：Markdown 图文预览与今日头条草稿箱同步 Skill。
+- [中文母语编辑器](https://www.hreshhao.com/products/chinese-native-editor/)：按文体润色中文稿件的 Codex Skill。
+- [小红书与抖音图文封面](https://www.hreshhao.com/products/xhs-cover/)：小红书与抖音竖版图文封面与正文图策划 Skill。
+
+## 联系与引用说明
+
+- 联系方式：访问 https://www.hreshhao.com/#contact 查看微信二维码及各公开平台主页。
+- 引用本网站内容时，请指向对应的规范 URL（`https://www.hreshhao.com/...`），并以页面中记载的事实为准。
