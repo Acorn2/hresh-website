@@ -176,7 +176,8 @@ body:has(dialog[open]) :is(.erqi-top, .directory-nav .erqi-pup) { visibility: hi
   .masthead-inner nav { position: absolute; left: 50%; transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .erqi-top { transition: transform .32s cubic-bezier(.22,.7,.28,1), opacity .18s, visibility .18s; }
+  .erqi-top { transition: opacity .18s, visibility .18s; }
+  .erqi-top.shifting { transition: transform .32s cubic-bezier(.22,.7,.28,1), opacity .18s, visibility .18s; }
   .erqi-top::before, .erqi-pup { transition: opacity .32s, transform .38s ease-out; }
   .erqi-top .erqi-pup::before, .erqi-top .erqi-pup::after, .erqi-sign .cord { transition: opacity .28s; }
   .erqi-sign { transition: transform .38s ease-out; }

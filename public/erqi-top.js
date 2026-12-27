@@ -27,7 +27,9 @@
   // Measure the fixed resting position, independent of the animated transform.
   // Only controls in the viewport participate in scroll-time hit testing.
   const controls = 'a[href], button, summary, input, select, textarea, [role="button"], .walk-controls, .screen-controls';
-  const visible = new Set();
+  const prose = 'p, li, h1, h2, h3, h4, h5, h6, figcaption, blockquote, dt, dd, td, th, pre';
+  const visible = new Set(), textBlocks = new Set();
+  let observedSelector = controls;
   let checkFrame, settleTimer, lift = 0;
 
   function checkSpace() {
@@ -44,28 +46,48 @@
       }
     }
     const blocked = (y, gap) => obstacles.some(r => y < r.bottom + gap && y + size > r.top - gap);
-    const overlap = blocked(button.getBoundingClientRect().top, 4);
+    const overlap = blocked(button.getBoundingClientRect().top, 1);
     button.classList.toggle('yielding', overlap);
 
     // Release hit testing immediately. Wait for a quiet moment to move, and
     // require extra clearance before returning so tiny reversals don't bounce.
     clearTimeout(settleTimer);
     const tucked = button.classList.contains('tucked');
-    // The footer already reserves a safe strip for the button on small screens.
-    const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-    const homeFree = !blocked(top, !atBottom && (lift || tucked) ? 22 : 8);
-    if (!tucked && homeFree && !lift) return;
-    if (!tucked && !homeFree && lift && !blocked(top - lift, 8)) return;
-    const step = size + 18;
-    const next = homeFree ? 0 : [step, 2 * step].find(d => top - d > 64 && !blocked(top - d, 8));
     settleTimer = setTimeout(() => {
-      button.classList.toggle('tucked', next === undefined);
-      if (next !== undefined) {
-        lift = next;
-        button.style.transform = `translateY(${-lift}px)`;
-        if (reduced.matches) button.classList.remove('yielding');
+      // Only measure lines after scrolling stops. A short last line often
+      // leaves room for the pup even though the paragraph spans the screen.
+      const limit = Math.max(64, top - 2 * (size + 18));
+      const range = document.createRange();
+      for (const block of textBlocks) {
+        const box = block.getBoundingClientRect();
+        if (box.right < left - 6 || box.bottom < limit - 8 || box.top > top + size + 22) continue;
+        range.selectNodeContents(block);
+        for (const rect of range.getClientRects()) {
+          if (rect.width && rect.height && rect.right > left - 6 && rect.left < right + 6) obstacles.push(rect);
+        }
       }
-    }, homeFree && !overlap ? 500 : 200);
+
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      const homeFree = !blocked(top, !atBottom && (lift || tucked) ? 22 : 8);
+      // Keep the last safe spot through small reversals (7px to park, 2px to stay).
+      if (!homeFree && !tucked && lift && !blocked(top - lift, 2)) return;
+      if (!homeFree && tucked && !blocked(top, 8)) return;
+
+      // Move only as far as needed to clear the controls and text above them.
+      let y = top;
+      if (!homeFree) {
+        for (const rect of obstacles.sort((a, b) => b.top - a.top)) {
+          if (y < rect.bottom + 7 && y + size > rect.top - 7) y = Math.floor(rect.top - size - 7);
+        }
+      }
+      button.classList.toggle('tucked', y < limit);
+      if (y < limit || lift === top - y) return;
+      // When reappearing, fade in at the destination instead of crossing text.
+      button.classList.toggle('shifting', !tucked);
+      lift = top - y;
+      button.style.transform = `translateY(${-lift}px)`;
+      if (tucked || reduced.matches) button.classList.remove('yielding');
+    }, (lift || tucked) && !overlap ? 500 : 200);
   }
 
   function scheduleCheck() {
@@ -74,14 +96,15 @@
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
+      const items = entry.target.matches(controls) ? visible : textBlocks;
+      if (entry.isIntersecting) items.add(entry.target);
+      else items.delete(entry.target);
     }
     scheduleCheck();
   });
-  function observeControls(root) {
-    if (root.matches(controls)) observer.observe(root);
-    for (const element of root.querySelectorAll(controls)) observer.observe(element);
+  function observeObstacles(root) {
+    if (root.matches(observedSelector)) observer.observe(root);
+    for (const element of root.querySelectorAll(observedSelector)) observer.observe(element);
   }
 
   // Keep one timer even during continuous scrolling or mouse movement.
@@ -112,8 +135,13 @@
       idleTimer = null;
       lift = 0;
       button.style.removeProperty('transform');
-      button.classList.remove('napping', 'greeting', 'yielding', 'tucked');
+      button.classList.remove('napping', 'greeting', 'yielding', 'tucked', 'shifting');
       return;
+    }
+    // Keep text observation off the initial render path while the pup is hidden.
+    if (observedSelector === controls) {
+      observedSelector = `${controls}, ${prose}`;
+      for (const block of document.querySelectorAll(prose)) observer.observe(block);
     }
     scheduleCheck();
     wake();
@@ -144,12 +172,12 @@
   });
   update();
   // The month grid and some catalogue controls are created on first use.
-  observeControls(document.body);
+  observeObstacles(document.body);
   document.body.append(button);
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node instanceof HTMLElement) observeControls(node);
+        if (node instanceof HTMLElement) observeObstacles(node);
       }
     }
   }).observe(document.body, { childList: true, subtree: true });

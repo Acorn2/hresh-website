@@ -16,7 +16,12 @@ import { llms, sitemap } from './search-files.mjs';
 const outputRoot = resolve(process.cwd(), 'public', 'products');
 const productByName = new Map(portfolioProducts.map((product) => [product.name, product]));
 const pageNames = new Map([...Object.entries(sitePages), ...productPages.map(page => [page.path, page.productName])]);
-const featuredCoverPaths = new Set(['/products/tongliao-universe/', '/products/linkbox/', '/products/nature-museum/']);
+// Match the data-cover keys on the three featured cards in index.html.
+const featuredCovers = new Map([
+  ['/products/tongliao-universe/', 'atlas'],
+  ['/products/linkbox/', 'chain'],
+  ['/products/nature-museum/', 'wings'],
+]);
 
 function escapeJson(value) {
   return JSON.stringify(value).replaceAll('<', '\\u003c');
@@ -142,7 +147,8 @@ function renderStory(story) {
 
 function renderProductPage(page, product) {
   const showcase = renderShowcase(page.path);
-  const coverTransition = featuredCoverPaths.has(page.path) ? `
+  const coverKey = featuredCovers.get(page.path);
+  const coverTransition = coverKey ? `
     <link rel="stylesheet" href="/cover-transition.css">
     <script async src="/cover-transition.js" blocking="render"></script>
     <link rel="expect" href="#work-cover" blocking="render">` : '';
@@ -232,7 +238,7 @@ function renderProductPage(page, product) {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
-    <meta name="twitter:image" content="${image}" />${featuredCoverPaths.has(page.path) ? `
+    <meta name="twitter:image" content="${image}" />${coverKey ? `
     ${shareControls}` : ''}
     <script type="application/ld+json">${escapeJson(structuredData)}</script>
     <script type="module" src="/catalogue-preview.js"></script>
@@ -256,7 +262,7 @@ function renderProductPage(page, product) {
           <a class="read-manuscript" href="${escapeHtml(manuscript)}">看${escapeHtml(product.name.split(' / ')[0])}的${manuscript.includes('demo.html') ? '互动演示' : '使用步骤'} →</a>` : ''}
         </div>
         <figure${product.creativeSkill ? ' class="hero-cover-full"' : ''}>
-          <div class="cover-art"><picture${coverTransition ? ' id="work-cover"' : ''}><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))} 480w, ${escapeHtml(optimizedWebp(product.cover))} 960w" sizes="(min-width: 48rem) min(46vw, 38rem), 92vw" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="1200" height="675" fetchpriority="high" /></picture>${showcase?.stage || ''}</div>
+          <div class="cover-art"><picture${coverKey ? ` id="work-cover" data-cover="${coverKey}"` : ''}><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))} 480w, ${escapeHtml(optimizedWebp(product.cover))} 960w" sizes="(min-width: 48rem) min(46vw, 38rem), 92vw" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="1200" height="675" fetchpriority="high" /></picture>${showcase?.stage || ''}</div>
           <figcaption><span class="cover-label">${escapeHtml(product.visualCaption || product.category)}</span>${showcase?.controls || ''}</figcaption>
         </figure>
       </section>

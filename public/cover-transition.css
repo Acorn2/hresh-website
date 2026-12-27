@@ -1,14 +1,24 @@
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @view-transition { navigation: auto; }
 
-  [data-transition-cover] { view-transition-name: featured-cover; }
+  /* WebKit can reveal a restored homepage before the async script runs.
+     Pair the two snapshots in CSS, even when pagereveal was missed. */
+  [data-cover="atlas"] { --cover-name: featured-cover-atlas; }
+  [data-cover="chain"] { --cover-name: featured-cover-chain; }
+  [data-cover="wings"] { --cover-name: featured-cover-wings; }
+  [data-transition-cover],
+  :active-view-transition .projects:not(:has([data-transition-cover])) [data-cover] {
+    view-transition-name: var(--cover-name);
+    view-transition-class: featured-cover;
+  }
   [data-transition-cover]::before, [data-transition-cover]::after { animation: none; opacity: 0; }
 
   ::view-transition-group(root) { animation-duration: .28s; }
-  ::view-transition-group(featured-cover) {
+  ::view-transition-group(.featured-cover) {
     animation-duration: .46s;
     animation-timing-function: cubic-bezier(.22, .75, .27, 1);
   }
-  ::view-transition-image-pair(featured-cover) { overflow: clip; border-radius: 5px; }
-  ::view-transition-old(featured-cover), ::view-transition-new(featured-cover) { height: 100%; object-fit: cover; }
+  ::view-transition-image-pair(.featured-cover) { overflow: clip; border-radius: 5px; }
+  ::view-transition-old(.featured-cover), ::view-transition-new(.featured-cover) { height: 100%; object-fit: cover; }
+  ::view-transition-new(.featured-cover):only-child { animation-duration: .28s; }
 }
