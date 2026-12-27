@@ -1,5 +1,27 @@
 @import './photoViewer.css';
 
+/* The homepage uses Caveat for its uppercase postmark and Fira Code for labels.
+   Keep the full faces in fonts.css for characters outside these ranges. */
+@font-face {
+  font-family: 'Caveat';
+  src: url('./assets/home/caveat-ascii.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A;
+}
+@font-face {
+  font-family: 'Fira Code';
+  src: url('./assets/home/fira-code-ascii.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00B7;
+}
+
+:root {
+  --erqi-arrive: url('./assets/home/erqi-arrive.webp');
+  --erqi-nap: url('./assets/home/erqi-nap.webp');
+}
+
 .scrapbook { display: grid; gap: 1.5rem; }
 .scrapbook article {
   scroll-margin-top: 1.5rem; display: grid; gap: 1.3rem; align-items: center;

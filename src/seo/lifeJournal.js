@@ -42,7 +42,7 @@ const labels = { tools: '实用小物', writing: '一篇旧字', life: '生活�
 const pages = [
   ...fragments('tools', ['bank-radar', 'city-fun-radar', 'linkbox', 'readcover', 'pets-care', 'better-gathering', 'tabnest']),
   ...[...stories, ...notes].map(([caption, title, href]) => ({ kind: 'writing', id: href, caption, title, href })),
-  { kind: 'life', id: 'erqi', title: '三花柯基「二七」', caption: '名字就藏在到家那天的日期里。', href: '/erqi/', image: '/optimized/hresh-corgi-sit.png' },
+  { kind: 'life', id: 'erqi', title: '三花柯基「二七」', caption: '名字就藏在到家那天的日期里。', href: '/erqi/', image: '/src/assets/home/erqi-sit.webp' },
   { kind: 'life', id: 'feast', title: '二七的邀请函', caption: '请小伙伴们携带家长赴宴。', href: '/erqi/#invite', image: '/life/feast-small.jpg' },
   { kind: 'life', id: 'kitchen', title: '我的美食视频号', caption: '视频停了，饭还在做。', href: '#channel', image: '/life/kitchen-small.jpg' },
   { kind: 'life', id: 'ball', title: '二七的小黄帽', caption: '还有一只蓝皮球。', href: '/erqi/#ball', image: '/life/ball-small.jpg' },

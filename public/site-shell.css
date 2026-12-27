@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
 }
 .erqi-pup::before, .erqi-pup::after {
   content: ''; position: absolute; inset: 0;
-  background: url('/optimized/hresh-corgi-arrive.png') center / contain no-repeat;
+  background: var(--erqi-arrive, url('/optimized/hresh-corgi-arrive.png')) center / contain no-repeat;
 }
 .directory-nav .erqi-pup { display: none; }
 @media (min-width: 64rem) {
@@ -128,7 +128,7 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
 }
 .erqi-top::before {
   content: ''; bottom: -6%;
-  background: url('/optimized/hresh-corgi-nap.png') center bottom / contain no-repeat;
+  background: var(--erqi-nap, url('/optimized/hresh-corgi-nap.png')) center bottom / contain no-repeat;
   opacity: 0; transform: translateY(.25rem);
 }
 .erqi-top.napping::before { opacity: 1; transform: none; }

@@ -392,7 +392,7 @@
 .stickers span { background: #fff1bb; padding: .34rem .72rem; border-radius: 1rem; font-size: .88rem; font-weight: 550; }
 .erqi-parent::before {
   content: ''; display: inline-block; width: 1.5em; height: 1.4em; margin-right: .25em;
-  vertical-align: -.32em; background: url('/optimized/hresh-corgi-arrive.png') center / contain no-repeat;
+  vertical-align: -.32em; background: var(--erqi-arrive, url('/optimized/hresh-corgi-arrive.png')) center / contain no-repeat;
 }
 .stickers span:nth-child(2) { background: #deeeff; rotate: 1.5deg; }
 .stickers span:nth-child(3) { background: #d7efdf; rotate: -1deg; }

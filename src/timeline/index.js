@@ -20,21 +20,9 @@ const slots = entries.map(({ date }, i) => {
 const stage = document.createElement('div');
 stage.className = 'timeline-stage';
 stage.innerHTML = `<div id="walk"></div>
-  <div id="wall" hidden>
-    <div class="filters" role="group" aria-label="筛选回忆">
-      <button data-kind="">全部 108 个月</button>
-      ${Object.entries(categories).map(([kind,name]) => `<button class="${kind}" data-kind="${kind}">${name}</button>`).join('')}
-    </div>
-    <div class="wall-content">
-      <div class="months">
-        <span></span>${months.slice(0,12).map((_,i) => `<small>${pad(i+1)}</small>`).join('')}
-        ${months.map((_,i) => `${i%12 ? '' : '<b>' + (startYear + i/12) + '</b>'}<button class="month"></button>`).join('')}
-      </div>
-      <article class="memory" aria-live="polite"></article>
-    </div>
-  </div>`;
+  <div id="wall" hidden></div>`;
 const walkPanel = stage.querySelector('#walk'), wallPanel = stage.querySelector('#wall');
-const buttons = [...stage.querySelectorAll('.month')], filters = [...stage.querySelectorAll('.filters button')];
+let buttons = [], filters = [];
 let activeIndex = -1, wall = false, playing = false, filter = '';
 let timer, hoverTimer, cursor = 0, part = 0;
 const walk = createWalk(walkPanel, { select, stop, reduced });
@@ -112,6 +100,7 @@ function switchView(showWall, index) {
   walkPanel.hidden = wall;
   wallPanel.hidden = !wall;
   if (wall) {
+    if (!buttons.length) initWall();
     filter = '';
     paintMonths();
   }
@@ -124,20 +113,38 @@ function visit(i) {
   stop();
   select(i, true);
 }
-filters.forEach(btn => btn.onclick = () => {
-  filter = btn.dataset.kind;
-  paintMonths();
-  visit(visible(slots[activeIndex]).includes(activeIndex) ? activeIndex : entries.findIndex(item => item.kind === filter));
-});
-buttons.forEach((btn,slot) => {
-  btn.onpointerenter = event => {
-    if (event.pointerType !== 'mouse' || btn.disabled || playing || cursor || slots[activeIndex] === slot) return;
-    // Moving across other stars to reach the card must not replace its link.
-    hoverTimer = setTimeout(() => visit(visible(slot)[0]), 160);
-  };
-  btn.onpointerleave = () => clearTimeout(hoverTimer);
-  btn.onclick = () => visit(visible(slot)[0]);
-});
+// The walkthrough is the default view. Build and bind the 108 cells only once.
+function initWall() {
+  wallPanel.innerHTML = `
+    <div class="filters" role="group" aria-label="筛选回忆">
+      <button data-kind="">全部 108 个月</button>
+      ${Object.entries(categories).map(([kind,name]) => `<button class="${kind}" data-kind="${kind}">${name}</button>`).join('')}
+    </div>
+    <div class="wall-content">
+      <div class="months">
+        <span></span>${months.slice(0,12).map((_,i) => `<small>${pad(i+1)}</small>`).join('')}
+        ${months.map((_,i) => `${i%12 ? '' : '<b>' + (startYear + i/12) + '</b>'}<button class="month"></button>`).join('')}
+      </div>
+      <article class="memory" aria-live="polite"></article>
+    </div>`;
+  buttons = [...wallPanel.querySelectorAll('.month')];
+  filters = [...wallPanel.querySelectorAll('.filters button')];
+  filters.forEach(btn => btn.onclick = () => {
+    filter = btn.dataset.kind;
+    paintMonths();
+    visit(visible(slots[activeIndex]).includes(activeIndex) ? activeIndex : entries.findIndex(item => item.kind === filter));
+  });
+  buttons.forEach((btn,slot) => {
+    btn.onpointerenter = event => {
+      if (event.pointerType !== 'mouse' || btn.disabled || playing || cursor || slots[activeIndex] === slot) return;
+      // Moving across other stars to reach the card must not replace its link.
+      hoverTimer = setTimeout(() => visit(visible(slot)[0]), 160);
+    };
+    btn.onpointerleave = () => clearTimeout(hoverTimer);
+    btn.onclick = () => visit(visible(slot)[0]);
+  });
+}
+
 wallPanel.addEventListener('click', event => {
   const button = event.target.closest('[data-index]');
   if (!button) return;

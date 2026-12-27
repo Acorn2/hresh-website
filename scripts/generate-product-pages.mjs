@@ -256,7 +256,7 @@ function renderProductPage(page, product) {
           <a class="read-manuscript" href="${escapeHtml(manuscript)}">看${escapeHtml(product.name.split(' / ')[0])}的${manuscript.includes('demo.html') ? '互动演示' : '使用步骤'} →</a>` : ''}
         </div>
         <figure${product.creativeSkill ? ' class="hero-cover-full"' : ''}>
-          <div class="cover-art"><picture${coverTransition ? ' id="work-cover"' : ''}><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="1200" height="675" fetchpriority="high" /></picture>${showcase?.stage || ''}</div>
+          <div class="cover-art"><picture${coverTransition ? ' id="work-cover"' : ''}><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))} 480w, ${escapeHtml(optimizedWebp(product.cover))} 960w" sizes="(min-width: 48rem) min(46vw, 38rem), 92vw" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="1200" height="675" fetchpriority="high" /></picture>${showcase?.stage || ''}</div>
           <figcaption><span class="cover-label">${escapeHtml(product.visualCaption || product.category)}</span>${showcase?.controls || ''}</figcaption>
         </figure>
       </section>

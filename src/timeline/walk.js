@@ -1,5 +1,5 @@
 import { entries } from './data.js';
-import { icon, picture } from './art.js';
+import { icon, picture, poses } from './art.js';
 
 const last = entries.length - 1;
 const beats = ['run-1', 'run-2', 'run-3', 'run-2'];
@@ -22,13 +22,15 @@ export function createWalk(panel, { select, stop, reduced }) {
       </svg>
       ${entries.map((item,i) => `<button class="sign" tabindex="-1" aria-label="${item.date} ${item.title}"
         style="--station:${i};left:${(i+3)/(last+6)*100}%;top:${level(i)}px">
-        ${picture(item)}<span>${item.date.slice(0,4)}<small>.${item.date.slice(-2)}</small></span></button>`).join('')}
+        ${picture(item, { lazy: true })}<span>${item.date.slice(0,4)}<small>.${item.date.slice(-2)}</small></span></button>`).join('')}
     </div>
     <div class="dog" data-pose="sit" role="img" aria-label="二七">
       <div class="shadow"></div><div class="body">
-        ${['sit','arrive','run-1','run-2','run-3'].map(pose =>
-          `<img class="${pose}" alt="" draggable="false" src="/optimized/hresh-corgi-${pose}.png">`).join('')}
-        <img class="tail" alt="" draggable="false" src="/optimized/hresh-corgi-arrive.png">
+        <img class="sit" alt="" draggable="false" src="${poses.sit}">
+        <img class="arrive" alt="" draggable="false" src="${poses.arrive}">
+        ${[...new Set(beats)].map(pose =>
+          `<img class="${pose}" alt="" draggable="false" data-src="${poses[pose]}">`).join('')}
+        <img class="tail" alt="" draggable="false" src="${poses.arrive}">
         <i></i><i></i><i></i>
       </div>
     </div>
@@ -48,6 +50,32 @@ export function createWalk(panel, { select, stop, reduced }) {
   const signs = [...road.querySelectorAll('button')], range = $('input');
   let width, step, position = 0, target = 0, strideDist = 0, lastBeat = 0;
   let frame, sitTimer, wheelTimer, drag;
+  let trip = 0, canRun = false;
+
+  // Prepare the scene immediately on desktop, on a jump to the walk, or once
+  // the mobile hero is ready. Dragging stays responsive with the sitting pose.
+  let observer, decoded;
+  function prepareScene() {
+    if (decoded) return decoded;
+    observer?.disconnect();
+    hills.classList.add('ready');
+    const frames = [...dog.querySelectorAll('img:not(.sit)')];
+    for (const img of frames) if (img.dataset.src) img.src = img.dataset.src;
+    decoded = Promise.allSettled(frames.map(img => img.decode())).then(() => {
+      canRun = frames.every(img => img.complete && img.naturalWidth);
+    });
+    return decoded;
+  }
+
+  if (matchMedia('(min-width: 64rem)').matches || !('IntersectionObserver' in window)) {
+    prepareScene();
+  } else {
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) prepareScene();
+    });
+    observer.observe(scene);
+    Promise.allSettled([...document.querySelectorAll('.friends img')].map(img => img.decode())).then(prepareScene);
+  }
 
   function rest(pose = 'sit') {
     clearTimeout(sitTimer);
@@ -73,7 +101,7 @@ export function createWalk(panel, { select, stop, reduced }) {
 
     const dx = (x - position) * step;
     position = x;
-    if (running && dx && !reduced.matches) {
+    if (running && dx && canRun && !reduced.matches) {
       clearTimeout(sitTimer);
       const slope = rise * 6 * t * (1 - t) / step;
       const angle = Math.atan(slope) * 180 / Math.PI;
@@ -97,9 +125,9 @@ export function createWalk(panel, { select, stop, reduced }) {
     select(Math.round(x));
   }
 
-  function resize() {
-    if (!scene.clientWidth) return;
-    width = scene.clientWidth;
+  function resize([{ contentRect }]) {
+    if (!contentRect.width) return;
+    width = Math.round(contentRect.width);
     step = width < 600 ? Math.max(177, Math.min(260, width * .56)) : Math.max(270, width * .35);
     if (width >= 930) step = Math.max(step, 405);
     // Posts stand to the left of their stop. Extend them to the local road height.
@@ -112,6 +140,7 @@ export function createWalk(panel, { select, stop, reduced }) {
   new ResizeObserver(resize).observe(scene);
 
   function cancel() {
+    trip++;
     cancelAnimationFrame(frame);
     clearTimeout(wheelTimer);
     drag = null;
@@ -122,13 +151,18 @@ export function createWalk(panel, { select, stop, reduced }) {
     rest();
     dog.style.setProperty('--face', i === last ? 1 : -1);
     position = target = clamp(i);
-    resize();
+    if (width) move(position, false);
   }
 
-  function travel(to, done) {
+  async function travel(to, done) {
     cancel();
     const start = position, dest = clamp(to), delta = dest - start;
     target = dest;
+    if (delta && !canRun && !reduced.matches) {
+      const current = trip;
+      await prepareScene();
+      if (current !== trip) return;
+    }
     const distance = Math.abs(delta) * step;
     const duration = reduced.matches ? 0 : Math.min(2600, 1050 * Math.sqrt(distance / 375));
     const begin = performance.now();

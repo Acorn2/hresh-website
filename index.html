@@ -83,7 +83,10 @@
     <title>赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="preload" as="image" href="/src/assets/home/person.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/src/assets/home/erqi-sit.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/src/assets/home/meadow.webp" media="(min-width: 64rem)" fetchpriority="low">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2" />
     <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/studio.css">
     <link rel="stylesheet" href="/cover-transition.css">
@@ -119,10 +122,10 @@
               <path fill="#f4d758" stroke="#27344a" stroke-width="2" d="M169 38q2 17 15 17-12 3-12 17-3-13-16-15 13-4 13-19ZM20 169q2 11 11 12-10 2-10 12-3-11-11-11 10-3 10-13Z"/>
               <path d="M244 157c12-9 16 5-1 12-14-10-7-20 1-12Z" fill="#ff8563" stroke="#27344a" stroke-width="1.8"/>
             </svg>
-            <img class="person" src="/optimized/hresh-person-idle.png" width="575" height="768" alt="赫什">
-            <img class="corgi" src="/optimized/hresh-corgi-sit.png" width="640" height="640" alt="三花柯基二七手绘形象">
+            <img class="person" src="/src/assets/home/person.webp" fetchpriority="high" width="575" height="768" alt="赫什">
+            <img class="corgi" src="/src/assets/home/erqi-sit.webp" fetchpriority="high" width="640" height="640" alt="三花柯基二七手绘形象">
             <span class="pet-print">
-              <img src="/life/ears-preview.jpg" width="700" height="526" alt="">
+              <img src="/src/assets/home/ears.webp" width="300" height="226" alt="">
               二七手账
             </span>
           </a>
@@ -176,7 +179,7 @@
                   <use href="#capsule" transform="translate(191 127) rotate(32)" color="#ff887a"/>
                 </g>
                 <svg x="64" y="62" width="156" height="96" overflow="hidden">
-                  <image href="/optimized/hresh-corgi-arrive.png" width="156" height="142.6"/>
+                  <image href="/src/assets/home/erqi-arrive.webp" width="156" height="142.6"/>
                 </svg>
                 <g filter="url(#pencil)">
                   <g class="capsules">
@@ -245,7 +248,10 @@
         <div class="scrapbook">
           <article id="album">
             <a class="print" href="/life/ball.jpg" data-date="2026.04.25">
-              <img src="/life/ball.jpg" width="900" height="1200" loading="lazy" alt="二七戴着小黄帽，在草地上叼着蓝球">
+              <img src="/src/assets/home/ball-480.webp" loading="lazy" decoding="async" fetchpriority="low"
+                srcset="/src/assets/home/ball-480.webp 480w, /src/assets/home/ball-900.webp 900w"
+                sizes="auto, (min-width: 62rem) min(16vw, 200px), (min-width: 38rem) 30vw, min(76vw, 300px)"
+                width="900" height="1200" alt="二七戴着小黄帽，在草地上叼着蓝球">
               <span>小黄帽，蓝皮球</span>
             </a>
             <div>
@@ -258,7 +264,10 @@
           </article>
           <article id="kitchen">
             <a class="print" href="/life/kitchen.jpg" data-date="2021.09.13">
-              <img src="/life/kitchen.jpg" width="1200" height="900" loading="lazy" alt="我家的饭桌上摆着小龙虾、春卷、青菜和汤">
+              <img src="/src/assets/home/kitchen-480.webp" loading="lazy" decoding="async" fetchpriority="low"
+                srcset="/src/assets/home/kitchen-480.webp 480w, /src/assets/home/kitchen-900.webp 900w"
+                sizes="auto, (min-width: 62rem) min(31vw, 400px), (min-width: 38rem) 30vw, min(76vw, 300px)"
+                width="1200" height="900" alt="我家的饭桌上摆着小龙虾、春卷、青菜和汤">
               <span>今天有小龙虾</span>
             </a>
             <div>
@@ -274,7 +283,10 @@
           </article>
           <article id="party">
             <a class="print" href="/life/feast.jpg" data-date="2024.04.27">
-              <img src="/life/feast.jpg" width="1120" height="1200" loading="lazy" alt="二七到家一周年那天，我给来做客的朋友做的一桌菜">
+              <img src="/src/assets/home/feast-480.webp" loading="lazy" decoding="async" fetchpriority="low"
+                srcset="/src/assets/home/feast-480.webp 480w, /src/assets/home/feast-900.webp 900w"
+                sizes="auto, (min-width: 62rem) min(16vw, 200px), (min-width: 38rem) 30vw, min(76vw, 300px)"
+                width="1120" height="1200" alt="二七到家一周年那天，我给来做客的朋友做的一桌菜">
               <span>二七请客，我掌勺</span>
             </a>
             <div>
@@ -499,7 +511,7 @@
               <circle cx="548" cy="202" r="38" fill="#ffda70"/>
             </g>
             <path fill="#ffe296" d="m348 84 13 30 32 3-24 22 7 32-28-17-30 17 8-32-25-22 33-3Z"/>
-            <image href="/optimized/hresh-corgi-arrive.png" y="130" width="640" height="585"/>
+            <image href="/src/assets/home/erqi-arrive.webp" y="130" width="640" height="585"/>
           </svg>
           秘密星河 <small>· HRESH NIGHT EXHIBIT</small>
         </h2>

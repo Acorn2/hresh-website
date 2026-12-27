@@ -1,3 +1,12 @@
+import sit from '../assets/home/erqi-sit.webp';
+import arrive from '../assets/home/erqi-arrive.webp';
+import run1 from '../assets/home/erqi-run-1.webp';
+import run2 from '../assets/home/erqi-run-2.webp';
+import run3 from '../assets/home/erqi-run-3.webp';
+
+export const poses = { sit, arrive, 'run-1': run1, 'run-2': run2, 'run-3': run3 };
+const illustrations = { 'corgi-sit': sit, 'corgi-arrive': arrive };
+
 const shapes = {
   paw: '<g fill="currentColor" stroke="none"><ellipse cx="4" cy="10" rx="2.3" ry="3.4" transform="rotate(-23 4 10)"/><ellipse cx="9" cy="5.7" rx="2.4" ry="3.5"/><ellipse cx="15.3" cy="5.7" rx="2.4" ry="3.5"/><ellipse cx="20" cy="10" rx="2.3" ry="3.4" transform="rotate(23 20 10)"/><path d="M12 10C8 10 2 18 6 21Q8 22 12 20.5Q16 22 18 21C22 18 16 10 12 10"/></g>',
   wall: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7M8 14h.2m4 0h.2m4 0h.2M8 17h.2m4 0h.2m4 0h.2"/>',
@@ -49,11 +58,13 @@ const drawings = {
     <path fill="#ed7563" d="M91 43v28l7-8 7 6V43Z"/></g>`,
 };
 
-export function picture(entry) {
+export function picture(entry, { lazy = false } = {}) {
   const drawing = drawings[entry.art];
-  const source = entry.photo ? '/life/' + entry.photo + '-small.jpg' : entry.cover ? '/works/covers/' + entry.cover + '-480.webp' : '/optimized/hresh-' + entry.art + '.png';
+  const source = entry.photo ? `/life/${entry.photo}-small.jpg`
+    : entry.cover ? `/works/covers/${entry.cover}-480.webp`
+    : illustrations[entry.art] ?? `/optimized/hresh-${entry.art}.png`;
   const image = drawing ? `<svg viewBox="0 0 160 138" fill="none" stroke="#283142" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
     <path fill="#ffdb50" d="M136 5q1 12 12 13-11 1-12 13-1-12-11-13 10-1 11-13"/>${drawing}</svg>` :
-    `<img src="${source}" alt="" draggable="false" />`;
+    `<img src="${source}"${lazy ? ' loading="lazy" fetchpriority="low"' : ''} alt="" draggable="false" />`;
   return `<span aria-hidden="true" class="picture ${entry.photo || entry.cover ? 'cover' : entry.art}">${image}</span>`;
 }
