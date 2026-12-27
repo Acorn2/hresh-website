@@ -21,4 +21,11 @@
   ::view-transition-image-pair(.featured-cover) { overflow: clip; border-radius: 5px; }
   ::view-transition-old(.featured-cover), ::view-transition-new(.featured-cover) { height: 100%; object-fit: cover; }
   ::view-transition-new(.featured-cover):only-child { animation-duration: .28s; }
+  :root:has(.projects [data-transition-cover])::view-transition-new(.featured-cover):only-child {
+    animation: return-cover .46s cubic-bezier(.22, .75, .27, 1) both;
+  }
+  @keyframes return-cover {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
 }
