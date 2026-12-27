@@ -32,9 +32,7 @@
   let observedSelector = controls;
   let checkFrame, settleTimer, lift = 0;
 
-  function checkSpace() {
-    checkFrame = 0;
-    if (button.hidden || document.hidden) return;
+  function measureControls() {
     const size = button.offsetWidth;
     const top = button.offsetTop;
     const left = button.offsetLeft - size * .35, right = button.offsetLeft + size; // Include the sign.
@@ -46,24 +44,46 @@
       }
     }
     const blocked = (y, gap) => obstacles.some(r => y < r.bottom + gap && y + size > r.top - gap);
+    return { size, top, left, right, obstacles, blocked, tucked: button.classList.contains('tucked') };
+  }
+
+  function checkSpace() {
+    checkFrame = 0;
+    if (button.hidden || document.hidden) return;
+    const { blocked, tucked } = measureControls();
     const overlap = blocked(button.getBoundingClientRect().top, 1);
     button.classList.toggle('yielding', overlap);
 
     // Release hit testing immediately. Wait for a quiet moment to move, and
     // require extra clearance before returning so tiny reversals don't bounce.
     clearTimeout(settleTimer);
-    const tucked = button.classList.contains('tucked');
     settleTimer = setTimeout(() => {
+      if (button.hidden || document.hidden) return;
+      const { size, top, left, right, obstacles, blocked, tucked } = measureControls();
       // Only measure lines after scrolling stops. A short last line often
       // leaves room for the pup even though the paragraph spans the screen.
       const limit = Math.max(64, top - 2 * (size + 18));
       const range = document.createRange();
+      function collectLines() {
+        for (const rect of range.getClientRects()) {
+          if (rect.width && rect.height && rect.right > left - 6 && rect.left < right + 6) obstacles.push(rect);
+        }
+      }
       for (const block of textBlocks) {
         const box = block.getBoundingClientRect();
         if (box.right < left - 6 || box.bottom < limit - 8 || box.top > top + size + 22) continue;
-        range.selectNodeContents(block);
-        for (const rect of range.getClientRects()) {
-          if (rect.width && rect.height && rect.right > left - 6 && rect.left < right + 6) obstacles.push(rect);
+        if (block.querySelector(prose)) {
+          // Nested blocks are measured separately, without their full-width boxes.
+          for (const child of block.childNodes) {
+            if (child.nodeType === Node.ELEMENT_NODE) {
+              if (child.matches(prose) || child.querySelector(prose) || !getComputedStyle(child).display.startsWith('inline')) continue;
+            } else if (child.nodeType !== Node.TEXT_NODE) continue;
+            range.selectNode(child);
+            collectLines();
+          }
+        } else {
+          range.selectNodeContents(block);
+          collectLines();
         }
       }
 
@@ -81,12 +101,13 @@
         }
       }
       button.classList.toggle('tucked', y < limit);
-      if (y < limit || lift === top - y) return;
+      if (y < limit) return;
+      if (tucked || reduced.matches) button.classList.remove('yielding');
+      if (lift === top - y) return;
       // When reappearing, fade in at the destination instead of crossing text.
       button.classList.toggle('shifting', !tucked);
       lift = top - y;
       button.style.transform = `translateY(${-lift}px)`;
-      if (tucked || reduced.matches) button.classList.remove('yielding');
     }, (lift || tucked) && !overlap ? 500 : 200);
   }
 
@@ -102,9 +123,12 @@
     }
     scheduleCheck();
   });
-  function observeObstacles(root) {
-    if (root.matches(observedSelector)) observer.observe(root);
-    for (const element of root.querySelectorAll(observedSelector)) observer.observe(element);
+  function observeObstacles(root, selector = observedSelector) {
+    if (button.contains(root)) return;
+    if (root.matches(selector)) observer.observe(root);
+    for (const element of root.querySelectorAll(selector)) {
+      if (!button.contains(element)) observer.observe(element);
+    }
   }
 
   // Keep one timer even during continuous scrolling or mouse movement.
@@ -141,7 +165,7 @@
     // Keep text observation off the initial render path while the pup is hidden.
     if (observedSelector === controls) {
       observedSelector = `${controls}, ${prose}`;
-      for (const block of document.querySelectorAll(prose)) observer.observe(block);
+      observeObstacles(document.body, prose);
     }
     scheduleCheck();
     wake();
@@ -170,10 +194,10 @@
     document.querySelector('.site-wordmark').focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   });
+  document.body.append(button);
+  observeObstacles(document.body);
   update();
   // The month grid and some catalogue controls are created on first use.
-  observeObstacles(document.body);
-  document.body.append(button);
   new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {

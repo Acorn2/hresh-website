@@ -91,4 +91,6 @@ requestRender();
 import('./drawings.js').then(({ createManuscriptDrawing })=>{
   paint=createManuscriptDrawing(canvas, requestRender);
   requestRender();
+}).catch(()=>{
+  // Keep the captions and navigation usable without the drawing.
 });

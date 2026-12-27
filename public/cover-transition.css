@@ -1,13 +1,10 @@
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @view-transition { navigation: auto; }
 
-  /* WebKit can reveal a restored homepage before the async script runs.
-     Pair the two snapshots in CSS, even when pagereveal was missed. */
   [data-cover="atlas"] { --cover-name: featured-cover-atlas; }
   [data-cover="chain"] { --cover-name: featured-cover-chain; }
   [data-cover="wings"] { --cover-name: featured-cover-wings; }
-  [data-transition-cover],
-  :active-view-transition .projects:not(:has([data-transition-cover])) [data-cover] {
+  [data-transition-cover] {
     view-transition-name: var(--cover-name);
     view-transition-class: featured-cover;
   }

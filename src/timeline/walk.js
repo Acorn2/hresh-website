@@ -68,23 +68,39 @@ export function createWalk(panel, { select, stop, reduced, label }) {
   const sit = dog.querySelector('.sit');
   upgrade(document.querySelector('.friends .corgi'), src => { sit.src = src; });
 
+  // The dispenser is visible before the mobile walk needs its running frames.
+  let arriveReady = false;
+  function showArrive(src) {
+    if (arriveReady) return;
+    arriveReady = true;
+    document.documentElement.style.setProperty('--erqi-arrive', `url("${src}")`);
+    for (const image of document.querySelectorAll('[data-erqi-arrive]')) image.setAttribute('href', src);
+  }
+  const arrive = new Image();
+  arrive.fetchPriority = 'low';
+  arrive.src = poses.arrive;
+  upgrade(arrive, showArrive);
+
   // Prepare the scene immediately on desktop, on a jump to the walk, or once
   // the mobile hero is ready. Dragging stays responsive with the sitting pose.
+  const background = new Image();
+  const frames = [...dog.querySelectorAll('img:not(.sit)')];
   let observer, decoded;
   function prepareScene() {
+    // Retry the meadow independently, without holding up the running frames.
+    if (background.complete && !background.naturalWidth) {
+      background.src = meadow;
+      upgrade(background, src => { hills.style.backgroundImage = `url("${src}")`; });
+    }
     if (decoded) return decoded;
     observer?.disconnect();
-    const background = new Image();
-    background.src = meadow;
-    upgrade(background, src => { hills.style.backgroundImage = `url("${src}")`; });
-    const frames = [...dog.querySelectorAll('img:not(.sit)')];
-    for (const img of frames) img.src = img.dataset.src;
-    upgrade(dog.querySelector('.arrive'), src => {
-      document.documentElement.style.setProperty('--erqi-arrive', `url("${src}")`);
-      for (const image of document.querySelectorAll('[data-erqi-arrive]')) image.setAttribute('href', src);
-    });
+    for (const img of frames) {
+      if (!img.complete || !img.naturalWidth) img.src = img.dataset.src;
+    }
+    if (!arriveReady) upgrade(dog.querySelector('.arrive'), showArrive);
     decoded = Promise.allSettled(frames.map(img => img.decode())).then(() => {
       canRun = frames.every(img => img.complete && img.naturalWidth);
+      if (!canRun) decoded = null;
     });
     return decoded;
   }
@@ -181,12 +197,15 @@ export function createWalk(panel, { select, stop, reduced, label }) {
     const start = position, dest = clamp(to), delta = dest - start;
     // A pending automatic step hasn't left the current stop yet.
     if (!done) target = dest;
-    if (delta && !canRun && !reduced.matches) {
-      const current = trip;
-      if (done) label(true);
-      await prepareScene();
-      if (current !== trip) return;
-      if (done) label();
+    if (delta && !reduced.matches) {
+      const ready = prepareScene();
+      if (!canRun) {
+        const current = trip;
+        if (done) label(true);
+        await ready;
+        if (current !== trip) return;
+        if (done) label();
+      }
     }
     target = dest;
     const distance = Math.abs(delta) * step;
