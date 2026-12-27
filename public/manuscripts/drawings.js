@@ -1,9 +1,8 @@
 import { drawArchive } from './archive.js';
 
-export const clamp = v => Math.max(0, Math.min(1, v));
 const mix = (a, b, t) => a + (b - a) * t;
-export function ramp(a, b, x) {
-  const t = clamp((x - a) / (b - a));
+function ramp(a, b, x) {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 }
 const notes = [
@@ -152,7 +151,8 @@ export function createManuscriptDrawing(canvas, onReady) {
       height = entry.contentRect.height;
     }
   }).observe(canvas);
-  return function paint({ linkProgress = 0, archiveProgress = 0, turn = 0 }) {
+  return function paint({ linkProgress = 0, archiveProgress = 0, turnProgress = 0 }) {
+    const turn = ramp(0, 1, turnProgress);
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
     const w=Math.round(width*ratio),h=Math.round(height*ratio);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}

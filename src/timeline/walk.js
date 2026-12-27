@@ -1,5 +1,8 @@
 import { entries } from './data.js';
 import { icon, picture, poses } from './art.js';
+import sitPreview from '../assets/home/erqi-sit-preview.webp?inline';
+import meadowPreview from '../assets/home/meadow-preview.webp?inline';
+import meadow from '../assets/home/meadow.webp';
 
 const last = entries.length - 1;
 const beats = ['run-1', 'run-2', 'run-3', 'run-2'];
@@ -13,7 +16,7 @@ const curve = 'M-3 0' + Array.from({ length: last + 6 }, (_, k) => {
   return ` C${i + 1/3} ${level(i)} ${i + 2/3} ${level(i+1)} ${i+1} ${level(i+1)}`;
 }).join('');
 
-export function createWalk(panel, { select, stop, reduced }) {
+export function createWalk(panel, { select, stop, reduced, label }) {
   panel.innerHTML = `<div class="scene">
     <div class="hills"></div>
     <div class="road">
@@ -26,11 +29,11 @@ export function createWalk(panel, { select, stop, reduced }) {
     </div>
     <div class="dog" data-pose="sit" role="img" aria-label="二七">
       <div class="shadow"></div><div class="body">
-        <img class="sit" alt="" draggable="false" src="${poses.sit}">
-        <img class="arrive" alt="" draggable="false" src="${poses.arrive}">
+        <img class="sit" alt="" draggable="false" src="${sitPreview}">
+        <img class="arrive" alt="" draggable="false" data-src="${poses.arrive}">
         ${[...new Set(beats)].map(pose =>
           `<img class="${pose}" alt="" draggable="false" data-src="${poses[pose]}">`).join('')}
-        <img class="tail" alt="" draggable="false" src="${poses.arrive}">
+        <img class="tail" alt="" draggable="false" data-src="${poses.arrive}">
         <i></i><i></i><i></i>
       </div>
     </div>
@@ -52,15 +55,34 @@ export function createWalk(panel, { select, stop, reduced }) {
   let frame, sitTimer, wheelTimer, drag;
   let trip = 0, canRun = false;
 
+  // Keep the complete preview if a full-size WebP is still loading or fails.
+  async function upgrade(image, apply) {
+    try {
+      await image.decode();
+    } catch {
+      return;
+    }
+    apply(image.src);
+  }
+  hills.style.backgroundImage = `url("${meadowPreview}")`;
+  const sit = dog.querySelector('.sit');
+  upgrade(document.querySelector('.friends .corgi'), src => { sit.src = src; });
+
   // Prepare the scene immediately on desktop, on a jump to the walk, or once
   // the mobile hero is ready. Dragging stays responsive with the sitting pose.
   let observer, decoded;
   function prepareScene() {
     if (decoded) return decoded;
     observer?.disconnect();
-    hills.classList.add('ready');
+    const background = new Image();
+    background.src = meadow;
+    upgrade(background, src => { hills.style.backgroundImage = `url("${src}")`; });
     const frames = [...dog.querySelectorAll('img:not(.sit)')];
-    for (const img of frames) if (img.dataset.src) img.src = img.dataset.src;
+    for (const img of frames) img.src = img.dataset.src;
+    upgrade(dog.querySelector('.arrive'), src => {
+      document.documentElement.style.setProperty('--erqi-arrive', `url("${src}")`);
+      for (const image of document.querySelectorAll('[data-erqi-arrive]')) image.setAttribute('href', src);
+    });
     decoded = Promise.allSettled(frames.map(img => img.decode())).then(() => {
       canRun = frames.every(img => img.complete && img.naturalWidth);
     });
@@ -157,12 +179,16 @@ export function createWalk(panel, { select, stop, reduced }) {
   async function travel(to, done) {
     cancel();
     const start = position, dest = clamp(to), delta = dest - start;
-    target = dest;
+    // A pending automatic step hasn't left the current stop yet.
+    if (!done) target = dest;
     if (delta && !canRun && !reduced.matches) {
       const current = trip;
+      if (done) label(true);
       await prepareScene();
       if (current !== trip) return;
+      if (done) label();
     }
+    target = dest;
     const distance = Math.abs(delta) * step;
     const duration = reduced.matches ? 0 : Math.min(2600, 1050 * Math.sqrt(distance / 375));
     const begin = performance.now();

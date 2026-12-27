@@ -40,7 +40,8 @@ footer{border-top:1px solid var(--line);justify-content:space-between;height:cla
 nav{display:flex;gap:clamp(12px,2.6vw,40px)}
 button{font:inherit;font-size:13px;color:var(--muted);border:0;background:none;cursor:pointer;min-height:44px;padding:4px 0}
 button i{font:11px var(--mono);margin-right:3px}button[aria-current]{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
-button:hover,a:hover{color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.55;cursor:progress}
+button:enabled:hover,a:hover{color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .edge{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--line)}.edge b{display:block;width:100%;height:100%;background:var(--blue);transform:scaleX(var(--progress,0));transform-origin:left}
 @media(max-width:700px) and (orientation:portrait){
   .sheet{padding:0 18px}.mast{height:54px}.signature{font-size:23px}.spread{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding-top:clamp(12px,3vh,27px)}

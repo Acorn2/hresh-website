@@ -82,6 +82,7 @@
     </script>
     <title>赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
+    <script async fetchpriority="high" src="/cover-transition.js"></script>
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/src/assets/home/person.webp" fetchpriority="high">
     <link rel="preload" as="image" href="/src/assets/home/erqi-sit.webp" fetchpriority="high">
@@ -90,7 +91,6 @@
     <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/studio.css">
     <link rel="stylesheet" href="/cover-transition.css">
-    <script async src="/cover-transition.js" blocking="render"></script>
     <script type="module" src="/src/life.js"></script>
     <script type="module" src="/src/workshop.js"></script>
     <script type="module" src="/src/timeline/index.js"></script>
@@ -179,7 +179,7 @@
                   <use href="#capsule" transform="translate(191 127) rotate(32)" color="#ff887a"/>
                 </g>
                 <svg x="64" y="62" width="156" height="96" overflow="hidden">
-                  <image href="/src/assets/home/erqi-arrive.webp" width="156" height="142.6"/>
+                  <image data-erqi-arrive href="/src/assets/home/erqi-arrive-preview.webp" width="156" height="142.6"/>
                 </svg>
                 <g filter="url(#pencil)">
                   <g class="capsules">
@@ -511,7 +511,7 @@
               <circle cx="548" cy="202" r="38" fill="#ffda70"/>
             </g>
             <path fill="#ffe296" d="m348 84 13 30 32 3-24 22 7 32-28-17-30 17 8-32-25-22 33-3Z"/>
-            <image href="/src/assets/home/erqi-arrive.webp" y="130" width="640" height="585"/>
+            <image data-erqi-arrive href="/src/assets/home/erqi-arrive-preview.webp" y="130" width="640" height="585"/>
           </svg>
           秘密星河 <small>· HRESH NIGHT EXHIBIT</small>
         </h2>

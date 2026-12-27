@@ -25,7 +25,7 @@ const walkPanel = stage.querySelector('#walk'), wallPanel = stage.querySelector(
 let buttons = [], filters = [];
 let activeIndex = -1, wall = false, playing = false, filter = '';
 let timer, hoverTimer, cursor = 0, part = 0;
-const walk = createWalk(walkPanel, { select, stop, reduced });
+const walk = createWalk(walkPanel, { select, stop, reduced, label });
 
 $('.section-head').insertAdjacentHTML('beforeend', `
   <div class="timeline-views" role="group" aria-label="年轮视角">
@@ -72,9 +72,11 @@ function select(i, force = false) {
     </div></div>`;
 }
 
-function label() {
-  play.innerHTML = playing ? icon('pause') + '暂停' :
+function label(waiting = false) {
+  play.innerHTML = waiting ? icon('pause') + '准备散步…' : playing ? icon('pause') + '暂停' :
     wall ? icon('shine') + '依次点亮这 8 年' : icon('play') + '自动散步';
+  if (waiting) play.setAttribute('aria-label', '准备散步中，点击取消');
+  else play.removeAttribute('aria-label');
   play.setAttribute('aria-pressed', playing);
 }
 

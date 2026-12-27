@@ -1,7 +1,6 @@
-import { clamp, ramp, createManuscriptDrawing } from './drawings.js';
-
+const clamp = v => Math.max(0, Math.min(1, v));
 const canvas = document.querySelector('#drawing');
-const paint = createManuscriptDrawing(canvas, requestRender);
+let paint;
 const sheet = document.querySelector('.sheet');
 const track = document.querySelector('.scroll-track');
 const captions = [...document.querySelectorAll('.caption')];
@@ -55,7 +54,7 @@ function render() {
   paint?.({
     linkProgress: reduced ? stops[stage]/turnStart : linkProgress,
     archiveProgress: reduced ? clamp((stops[stage]-turnEnd)/(1-turnEnd)) : archiveProgress,
-    turn: reduced ? Number(archive) : ramp(turnStart, turnEnd, p),
+    turnProgress: reduced ? Number(archive) : (p-turnStart)/(turnEnd-turnStart),
   });
 }
 function requestRender(){if(!pending){pending=true;requestAnimationFrame(render);}}
@@ -63,7 +62,10 @@ function goToFrame(i, instant=false) {
   const start=window.scrollY+track.getBoundingClientRect().top;
   window.scrollTo({top:start+stops[i]*(track.offsetHeight-sheet.offsetHeight),behavior:instant||reducedMotion.matches?'instant':'smooth'});
 }
-buttons.forEach((button,i)=>button.addEventListener('click',()=>goToFrame(i)));
+buttons.forEach((button,i)=>{
+  button.addEventListener('click',()=>goToFrame(i));
+  button.disabled=false;
+});
 function followChapter(instant) {
   const chapterStart = { '#tongliao': 3, '#linkbox': 0 }[location.hash];
   if (chapterStart === undefined) return;
@@ -84,3 +86,9 @@ new ResizeObserver(requestRender).observe(canvas);
 reducedMotion.addEventListener('change',requestRender);
 document.fonts.ready.then(requestRender);
 requestRender();
+
+// The controls and captions work even while the canvas modules are loading.
+import('./drawings.js').then(({ createManuscriptDrawing })=>{
+  paint=createManuscriptDrawing(canvas, requestRender);
+  requestRender();
+});

@@ -140,6 +140,9 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
   transform-origin: left bottom; pointer-events: none;
 }
 .erqi-sign g { pointer-events: visiblePainted; }
+.erqi-top:is(.yielding, .tucked), .erqi-top:is(.yielding, .tucked) .erqi-sign g { pointer-events: none; }
+.erqi-top.tucked { opacity: 0; visibility: hidden; }
+body:has(dialog[open]) :is(.erqi-top, .directory-nav .erqi-pup) { visibility: hidden; }
 .erqi-top.napping .erqi-sign { transform: translate(-11%, 2%) scale(.9); }
 @media (min-width: 64rem) {
   .erqi-top { width: min(6vw, 5rem); }
@@ -173,6 +176,7 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
   .masthead-inner nav { position: absolute; left: 50%; transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .erqi-top { transition: transform .32s cubic-bezier(.22,.7,.28,1), opacity .18s, visibility .18s; }
   .erqi-top::before, .erqi-pup { transition: opacity .32s, transform .38s ease-out; }
   .erqi-top .erqi-pup::before, .erqi-top .erqi-pup::after, .erqi-sign .cord { transition: opacity .28s; }
   .erqi-sign { transition: transform .38s ease-out; }

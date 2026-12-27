@@ -24,6 +24,66 @@
   let nextWag = 0;
   let greeted = false;
 
+  // Measure the fixed resting position, independent of the animated transform.
+  // Only controls in the viewport participate in scroll-time hit testing.
+  const controls = 'a[href], button, summary, input, select, textarea, [role="button"], .walk-controls, .screen-controls';
+  const visible = new Set();
+  let checkFrame, settleTimer, lift = 0;
+
+  function checkSpace() {
+    checkFrame = 0;
+    if (button.hidden || document.hidden) return;
+    const size = button.offsetWidth;
+    const top = button.offsetTop;
+    const left = button.offsetLeft - size * .35, right = button.offsetLeft + size; // Include the sign.
+    const obstacles = [];
+    for (const element of visible) {
+      if (element.inert) continue;
+      for (const rect of element.getClientRects()) {
+        if (rect.right > left - 6 && rect.left < right + 6) obstacles.push(rect);
+      }
+    }
+    const blocked = (y, gap) => obstacles.some(r => y < r.bottom + gap && y + size > r.top - gap);
+    const overlap = blocked(button.getBoundingClientRect().top, 4);
+    button.classList.toggle('yielding', overlap);
+
+    // Release hit testing immediately. Wait for a quiet moment to move, and
+    // require extra clearance before returning so tiny reversals don't bounce.
+    clearTimeout(settleTimer);
+    const tucked = button.classList.contains('tucked');
+    // The footer already reserves a safe strip for the button on small screens.
+    const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const homeFree = !blocked(top, !atBottom && (lift || tucked) ? 22 : 8);
+    if (!tucked && homeFree && !lift) return;
+    if (!tucked && !homeFree && lift && !blocked(top - lift, 8)) return;
+    const step = size + 18;
+    const next = homeFree ? 0 : [step, 2 * step].find(d => top - d > 64 && !blocked(top - d, 8));
+    settleTimer = setTimeout(() => {
+      button.classList.toggle('tucked', next === undefined);
+      if (next !== undefined) {
+        lift = next;
+        button.style.transform = `translateY(${-lift}px)`;
+        if (reduced.matches) button.classList.remove('yielding');
+      }
+    }, homeFree && !overlap ? 500 : 200);
+  }
+
+  function scheduleCheck() {
+    if (!button.hidden && !checkFrame) checkFrame = requestAnimationFrame(checkSpace);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    scheduleCheck();
+  });
+  function observeControls(root) {
+    if (root.matches(controls)) observer.observe(root);
+    for (const element of root.querySelectorAll(controls)) observer.observe(element);
+  }
+
   // Keep one timer even during continuous scrolling or mouse movement.
   function rest() {
     idleTimer = null;
@@ -48,10 +108,14 @@
     if (companion && companion.hidden === hidden) companion.hidden = !hidden;
     if (hidden || document.hidden) {
       clearTimeout(idleTimer);
+      clearTimeout(settleTimer);
       idleTimer = null;
-      button.classList.remove('napping', 'greeting');
+      lift = 0;
+      button.style.removeProperty('transform');
+      button.classList.remove('napping', 'greeting', 'yielding', 'tucked');
       return;
     }
+    scheduleCheck();
     wake();
     if (!greeted && !reduced.matches && !directory) button.classList.add('greeting');
     greeted = true;
@@ -79,7 +143,21 @@
     window.scrollTo({ top: 0 });
   });
   update();
+  // The month grid and some catalogue controls are created on first use.
+  observeControls(document.body);
   document.body.append(button);
+  new MutationObserver(records => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof HTMLElement) observeControls(node);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+  button.addEventListener('transitionend', event => {
+    if (event.target === button && event.propertyName === 'transform') scheduleCheck();
+  });
+  new ResizeObserver(scheduleCheck).observe(document.body);
+  document.addEventListener('toggle', scheduleCheck, true);
   for (const event of ['pointermove', 'pointerdown', 'keydown']) {
     window.addEventListener(event, wake, { passive: true });
   }
