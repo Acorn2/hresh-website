@@ -6,4 +6,5 @@ archive/
 .env.local
 .env.*.local
 docs/images/
+docs/memoir/
 .tmp/

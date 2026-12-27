@@ -1,6 +1,6 @@
 # Hresh赫什个人网站
 
-赫什的人生小屋。首页默认打开暖昼手账，可以摸摸柯基二七、随机翻阅人生碎片、体验三张互动卡，或按生活场景浏览作品。点击「夜间彩蛋」或打开 `/#night-exhibit` 进入秘密星河，看燕尾蝶、星轨地球、光之链环与星空柯基。点击夜空吹散星砂，横滑、左右方向键或底部按钮切换展品。前三件可进入详情。按 Esc 或开灯回到手账。沿着年轮可翻到 23 件小物与弯路、两组写作书签、生活相册和个人明信片。打开 `/#first-page`，可以用一句话和可选照片在本机生成手账 PNG。
+赫什的人生小屋。首页默认打开暖昼手账，可以点开柯基二七的成长手账、随机翻阅人生碎片、体验三张互动卡，或按生活场景浏览作品。点击「夜间彩蛋」或打开 `/#night-exhibit` 进入秘密星河，看燕尾蝶、星轨地球、光之链环与星空柯基。点击夜空吹散星砂，横滑、左右方向键或底部按钮切换展品。前三件可进入详情。按 Esc 或开灯回到手账。沿着年轮可翻到 22 件作品、两组写作书签、生活相册和个人明信片。点击首页的「我也想记录」或二七手账里的「做张陪伴卡」，可以选择日常一刻、宠物陪伴或人生节点，预览后保存 1080 × 1350 的 PNG。照片和文字仅在当前页面处理，站点署名默认关闭。
 
 ## Development
 
@@ -20,18 +20,25 @@ npm run preview
 
 - `index.html` 与 `public/studio.css` 维护首页，`vite.config.js` 在开发和构建时写入导航、作品总数和精选作品的结构化数据。
 - `src/timeline/` 维护首页「我的年轮」。拖动长卷、进度条或点站牌可以跟着二七散步，切到 108 个月点阵可按类别翻看同一组回忆。
-- 首页保留精选照片。`src/life.js` 与 `src/life.css` 负责生活板块与本地手账导出。`album/index.html` 是独立生活相册入口，`src/seo/album.js` 维护照片、日期、分类、图注和脱敏请柬，`src/photoViewer.js` 负责两页共用的看图交互。
-- 增加照片时将去除拍摄元数据的网页大图和预览图保存为 `public/life/<id>.jpg`、`public/life/<id>-preview.jpg`，在相册清单中登记一次。拍摄日期不明确时留空。二七的户外照归入「二七成长」，家常饭和朋友聚餐归入「赫什的厨房」。
-- `src/workshop.js` 处理人物、柯基、扭蛋机和三张体验卡。`src/seo/lifeJournal.js` 维护文章书签和扭蛋选目。
+- 首页保留精选照片。`album/index.html` 展示厨房与聚餐照片，并链接到 `erqi/index.html` 的二七成长手账。手账按时间线串起二七的照片和到家一周年的请柬。三页共用 `src/photoViewer.js` 看大图，首页、二七手账和建站手记共用 `src/journalEditor.js` 在本机导出 PNG。
+- 首页「最近在忙什么」在 `index.html` 的 `#now`，有新近况时手动同步月份和内容。`making-of/index.html` 是建站手记，首页和手记共用 `src/seo/wechatContact.js` 的微信弹窗。
+- 精选作品的开发手记写在 `src/seo/productPages.js` 的 `story`。修改后运行 `npm run build` 重新生成页面。
+- `src/seo/journalEditor.js` 提供纪念卡表单，`src/journalCard.js` 绘制卡片。到家当天算第 1 天。浏览器无法直接读取 HEIC 或 HEIF 时，`src/heif.worker.js` 按需加载本站的 libheif-js。更新依赖时同步核对 `public/libheif-license.txt` 和构建版解码。
+- `src/seo/share.js`、`public/share.js` 和 `public/share.css` 负责分享预览和页头入口。首页、二七、相册、建站手记、作品目录与产品拆解的 6 张横图与 9 张竖图（含 3 件精选作品竖图）存放在 `public/share/`，三件精选作品的横图沿用 `public/works/covers/`。在开发站打开 `/scripts/share-covers.html?page=erqi`，用 `home`、`erqi`、`album`、`making-of`、`products`、`manuscripts` 替换页名，加 `&portrait` 可查看竖版，竖版还支持精选作品的路径末段。按 1 倍像素密度将 main 元素导出为 JPEG，横图为 `<页名>.jpg`（1200 × 630），竖图为 `<页名>-portrait.jpg`（1080 × 1440）。
+- 增加照片时将去除拍摄元数据的网页大图和预览图保存为 `public/life/<id>.jpg`、`public/life/<id>-preview.jpg`，在 `src/seo/album.js` 的 `kitchen` 或 `portraits` 清单中登记。拍摄日期不明确时留空。手账的故事顺序由 `memories` 决定，可按照片 ID 引用两份清单中的照片。
+- `src/workshop.js` 处理人生碎片扭蛋机和三张客厅体验卡。`src/seo/lifeJournal.js` 维护文章书签和扭蛋选目。
 - `src/homeMotion.js` 管理首页模态展厅，控制切换和暂停。`src/lib/particleForms.js` 定义四种造型，`src/lib/particleStage.js` 负责 WebGL 渲染。无 WebGL 时使用 `public/works/showcase/particles-*.webp` 静帧或 `public/optimized/hresh-corgi-sit.png` 原图。
 - `public/works/covers/` 存放 16∶9 作品封面。每件作品的 `<名称>.jpg` 用于分享和图片回退，`<名称>-480.webp` 和 `<名称>-960.webp` 分别用于小图与大图。更新封面时同步检查 `homeData.js` 中的 `cover`、`pitch` 和 `visualCaption`，以及首页精选的 `srcset`。
 - `src/seo/productShowcase.js`、`public/product-showcase.css` 与 `public/works/showcase/` 提供通辽宇宙、收链、DevNook、自然博物馆、ReadCover 和组局记的详情页演示。点「播放演示」后加载对应素材，可以暂停、重播或切回封面。
-- `src/components/homeData.js` 与 `src/seo/portfolioDirectory.js`：产品信息和目录生成。
+- `src/components/homeData.js` 维护每件作品的用途、使用条件、公开链接及微信小程序码。目录和详情共用 `src/seo/portfolioDirectory.js` 的入口与示例。小程序码直接使用项目提供的正式图片。
+- `public/works/screens/` 存放作品截图和示例。每条 `screens` 记录依次填写图片路径、说明、原图宽度和高度。设计稿与示例数据在图注中标明，更新素材时同步尺寸，避免加载时页面跳动。
 - `src/components/SiteHeader.js` 与 `public/site-shell.css`：站点导航与视觉基础。
 - `src/seo/manuscripts.js` 与 `public/manuscripts/`：产品拆解与互动演示。
-- `public/catalogue-preview.js`：宽屏目录随选预览。
+- `public/catalogue-preview.js` 处理宽屏点选、手机跨分类查找、链接定位、图片放大和小程序码保存。目录和详情页在桌面端将连续的竖图两张并排，横图单独展示。手机端每次展示一张。可通过左右滑动、翻页按钮或方向键切换。无脚本时完整展示各分类和全部截图，图片链接直接打开原图。
 - `desktop/index.html`：原桌面地址返回首页。
-- `src/seo/productPages.js`: 独立产品页的 SEO 元数据与 FAQ 配置。
+- `src/seo/productPages.js` 维护详情页摘要、常见问题和下一步推荐。`related` 按使用场景填写站内路径和一句推荐理由，可以链接到生活手账。仅供展示的作品在 `homeData.js` 标注 `directoryOnly: true`。
+- `src/seo/site.js` 维护站点域名与非产品页面清单。`scripts/search-files.mjs` 根据页面清单和公开产品生成站点地图及 AI 阅读索引。没有可靠修改日期时省略 `lastmod`。
+- `npm run build` 完成后自动运行 `npm run check:seo`，也可以单独检查现有 `dist/` 的页面元数据、结构化数据、内链、锚点、图片、作品入口与推荐覆盖。此检查不请求外部网站。
 - `scripts/generate-product-pages.mjs`: 构建前生成静态产品页、作品目录和手稿目录。
 - `public/`: 当前首页、作品集、独立产品页和 Skills 使用的静态资源。
 

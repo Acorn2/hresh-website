@@ -1,3 +1,5 @@
+import './wechatContact.css';
+
 const dialog = document.getElementById('wechat-contact');
 
 if (dialog?.showModal) {

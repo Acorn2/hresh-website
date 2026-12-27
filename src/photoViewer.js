@@ -1,9 +1,9 @@
-export function enableViewer(prints) {
+export function enableViewer(album) {
   const viewer = document.querySelector('#viewer');
   if (!viewer.showModal) return;
   const image = viewer.querySelector('img');
   const [prev, next] = viewer.querySelectorAll('.paging button');
-  let album, index;
+  let index, opener, pressedBackdrop = false;
 
   function showPhoto(i) {
     index = (i + album.length) % album.length;
@@ -15,23 +15,28 @@ export function enableViewer(prints) {
     prev.disabled = next.disabled = album.length === 1;
   }
 
-  for (const print of prints) {
+  for (const print of album) {
     print.setAttribute('aria-haspopup', 'dialog');
     print.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      // Use the current CSS filter, including browser-restored radio selections.
-      album = prints.filter(item => item.getClientRects().length);
+      opener = print;
       showPhoto(album.indexOf(print));
       viewer.showModal();
     });
   }
+  viewer.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  viewer.addEventListener('pointerdown', event => { pressedBackdrop = event.target === viewer; });
+  viewer.addEventListener('click', event => {
+    if (pressedBackdrop && event.target === viewer) viewer.close();
+    pressedBackdrop = false;
+  });
   prev.onclick = () => showPhoto(index - 1);
   next.onclick = () => showPhoto(index + 1);
   enablePaging(viewer, image, prev, next);
 }
 
-export function enablePaging(viewer, surface, prev, next) {
+function enablePaging(viewer, surface, prev, next) {
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') prev.click();
     if (event.key === 'ArrowRight') next.click();

@@ -2,6 +2,7 @@ import { portfolioProducts } from '../components/homeData.js';
 import { coverId, escapeHtml, optimizedWebp, previewHref } from './portfolioDirectory.js';
 
 const stories = [
+  ['2026-12 · 建站手记', '我是怎么用 AI 做出这个网站的', '/making-of/'],
   ['2026-10 · 知乎', '我用 AI 帮阿姨做海报，差点把自己做成了“人肉接口”', 'https://zhuanlan.zhihu.com/p/2095568413053694567'],
   ['手记拆解', '只记得一个人名，怎么找回那期视频？', '/manuscripts/demo.html#tongliao'],
   ['2026-10 · 知乎', '给孩子做自然科普网站，我为什么没让它一打开就讲解？', 'https://zhuanlan.zhihu.com/p/2091561829629805726'],
@@ -32,7 +33,7 @@ function fragments(kind, ids) {
       kind, id, title: trip ? '宜昌五日自驾手账' : product.name,
       href: trip ? product.links.find(link => link.type === 'demo').href : previewHref(product),
       image: optimizedWebp(product.cover, 480),
-      caption: ['cases', 'detours'].includes(kind) ? product.status : product.pitch,
+      caption: kind === 'cases' ? product.status : product.pitch,
     };
   });
 }
@@ -41,10 +42,10 @@ const labels = { tools: '实用小物', writing: '一篇旧字', life: '生活�
 const pages = [
   ...fragments('tools', ['bank-radar', 'city-fun-radar', 'linkbox', 'readcover', 'pets-care', 'better-gathering', 'tabnest']),
   ...[...stories, ...notes].map(([caption, title, href]) => ({ kind: 'writing', id: href, caption, title, href })),
-  { kind: 'life', id: 'erqi', title: '三花柯基「二七」', caption: '名字就藏在到家那天的日期里。', href: '#erqi', image: '/optimized/hresh-corgi-sit.png' },
-  { kind: 'life', id: 'feast', title: '二七的邀请函', caption: '请小伙伴们携带家长赴宴。', href: '#invite', image: '/life/feast-small.jpg' },
+  { kind: 'life', id: 'erqi', title: '三花柯基「二七」', caption: '名字就藏在到家那天的日期里。', href: '/erqi/', image: '/optimized/hresh-corgi-sit.png' },
+  { kind: 'life', id: 'feast', title: '二七的邀请函', caption: '请小伙伴们携带家长赴宴。', href: '/erqi/#invite', image: '/life/feast-small.jpg' },
   { kind: 'life', id: 'kitchen', title: '我的美食视频号', caption: '视频停了，饭还在做。', href: '#channel', image: '/life/kitchen-small.jpg' },
-  { kind: 'life', id: 'ball', title: '二七的小黄帽', caption: '还有一只蓝皮球。', href: '#album', image: '/life/ball-small.jpg' },
+  { kind: 'life', id: 'ball', title: '二七的小黄帽', caption: '还有一只蓝皮球。', href: '/erqi/#ball', image: '/life/ball-small.jpg' },
   { kind: 'life', id: 'ride', title: '骑车去东湖', caption: '朋友买了辆车，我也跟着入了坑。', href: '#east-lake' },
   ...fragments('life', ['travel-planning']),
   ...fragments('tools', ['nature-museum', 'tongliao-universe', 'cloud-fireworks']),

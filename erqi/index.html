@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>二七的成长手账｜Hresh赫什</title>
+    <meta name="description" content="2023 年 4 月 27 日，我把三个月大的柯基接回家，就叫它二七。从和小龙虾的合照，到它写给小伙伴们的请柬，翻翻我们一起生活的日子。">
+    <link rel="canonical" href="https://www.hreshhao.com/erqi/">
+    <!-- share head -->
+    <meta name="theme-color" content="#fff9ec">
+    <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png">
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/site-shell.css">
+    <link rel="stylesheet" href="/src/erqi.css">
+    <script type="module">
+      import { enableViewer } from '/src/photoViewer.js';
+      import { togetherDays } from '/src/together.js';
+      import '/src/journalEditor.js';
+
+      document.querySelector('#days').textContent = togetherDays;
+      document.querySelector('#together').hidden = false;
+      enableViewer([...document.querySelectorAll('.keepsake')]);
+      function openInvite() {
+        if (location.hash === '#invite' || location.hash === '#invitation-text') {
+          document.querySelector('#invite').open = true;
+        }
+      }
+      openInvite();
+      window.addEventListener('hashchange', openInvite);
+    </script>
+  </head>
+  <body>
+    <!-- site masthead -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="paw" viewBox="0 0 40 40" fill="currentColor">
+        <ellipse cx="6" cy="17" rx="4" ry="5.8" transform="rotate(-23 6 17)"/>
+        <ellipse cx="15" cy="9" rx="4.3" ry="6"/>
+        <ellipse cx="25" cy="9" rx="4.3" ry="6"/>
+        <ellipse cx="34" cy="17" rx="4" ry="5.8" transform="rotate(23 34 17)"/>
+        <path d="M20 17c5 0 6 4 10 8 6 6 2 14-5 11q-5-2-10 0c-7 3-11-5-5-11 4-4 5-8 10-8Z"/>
+      </symbol>
+    </svg>
+    <main>
+      <header class="cover" id="cover">
+        <div class="intro">
+          <h1><svg aria-hidden="true"><use href="#paw"/></svg>二七的成长手账</h1>
+          <p class="hello">这是我家<em>二七</em>。</p>
+          <p>接它回家那天是 4 月 27 日，干脆就叫二七吧。那时它才三个月大。本来只是帮朋友照顾这只三花柯基，养着养着，就舍不得了。</p>
+          <dl>
+            <div><dt>到家那天</dt><dd><time datetime="2023-04-27">2023.04.27</time></dd></div>
+            <div id="together" hidden><dt>一起生活</dt><dd>第 <span id="days"></span> 天</dd></div>
+          </dl>
+          <div class="cover-actions">
+            <a href="#memories" class="start">翻看成长故事 <span>↓</span></a>
+            <button type="button" data-write hidden>做张陪伴卡 →</button>
+          </div>
+        </div>
+        <div class="portrait">
+          <!-- erqi cover -->
+          <img class="sticker" src="/optimized/hresh-corgi-arrive.png" alt="">
+          <svg class="spark" aria-hidden="true" viewBox="0 0 92 80" fill="none" stroke-linecap="round">
+            <path d="M14 33q3-13 10-23m4 32 22-17m-9 31 13-3" stroke="#2b7fd8" stroke-width="5"/>
+            <path d="M70 32q1 19 17 22-17 3-20 21-1-17-16-20 16-5 19-23Z" fill="#f4d758" stroke="#1d2433" stroke-width="3"/>
+          </svg>
+        </div>
+      </header>
+      <section id="memories" aria-labelledby="story-title">
+        <header class="story-head">
+          <h2 id="story-title">一起长大的日子</h2>
+          <nav aria-label="按年份翻看">
+            <a href="#claws">2023</a><a href="#snow">2024</a><a href="#sunlight">2025</a><a href="#ball">2026</a>
+          </nav>
+        </header>
+        <ol class="trail">
+          <!-- erqi timeline -->
+        </ol>
+      </section>
+      <p class="journal-note">照片记下了二七长大的样子。至于上次驱虫是哪天、最近胖了多少，我给它做了个<a href="/products/pets-care-assistant/">宠物照护助手</a>。</p>
+      <section class="your-page">
+        <img src="/optimized/hresh-corgi-sit.png" loading="lazy" width="640" height="640" alt="">
+        <div>
+          <h2>你家也有一只毛孩子吗？</h2>
+          <p>还记得它刚到家的样子吗？挑一张照片，写下你们的故事吧。</p>
+          <button id="write-page" class="action" type="button" hidden>制作我的陪伴卡 →</button>
+          <noscript>开启 JavaScript 后，可以在本机制作并保存一页手账。</noscript>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a href="/album/">← 翻开生活相册</a><a href="/making-of/">这本手账是怎么做的 →</a><a href="#cover">回到封面 ↑</a></footer>
+    <!-- photo viewer -->
+    <!-- journal editor -->
+  </body>
+</html>

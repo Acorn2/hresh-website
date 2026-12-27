@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>我是怎么用 AI 做出这个网站的｜Hresh赫什</title>
+    <meta name="description" content="从二七到家一周年的那桌饭说起，聊聊我怎么挑照片、补故事、用 AI 做出自己的人生手账。">
+    <link rel="canonical" href="https://www.hreshhao.com/making-of/">
+    <!-- share head -->
+    <meta name="theme-color" content="#fff9ec">
+    <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png">
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/site-shell.css">
+    <link rel="stylesheet" href="/src/makingOf.css">
+    <script type="module" src="/src/journalEditor.js"></script>
+    <script type="module" src="/src/makingOf.js"></script>
+    <script type="module" src="/src/wechatContact.js"></script>
+  </head>
+  <body>
+    <!-- site masthead -->
+    <main class="making">
+      <article>
+        <header class="opening">
+          <div>
+            <p class="byline">赫什的建站手记 <time datetime="2026-12">2026.12</time></p>
+            <h1>我是怎么用 AI<br>做出这个网站的</h1>
+            <p>看这张照片，你能猜到那天请客的是谁吗？</p>
+            <p>是我家柯基二七。那天它到家整一年，我用它的口吻写了封<a href="/erqi/#invite">邀请函</a>，喊朋友们来家里吃饭。拍照的时候，倒把请客的那位落在了镜头外。</p>
+          </div>
+          <figure>
+            <img src="/life/feast-preview.jpg" alt="摆满家常菜的餐桌" width="640" height="680">
+            <figcaption>2024.04.27　 二七请客，我掌勺</figcaption>
+            <img src="/optimized/hresh-corgi-sit.png" alt="" width="640" height="640">
+          </figure>
+        </header>
+        <div class="pages">
+          <section>
+            <h2>先给照片补上那句话</h2>
+            <p>我平时很少拍照，翻来翻去，找出一批自己做的饭。我把照片交给 AI 分类，又挨个补了点背景。大多数没什么特别的，就是两个人在家吃顿饭。</p>
+            <p>唯独这张，我一开始说的是「给二七过生日」。翻到当年的请柬，上面写的是「到家一周年」。有了这几个字，照片就有了两个去处。在<a href="/album/">我的厨房</a>里，它是一桌菜。在<a href="/erqi/">二七的成长手账</a>里，它是小狗请客的那一天。</p>
+          </section>
+          <section>
+            <h2>年份排好了，还得说说为什么</h2>
+            <p>我让 AI 帮我把毕业、去上海工作、回武汉、养二七这些事按时间排好，做成首页的<a href="/#timeline">年轮</a>。可光写「从上海回武汉」，以后孩子翻到这里，可能还是会问，为什么要回来？</p>
+            <p>说实话，上海的工作机会更好。我回武汉是为了跟女朋友在一起。也是两个人一起过日子以后，我才开始自己做饭。这几句话得我自己补。</p>
+            <p>记不清的地方也留着。比如做美食视频号，我只记得是 2022 年上半年，那就写到上半年。</p>
+          </section>
+          <section>
+            <h2>试过让二七跑起来，又改了主意</h2>
+            <p>我想让这本手账有点翻相册的感觉，就让 AI 帮我把页面做出来，放上手绘的我和二七。最初还想让它跑过来跟我互动。看了几次，狗跑得别扭，两张图一碰到一起，我那只手看着也怪。</p>
+            <p>后来我让 AI 单独做了一页，把二七的照片从小到大排好。生活相册里只留一个入口，这样就不用看两遍同样的照片了。现在点一下首页的二七，就能翻到它小时候跟小龙虾对视的照片。</p>
+          </section>
+          <section>
+            <h2>把「做个网站」说得再具体一点</h2>
+            <p>如果你也想试试，可以先挑三件事，每件配一张照片、一句说明，把下面这段话交给能写代码的 AI。</p>
+            <blockquote>请把这三段故事按发生的顺序排成一个网页。照片和文字放在一起，手机上从上往下读。请给我一个能在电脑上直接打开的 HTML 文件，先别发布。照片用同一文件夹里的原图，告诉我怎么给文件起名。</blockquote>
+            <p>拿到页面后，自己从头翻一遍。哪张照片应该放大，哪两段其实讲的是同一件事，哪句话读着不像你，就指给 AI 看，一次改一处。</p>
+          </section>
+          <aside aria-labelledby="try-title">
+            <h2 id="try-title">从你手机里挑一张照片吧</h2>
+            <p>想想那天还有什么事，是只看照片猜不到的？写下一句话，就有了第一页。一时不知道怎么写，也可以让 AI 先问你。</p>
+            <blockquote>我想做一本自己的生活手账。请每次只问我一个问题，先问这张照片是怎么来的。等我讲完，再用我的口吻整理成一小段。记不清的日期留空，别替我补故事。</blockquote>
+            <p>先存在自己手机里也行。要公开时，再看看照片里有没有住址，问问同框的朋友愿不愿意出镜。</p>
+            <div class="next">
+              <button id="write-page" type="button" hidden>写下我的第一页 →</button>
+              <a class="wechat-contact" href="/wechat-qr.png">想做自己的网站？来微信聊聊 →</a>
+            </div>
+            <noscript>开启 JavaScript 后，就能在本机制作和保存纪念卡。</noscript>
+          </aside>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer"><a href="/#first-page">← 回到给你的信</a><a href="/erqi/">翻开二七的成长手账 →</a></footer>
+    <!-- journal editor -->
+    <!-- wechat contact -->
+  </body>
+</html>

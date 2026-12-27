@@ -163,9 +163,10 @@ function chain(rand, put) {
     highlight,link>0 ? [1,.48,.13] : [.24,.64,1],1.25+rand()**2*1.3);
 }
 
-const gold = [1, .66, .24];
-const moon = [.88, .96, 1];
-const cobalt = [.24, .54, 1];
+const gold = [1, .53, .15];
+const moon = [1, .97, .91];
+const darkFur = [.085, .105, .16];
+const rim = [.44, .59, .82];
 
 export async function loadCorgi() {
   const { data, width, height } = await pixels('/optimized/hresh-corgi-sit.png');
@@ -216,7 +217,11 @@ function corgi(rand, put, { dog }) {
   const ink = data[i] < 125;
   const face = u < .39 && v > .28 && v < .47;
   const glint = face && data[i+2] > 185 && abs(u-.35)<.006 && abs(v-.335)<.006;
-  let rgb = ink ? cobalt : data[i]-data[i+2] > 78 ? gold : moon;
+  // Only the outer silhouette catches blue light. Keep the saddle dark.
+  const alpha = i + 3;
+  const outline = ink && edge && (data[alpha-4] < 180 || data[alpha+4] < 180 ||
+    data[alpha-width*4] < 180 || data[alpha+width*4] < 180);
+  let rgb = ink ? (outline ? rim : darkFur) : data[i]-data[i+2] > 78 ? gold : moon;
   let size = 1.09 + 1.34*rand()**2;
   let light = (edge ? .64 : .34) + .47*rand();
   // Keep a clean shadow line on the muzzle. Light the adjacent cream fur
@@ -226,7 +231,10 @@ function corgi(rand, put, { dog }) {
     size *= 1.08;
     if (edge) rgb = gold;
   }
-  if (rgb === gold) size *= 1.13;
+  if (rgb === gold) {
+    size *= 1.13;
+    light *= 1.25;
+  }
   if (ink && face) {
     light = .055;
     size = .72;

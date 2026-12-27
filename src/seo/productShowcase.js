@@ -11,9 +11,9 @@ const scenes = {
   },
   '/products/linkbox/': {
     label: '把一条链接收进手机',
-    art: `<img class="phone" src="/manuscripts/linkbox-home.webp" width="890" height="1767" alt="收链 LinkBox iOS 首页界面预览">
+    art: `<img class="phone" src="/works/screens/linkbox-list.webp" width="804" height="1748" alt="收链 LinkBox 首页的示例收藏">
       <div class="link-slip"><small>分享网页</small><strong>B站高分悬疑剧片单整理</strong><span>bilibili.com</span></div>
-      <div class="saved-state">✓ 已收进收件箱</div>`,
+      <div class="saved-state">✓ 已保存到收链</div>`,
   },
   '/products/devnook/': {
     label: '从端口 3001 找到服务日志',

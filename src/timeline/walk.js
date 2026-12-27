@@ -46,7 +46,7 @@ export function createWalk(panel, { select, stop, reduced }) {
   const $ = selector => panel.querySelector(selector);
   const scene = $('.scene'), road = $('.road'), hills = $('.hills'), dog = $('.dog');
   const signs = [...road.querySelectorAll('button')], range = $('input');
-  let width, step, position = 0, strideDist = 0, lastBeat = 0;
+  let width, step, position = 0, target = 0, strideDist = 0, lastBeat = 0;
   let frame, sitTimer, wheelTimer, drag;
 
   function rest(pose = 'sit') {
@@ -121,20 +121,21 @@ export function createWalk(panel, { select, stop, reduced }) {
     cancel();
     rest();
     dog.style.setProperty('--face', i === last ? 1 : -1);
-    position = i;
+    position = target = clamp(i);
     resize();
   }
 
   function travel(to, done) {
     cancel();
-    const start = position, delta = clamp(to) - start;
+    const start = position, dest = clamp(to), delta = dest - start;
+    target = dest;
     const distance = Math.abs(delta) * step;
     const duration = reduced.matches ? 0 : Math.min(2600, 1050 * Math.sqrt(distance / 375));
     const begin = performance.now();
     function tick(now) {
       const t = duration ? Math.min(1, Math.max(0, (now - begin) / duration)) : 1;
       // Short ease-in and ease-out, constant speed across the middle 60%.
-      move(t === 1 ? clamp(to) : start + delta * ease(t) / .8);
+      move(t === 1 ? dest : start + delta * ease(t) / .8);
       if (t < 1) frame = requestAnimationFrame(tick);
       else {
         if (!reduced.matches && dog.dataset.pose.startsWith('run')) rest('arrive');
@@ -157,9 +158,9 @@ export function createWalk(panel, { select, stop, reduced }) {
     $('.next').disabled = i === last;
   }
   signs.forEach((sign,i) => sign.onclick = () => go(i));
-  $('.prev').onclick = () => go(Math.round(position) - 1);
-  $('.next').onclick = () => go(Math.round(position) + 1);
-  range.oninput = () => { stop(); move(+range.value); };
+  $('.prev').onclick = () => go(target - 1);
+  $('.next').onclick = () => go(target + 1);
+  range.oninput = () => { stop(); target = Math.round(+range.value); move(+range.value); };
   range.onchange = () => go(Math.round(+range.value));
   range.onpointercancel = () => go(Math.round(position));
 
@@ -177,7 +178,9 @@ export function createWalk(panel, { select, stop, reduced }) {
       drag = current;
       scene.setPointerCapture(event.pointerId);
     }
-    move(clamp(drag.start - dx / step));
+    const next = clamp(drag.start - dx / step);
+    target = Math.round(next);
+    move(next);
   };
   function release(event) {
     if (event.pointerId !== drag?.id) return;
@@ -194,9 +197,10 @@ export function createWalk(panel, { select, stop, reduced }) {
     if (next === position) return;
     event.preventDefault();
     stop();
+    target = Math.round(next);
     move(next);
     wheelTimer = setTimeout(() => go(Math.round(position)), 180);
   }, { passive: false });
 
-  return { jump, travel, highlight, cancel };
+  return { jump, travel, highlight, cancel, target: () => target };
 }

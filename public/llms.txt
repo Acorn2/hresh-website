@@ -1,16 +1,19 @@
 # Hresh赫什（赫什的人生小屋）
 
-> Hresh赫什（独立开发者、31 岁程序员）的个人网站与数字手账：记录 2018–2026 年的个人年轮、三花柯基「二七」、7 年 301 篇原创技术与产品写作（掘金与 CSDN 累计 120.7 万+ 阅读），以及用 AI 开发的网站、iOS App、微信小程序、Chrome 扩展与 macOS 桌面工具。
+> 我是赫什，住在武汉的独立开发者。这里记录我用 AI 做的产品、写过的文章，还有我和三花柯基二七的生活。
 
-- 官网主页：https://www.hreshhao.com/
-- 全部作品与弯路：https://www.hreshhao.com/products/
-- 产品拆解与开发手记：https://www.hreshhao.com/manuscripts/
-- 互动演示手记（LinkBox & 通辽宇宙）：https://www.hreshhao.com/manuscripts/demo.html
+- [赫什的人生小屋](https://www.hreshhao.com/)
+- [我是怎么用 AI 做出这个网站的](https://www.hreshhao.com/making-of/)
+- [二七的成长手账](https://www.hreshhao.com/erqi/)
+- [生活相册 · 赫什的厨房](https://www.hreshhao.com/album/)
+- [全部作品](https://www.hreshhao.com/products/)
+- [产品拆解与使用步骤](https://www.hreshhao.com/manuscripts/)
+- [收链与通辽宇宙知识库互动手记](https://www.hreshhao.com/manuscripts/demo.html)
 
 ## 关于作者
 
 - 称呼：Hresh赫什（Hresh / 赫什）
-- 身份：独立开发者，2018 年 7 月毕业后赴上海从事开发工作，2021 年 7 月回到武汉；2023 年 4 月 27 日领养三花柯基「二七」。
+- 身份：独立开发者，2018 年 7 月毕业后赴上海从事开发工作，2021 年 7 月回到武汉，2023 年 4 月 27 日领养三花柯基「二七」。
 - 写作与公开账号：
   - 知乎：https://www.zhihu.com/people/hao-an-kang
   - 掘金：https://juejin.cn/user/2664871918047063
@@ -18,26 +21,29 @@
   - 哔哩哔哩：https://space.bilibili.com/58333954
   - GitHub：https://github.com/Acorn2
 
-## 重点公开作品
+## 公开作品
 
-- [通辽宇宙知识库](https://www.hreshhao.com/products/tongliao-universe/)：小约翰可汗视频内容回查、国家人物档案与梗库工具（官网：https://www.tongliaouniverse.cn ）。
-- [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/)：iOS 本地网页链接收纳与稍后整理工具，支持分享面板一键保存、多标签与失效检测。
-- [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/)：面向 2–10 岁孩子和陪伴者。[官网](https://naturemuseum.top/)收录 59 个展品，34 个可免注册免费体验，另外 25 个模型需要家庭会员。可从[九种恐龙的 3D 图鉴](https://naturemuseum.top/zh-CN/guides/dinosaurs-for-kids/)开始观察。
-- [ReadCover / 阅读掩护](https://www.hreshhao.com/products/readcover/)：本地离线隐蔽阅读与摸鱼阅读器，支持 TXT/EPUB、Word 伪装界面、失焦保护与老板键（官网：https://www.readcover.cn ）。
-- [DevNook](https://www.hreshhao.com/products/devnook/)：开源 macOS 菜单栏本地项目、开发服务与端口占用管理工具（官网：https://acorn2.github.io/devnook/ ）。
-- [聚会约朋友报名](https://www.hreshhao.com/products/better-gathering/)：熟人聚会约时间投票、限额报名候补与免登录 AA 算账微信小程序。
-- [宠物照护助手](https://www.hreshhao.com/products/pets-care-assistant/)：全免费手账风养宠记录微信小程序，支持驱虫疫苗周期提醒、体重曲线、花费统计与主粮配料对比。
-- [TabNest](https://www.hreshhao.com/products/tabnest/)：本地优先的 Chrome 新标签页工作台扩展（官网：https://www.hreshhao.org/tabnest/ ）。
-- [羊毛线报站](https://bank.readcover.cn)：汇总全国及港澳银行微信立减金、信用卡返现与 63+ 茶饮咖啡联名福利（网站与小程序已上线）。
-- [亲子活动雷达](https://city.readcover.cn)：覆盖北京、上海、深圳、成都、杭州、广州 6 城官方场馆亲子活动（网站与小程序已上线）。
-- [云上花火 / 云烟花](https://www.yunyanhua.top)：Canvas 粒子线上互动烟花与城市共享夜空。
-- [FrameLoom](https://www.hreshhao.com/products/frame-loom/)：把讲稿拆成分镜并本地渲染讲解视频的开源 Coding Agent Skill。
-- [Travel Planning](https://www.hreshhao.com/products/travel-planning/)：把出行计划整理成可分享旅行手账的 Codex 插件（二次开发）。
-- [今日头条发稿工作台](https://www.hreshhao.com/products/toutiao-ops/)：Markdown 图文预览与今日头条草稿箱同步 Skill。
-- [中文母语编辑器](https://www.hreshhao.com/products/chinese-native-editor/)：按文体润色中文稿件的 Codex Skill。
-- [小红书与抖音图文封面](https://www.hreshhao.com/products/xhs-cover/)：小红书与抖音竖版图文封面与正文图策划 Skill。
+- [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/)（在线博物馆）在浏览器里陪 2–10 岁孩子转动恐龙、动物和植物的 3D 模型，换个角度看细节。34 个展品免注册开放，可以先从三角龙看起。 [打开网站](https://naturemuseum.top/) · [九种恐龙的 3D 图鉴](https://naturemuseum.top/zh-CN/guides/dinosaurs-for-kids/)
+- [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/)（iPhone 应用）在 iPhone 上用「分享」把 Safari 或 Chrome 网页存进收链，不用重输网址。聊天里的链接可以粘贴，浏览器书签也能批量导入。 [App Store](https://apps.apple.com/cn/app/id6770172058)
+- [伪装阅读器 / ReadCover](https://www.hreshhao.com/products/readcover/)（网页阅读器）在电脑浏览器里用 Word 或 VS Code 界面阅读本地 TXT、EPUB。可用快捷键收起正文，阅读进度留在当前浏览器。 [打开网站](https://www.readcover.cn/)
+- [通辽宇宙知识库](https://www.hreshhao.com/products/tongliao-universe/)（资料查询网站）只记得一个人名、地名或梗？在通辽宇宙知识库里搜索线索，沿人物和国家档案找回小约翰可汗的《奇葩小国》《硬核狠人》等视频。 [打开网站](https://www.tongliaouniverse.cn/)
+- [标签页管家 / TabNest](https://www.hreshhao.com/products/tabnest/)（Chrome / Firefox 扩展）Chrome 或 Firefox 标签页太多时，用标签页管家按网站或窗口分组，找出重复页面。切换任务前保存整组网页，下次一起恢复。 [打开网站](https://www.hreshhao.org/tabnest/)
+- [亲子活动雷达](https://www.hreshhao.com/products/city-fun-radar/)（网站 / 微信小程序）周末带孩子去哪儿？按城市、年龄、日期和费用找亲子活动，查看场馆的报名要求。可以在网站浏览，也能在微信小程序收藏。 [打开网站](https://city.siftday.cn/) · 微信搜索「亲子活动雷达」
+- [羊毛线报站](https://www.hreshhao.com/products/bank-radar/)（网站 / 微信小程序）付款前按银行、卡种和支付方式查立减、返现与品牌会员日，核对活动地区、期限和参与门槛。网站和微信小程序都能查。 [打开网站](https://bank.siftday.cn/) · 微信搜索「羊毛线报站」
+- [亲友记 / KinKeep](https://www.hreshhao.com/products/kinkeep/)（iPhone 应用）用亲友记在 iPhone 上设置问候和生日提醒，联系前翻翻上次的备注，聊完点「刚联系过」。无需读取通讯录，记录默认保存在本机。 [App Store](https://apps.apple.com/cn/app/id6767982105)
+- [云上花火 / 云烟花](https://www.hreshhao.com/products/cloud-fireworks/)（互动网站）用手机或电脑在夜景里点按放烟花，也能把生日祝福写成烟花信，约好拆信时间，再把分享图发给朋友。 [打开网站](https://www.yunyanhua.top/)
+- [十堰家长手册](https://www.hreshhao.com/products/shiyan-parents/)（本地资讯网站）查十堰本地教育提醒和家庭阅读资料，核对原文出处。老师可在「今日分享」挑选海报，复制文案和链接发到家长群。 [打开网站](https://shiyan.readcover.cn/)
+- [聚会约朋友报名](https://www.hreshhao.com/products/better-gathering/)（微信小程序）微信群里约球或聚餐，让朋友投票选时间、限额报名、满员候补。多人垫付后按转账清单分摊费用，也能免登录快速算 AA。 微信搜索「聚会约朋友报名」
+- [宠物照护助手](https://www.hreshhao.com/products/pets-care-assistant/)（微信小程序）用微信小程序查猫狗上次驱虫、接种疫苗的日期，设好下一次提醒。日常饮食可以复制上次的记录，还能看体重曲线和每月开销。 微信搜索「宠物照护助手」
+- [本地开发助手 / DevNook](https://www.hreshhao.com/products/devnook/)（macOS 应用）Mac 上启动服务时端口被占用？用菜单栏工具 DevNook 找到对应进程，查看日志，也能查找本地代码项目、启动和停止前后端服务。 [打开网站](https://acorn2.github.io/devnook/)
+- [讲稿转视频 / FrameLoom](https://www.hreshhao.com/products/frame-loom/)（视频制作 Skill）把讲稿交给编程助手，用 FrameLoom 在本地拆分镜、渲染视频。先看样片，再按时间码修改对应镜头，确认后导出整片。 [项目仓库](https://github.com/Acorn2/frame-loom)
+- [选礼助手 / Gift Compass](https://www.hreshhao.com/products/gift-compass/)（AI 选礼工具）给朋友挑生日礼物时，先翻选礼示例，比较首选、备选和参考价，做一张礼物卡。想按自己的对象和预算生成选物册，可在本地运行选礼助手。 [打开网站](https://acorn2.github.io/gift-compass/)
+- [旅行规划助手 / Travel Planning](https://www.hreshhao.com/products/travel-planning/)（Codex 插件）在 Codex 中按目的地、日期和同行偏好比较路线，生成可分享或打印的旅行手账。先看武汉到宜昌五日自驾示例里的行程和出发清单。 [项目仓库](https://github.com/Acorn2/travel-planning)
+- [今日头条发稿工作台](https://www.hreshhao.com/products/toutiao-ops/)（Mac 发稿工具）在 Mac 上把 Markdown 长文排成头条图文，先在本地检查配图，再存入指定头条号草稿箱，重新打开核对正文和封面。 [项目仓库](https://github.com/Acorn2/toutiao-ops)
+- [中文母语编辑器](https://www.hreshhao.com/products/chinese-native-editor/)（Codex Skill）给 Codex 一份中文初稿，按文章、旁白或技术文档的用途修改。可以先看局部对照，再核对原意、事实和术语。 [项目仓库](https://github.com/Acorn2/chinese-native-editor)
+- [小红书与抖音图文封面](https://www.hreshhao.com/products/xhs-cover/)（图文设计 Skill）同一篇教程或测评如何分别做成小红书和抖音图文？对照封面和正文样张，看标题、主体和信息量怎么安排，再用 Skill 制作新图。 [项目仓库](https://github.com/Acorn2/xhs-cover)
 
-## 联系与引用说明
+## 联系与引用
 
-- 联系方式：访问 https://www.hreshhao.com/#contact 查看微信二维码及各公开平台主页。
-- 引用本网站内容时，请指向对应的规范 URL（`https://www.hreshhao.com/...`），并以页面中记载的事实为准。
+- [联系赫什](https://www.hreshhao.com/#contact)
+- 引用产品功能时，请链接到对应的作品详情页。截图中的示例记录、费用和日期只用于演示。

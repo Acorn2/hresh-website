@@ -32,12 +32,12 @@ export const entries = [
   {
     date: '2023-04', kind: 'life', title: '接回 3 个月大的「二七」', art: 'corgi-sit',
     text: '四月二十七号，帮朋友照顾一只小柯基，就用这天给它取了名。养着养着，二七成了自家的狗。',
-    link: '#album', action: '看看二七长大后的样子',
+    link: '/erqi/', action: '翻开二七的成长手账',
   },
   {
     date: '2023-05', kind: 'life', title: '二七和小龙虾碰面了', art: 'corgi-arrive',
     text: '5 月 27 日，二七到家刚好一个月。照片里，它跟一只举着钳子的小龙虾，面对面待在地板上。',
-    link: '#album', action: '再看看二七',
+    link: '/erqi/#claws', action: '看它俩的合照',
   },
   {
     date: '2023-08', kind: 'writing', title: '换了工作，沉下来啃技术', art: 'computer',
@@ -47,7 +47,7 @@ export const entries = [
   {
     date: '2024-04', kind: 'life', title: '二七请客，我掌勺', photo: 'feast',
     text: '到家一周年，二七邀请小伙伴来家里吃饭，特意在请柬上写了句「请你们的家长代收并通知你们」。',
-    link: '#invite', action: '拆开二七的邀请函',
+    link: '/erqi/#invite', action: '拆开二七的邀请函',
   },
   {
     date: '2025-06', kind: 'web', title: '第一个产品上线了', cover: 'tongliao-universe',
@@ -55,14 +55,14 @@ export const entries = [
     link: '/products/tongliao-universe/', action: '逛通辽宇宙',
   },
   {
-    date: '2025-09', kind: 'web', title: '做了款摸鱼阅读器《ReadCover》', cover: 'readcover',
+    date: '2025-09', kind: 'web', title: '做了款伪装阅读器 ReadCover', cover: 'readcover',
     text: '把 TXT/EPUB 电子书藏进 Word 风格工作文档里，支持敲键盘显文、失焦自动模糊和一键老板键，纯本地离线免费使用。',
-    link: '/products/readcover/', action: '体验 ReadCover',
+    link: '/products/readcover/', action: '体验伪装阅读器',
   },
   {
     date: '2026-02', kind: 'web', title: '线上一起放烟花《云烟花》', cover: 'cloud-fireworks',
     text: '基于 Canvas 粒子引擎做了线上烟花平台，可以选花型、写祝福语、挑一座城市进入共享夜空，让远方朋友也能一起看烟花。',
-    link: 'https://www.yunyanhua.top', action: '去放一朵烟花',
+    link: '/products/cloud-fireworks/', action: '逛云上花火',
   },
   {
     date: '2026-03', kind: 'web', title: '完全重构《通辽宇宙》新版', cover: 'tongliao-universe',
@@ -72,7 +72,7 @@ export const entries = [
   {
     date: '2026-04', kind: 'life', short: '二七叼球', title: '戴着小黄帽去玩球', photo: 'ball',
     text: '四月二十五号，离二七到家三周年还有两天。草地上，小黄帽、粉围脖，嘴里还叼了个蓝球。',
-    link: '#album', action: '去看照片',
+    link: '/erqi/#ball', action: '去看照片',
   },
   {
     date: '2026-04', kind: 'app', short: '朋友聚会', title: '每周请朋友来家里吃饭', cover: 'better-gathering',
@@ -97,11 +97,11 @@ export const entries = [
   {
     date: '2026-11', kind: 'app', title: '上线《羊毛线报站》与《亲子活动雷达》', cover: 'bank-radar',
     text: '网站与微信小程序同步上线：《羊毛线报站》汇总银行立减金、返现与茶饮联名福利；《亲子活动雷达》整理 6 城周末官方亲子活动。',
-    link: 'https://bank.readcover.cn', action: '逛羊毛线报站',
+    link: '/products/bank-radar/', action: '逛羊毛线报站',
   },
   {
-    date: '2026-12', kind: 'app', title: '开源 Mac 桌面端应用《DevNook》', cover: 'devnook',
+    date: '2026-12', kind: 'app', title: '开源 Mac 本地开发助手 DevNook', cover: 'devnook',
     text: '一款开源 macOS 桌面端本地开发工作台：统一管理本地项目、一键启停前后端服务、按端口反查进程日志与 ⌘K 直达，已更新至 v0.1.14。',
-    link: '/products/devnook/', action: '看看 DevNook',
+    link: '/products/devnook/', action: '看看本地开发助手',
   },
 ];

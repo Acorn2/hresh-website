@@ -269,7 +269,7 @@ function HomeTab() {
           <a href="/products/">Hresh赫什产品矩阵</a>
           <a href="/products/">独立产品作品集</a>
           <a href="https://www.tongliaouniverse.cn">通辽宇宙知识库</a>
-          <a href="https://www.readcover.cn">ReadCover 阅读掩护</a>
+          <a href="https://www.readcover.cn">伪装阅读器 / ReadCover</a>
         </nav>
       </header>
       <section className="hero-section" id="heroSection">
@@ -365,10 +365,9 @@ function HomeTab() {
 const productScreenshots = {
   '儿童 3D 自然博物馆': '/works/nature-museum.png',
   '收链 / LinkBox': '/works/linkbox-store.png',
-  '云锦人物志': '/works/yunjin-article.png',
   '通辽宇宙知识库': '/works/tongliao-universe.png',
   '亲友记 / KinKeep': '/works/kinkeep-store.png',
-  TabNest: '/works/tabnest.png',
+  '标签页管家 / TabNest': '/works/tabnest.png',
 };
 
 function ProductDossier({ product, index, onClose, restoreFocus }) {

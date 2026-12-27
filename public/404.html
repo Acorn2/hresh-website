@@ -29,12 +29,22 @@
         border-radius: 24px;
         box-shadow: 0 8px 0 rgba(32, 54, 84, 0.12);
       }
-      .not-found img {
+      .not-found .guide {
         display: block;
-        margin: 0 auto 12px;
-        width: 120px;
-        height: 120px;
-        object-fit: contain;
+        margin: 0 auto 16px; width: min(100%, 280px);
+        padding: 0; border: 0; background: none;
+      }
+      .guide svg { display: block; width: 100%; overflow: visible; }
+      .guide g { transform-origin: 216px 114px; }
+      .guide:is(:hover,:focus-visible) path.sign { fill: #ffe883; }
+      @media (prefers-reduced-motion: no-preference) {
+        .guide g { animation: sign-swing 1.35s ease-in-out; }
+        @keyframes sign-swing {
+          0% { transform: rotate(9deg); }
+          30% { transform: rotate(-5deg); }
+          60% { transform: rotate(3deg); }
+          82% { transform: rotate(-1deg); }
+        }
       }
       .not-found small {
         display: inline-block;
@@ -78,10 +88,20 @@
   </head>
   <body>
     <main class="not-found">
-      <img src="/optimized/hresh-corgi-sit.png" width="120" height="120" alt="三花柯基二七歪头提示页面走丢了" />
+      <a class="guide" href="/" aria-label="跟二七回到首页">
+        <svg viewBox="0 0 490 302" aria-hidden="true">
+          <image href="/optimized/hresh-corgi-arrive.png" x="150" width="320" height="292.5"/>
+          <g fill="none" stroke="#39291d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M84 190 216 114 225 190"/>
+            <path class="sign" fill="#f4d758" d="M10 228 61 177H255Q265 177 265 187V269Q265 279 255 279H61Z"/>
+            <path d="M84 228H46m16-16-16 16 16 16"/>
+            <text x="103" y="241" fill="#1d2433" stroke="none" font-size="37" font-weight="700">回到首页</text>
+          </g>
+        </svg>
+      </a>
       <small>404 · PAGE NOT FOUND</small>
-      <h1>这页手账被二七叼走了</h1>
-      <p>你访问的地址不存在或已经移动，可以回到人生小屋首页，或者直接逛逛作品集与产品拆解。</p>
+      <h1>这页手账找不到了</h1>
+      <p>二七认得回家的路。点点它叼着的路牌，一起回首页吧。</p>
       <nav aria-label="快捷返回">
         <a class="primary" href="/">回到首页</a>
         <a href="/products/">逛逛作品集</a>

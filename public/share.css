@@ -1,0 +1,39 @@
+.masthead-tools .share-entry {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+}
+.share-entry:hover { background: var(--bg-sky); color: var(--link); }
+@media (max-width: 26rem) {
+  .site-masthead .masthead-tools { gap: .35rem; }
+  .masthead-tools .night-entry { padding: 0 .68rem; gap: .35rem; font-size: .82rem; }
+}
+@media (max-width: 22.5rem), (min-width: 40rem) and (max-width: 51rem) {
+  .site-masthead .masthead-tools { gap: .35rem; }
+  .masthead-tools .night-entry { padding: 0; }
+  .masthead-tools .night-entry span { display: none; }
+}
+html:has(#share-page[open]) { overflow: hidden; }
+#share-page {
+  width: min(93vw, 30rem); max-height: 94vh; max-height: 94dvh;
+  color: var(--ink); background: var(--bg); border: 2px solid; border-radius: var(--radius-md);
+  padding: 1rem; box-shadow: 3px 4px var(--ink); text-align: center; overscroll-behavior: contain;
+}
+#share-page::backdrop { background: #19273999; }
+#share-page [hidden] { display: none; }
+#share-page form, #share-page div { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .35rem; }
+#share-page form { justify-content: space-between; }
+#share-page h2 { font-size: 1.2rem; margin: 0; }
+#share-page button, #share-page a {
+  display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center;
+  padding: 0 clamp(.4rem, 2vw, 1rem); font: 600 .9rem var(--sans); border-radius: 2rem; text-decoration: none;
+}
+#share-page form button { font-size: 1.5rem; padding: 0; }
+#share-page button:hover, #share-page [aria-pressed=true] { background: var(--bg-sky); color: var(--link); }
+#share-page [aria-pressed=true] { box-shadow: inset 0 0 0 1px; }
+#share-page img {
+  display: block; width: auto; max-width: 100%; height: auto; max-height: 50vh;
+  max-height: max(9rem, calc(92dvh - 15.5rem)); margin: 1rem auto;
+  box-shadow: var(--paper-shadow); outline: 1px solid var(--line);
+}
+#share-page a { border: var(--paper-border); background: var(--sun); box-shadow: 1px 2px; }
+#share-page input { width: 100%; font-size: 1rem; margin-top: .5rem; }
+#share-page p { margin: .65rem 0 0; font-size: .82rem; color: var(--muted); }

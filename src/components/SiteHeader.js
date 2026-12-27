@@ -7,16 +7,20 @@ export default function SiteHeader({ section }) {
     [home + '#life', '生活', section === 'album'],
     ['/products/', '作品', section === 'directory' || section === 'product'],
     [home + '#journal', '字迹', section === 'manuscripts'],
-    [home + '#about', '关于我', false],
+    [home + '#about', '关于我', section === 'making-of'],
   ];
   return h('header', { className: 'site-masthead' }, h('div', { className: 'masthead-inner' },
+    h('script', { src: '/erqi-top.js', defer: true }),
     h('a', { className: 'site-wordmark', href: '/', 'aria-label': 'Hresh赫什，返回首页' },
       h('img', { src: '/optimized/hresh-avatar-256.png', width: 42, height: 42, alt: 'Hresh赫什头像' }),
       'Hresh', h('span', { 'aria-hidden': true }, '.')),
     h('nav', { 'aria-label': '主导航' }, ...nav.map(([href,label,current]) =>
       h('a', { key: href, href, 'aria-current': current ? 'location' : undefined }, label))),
     h('div', { className: 'masthead-tools' },
-      h('a', { className: 'source-link', href: 'https://github.com/Acorn2', target: '_blank', rel: 'noopener' },
+      h('a', {
+        className: 'source-link', href: 'https://github.com/Acorn2/hresh-website', target: '_blank', rel: 'noopener',
+        'aria-label': '查看本站 GitHub 开源仓库', title: '查看本站开源源码',
+      },
         'GitHub', h('span', { 'aria-hidden': true }, '↗')),
       section === 'home' && h('button', {
         type: 'button', className: 'night-entry', hidden: true, 'aria-label': '夜间彩蛋',

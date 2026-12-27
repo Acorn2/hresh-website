@@ -1,0 +1,23 @@
+.contact-dialog {
+  width: min(24rem, calc(100% - 2rem)); max-width: none; max-height: calc(100svh - 2rem); padding: 0;
+  border: 2px solid var(--card-border); border-radius: 22px; color: var(--ink); background: var(--panel);
+  box-shadow: 0 18px 70px #0009; overscroll-behavior: contain;
+}
+.contact-dialog::backdrop { background: #10152499; backdrop-filter: blur(5px); }
+.contact-panel { position: relative; text-align: center; padding: clamp(1.25rem, 5vw, 1.75rem) 1.25rem .75rem; }
+.contact-panel h2 { margin: 0 2.5rem .55rem; font-size: 1.4rem; line-height: 1.35; }
+.contact-panel p { margin: 0 auto 1rem; max-width: 24em; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.contact-panel img {
+  display: block; width: min(100%, 16rem, 45svh); height: auto; margin: 0 auto .5rem; background: #fff;
+}
+.contact-panel a {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+  color: var(--link); text-decoration: none; font-size: .925rem;
+}
+.contact-panel a:hover { text-decoration: underline; }
+.contact-panel button {
+  position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: var(--radius-sm); color: var(--muted); background: transparent;
+  font: 1.5rem/1 var(--sans); cursor: pointer;
+}
+.contact-panel button:hover { color: var(--ink); background: var(--accent-soft); }

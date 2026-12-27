@@ -96,7 +96,71 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
   padding: 1rem 0 1.5rem; border-top: 1px dashed var(--line-strong);
   flex-wrap: wrap; column-gap: 1.125rem; color: var(--muted); font-size: .875rem;
 }
-.site-footer div { display: flex; align-items: center; gap: .75rem; }
+.site-footer div { display: flex; align-items: center; gap: clamp(.25rem, 1.9vw, .75rem); }
+.site-footer a { white-space: nowrap; }
+.erqi-top {
+  position: fixed; z-index: 4;
+  right: max(env(safe-area-inset-right), clamp(.6rem, 1.6vw, 2rem));
+  bottom: calc(env(safe-area-inset-bottom) + clamp(.9rem, 2vw, 2rem));
+  width: clamp(3rem, 14vw, 3.5rem); aspect-ratio: 1; border-radius: 50%;
+  touch-action: manipulation;
+}
+.erqi-pup, .erqi-top::before {
+  position: absolute; inset: auto 0 0; aspect-ratio: 640 / 585;
+  filter: drop-shadow(0 2px 0 white) drop-shadow(0 2px 3px #49341b38);
+}
+.erqi-pup::before, .erqi-pup::after {
+  content: ''; position: absolute; inset: 0;
+  background: url('/optimized/hresh-corgi-arrive.png') center / contain no-repeat;
+}
+.directory-nav .erqi-pup { display: none; }
+@media (min-width: 64rem) {
+  .directory-nav .erqi-pup:not([hidden]) {
+    display: block; position: absolute; inset: auto .75rem .35rem auto; width: 3.1rem;
+    pointer-events: none;
+  }
+}
+/* Separate the tail at the hip so only the tail pivots. */
+.erqi-pup::before { clip-path: polygon(0 0,80% 0,80% 72%,84% 89%,84% 100%,0 100%); }
+.erqi-pup::after {
+  clip-path: polygon(80% 0,100% 0,100% 89%,83% 89%,79% 72%);
+  transform-origin: 82% 81%;
+}
+.erqi-top::before {
+  content: ''; bottom: -6%;
+  background: url('/optimized/hresh-corgi-nap.png') center bottom / contain no-repeat;
+  opacity: 0; transform: translateY(.25rem);
+}
+.erqi-top.napping::before { opacity: 1; transform: none; }
+.erqi-top.napping .erqi-pup::before, .erqi-top.napping .erqi-pup::after,
+.erqi-top.napping .cord { opacity: 0; }
+/* Match the 640 × 585 illustration, with extra space to the left of the muzzle. */
+.erqi-sign {
+  position: absolute; z-index: 1; right: 0; bottom: 0; width: 125%; height: 100%;
+  transform-origin: left bottom; pointer-events: none;
+}
+.erqi-sign g { pointer-events: visiblePainted; }
+.erqi-top.napping .erqi-sign { transform: translate(-11%, 2%) scale(.9); }
+@media (min-width: 64rem) {
+  .erqi-top { width: min(6vw, 5rem); }
+}
+.erqi-top span {
+  position: absolute; right: 0; bottom: calc(100% + .75rem);
+  background: var(--panel); border: var(--paper-border); border-radius: var(--radius-pill);
+  padding: .3rem .75rem; white-space: nowrap; font-size: .875rem; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none;
+}
+.erqi-top:focus-visible span { opacity: 1; }
+@media (hover: hover) {
+  .erqi-top:hover span { opacity: 1; }
+  .erqi-top:not(.napping):hover .erqi-pup { transform: translateY(-3px) rotate(-4deg); }
+}
+@media (max-width: 47.99rem) {
+  .site-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 48rem) and (max-width: 89rem) {
+  .site-footer { padding-right: calc(5rem + env(safe-area-inset-right)); }
+}
 @media (min-width: 34rem) {
   .night-entry { padding: 0 1rem; }
   .night-entry span { display: inline; }
@@ -109,6 +173,23 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
   .masthead-inner nav { position: absolute; left: 50%; transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .erqi-top::before, .erqi-pup { transition: opacity .32s, transform .38s ease-out; }
+  .erqi-top .erqi-pup::before, .erqi-top .erqi-pup::after, .erqi-sign .cord { transition: opacity .28s; }
+  .erqi-sign { transition: transform .38s ease-out; }
+  .erqi-top.greeting .erqi-pup { animation: erqi-hop .72s ease-out; }
+  .erqi-pup.wagging::after { animation: erqi-wag .95s ease-in-out; }
+  @keyframes erqi-wag {
+    16% { transform: rotate(22deg); }
+    36% { transform: rotate(-14deg); }
+    55% { transform: rotate(15deg); }
+    76% { transform: rotate(-7deg); }
+  }
+  @keyframes erqi-hop {
+    0% { opacity: 0; transform: translateY(40%); }
+    35% { opacity: 1; transform: translateY(-18%) rotate(-6deg); }
+    55%, 100% { transform: translateY(0); }
+    75% { transform: translateY(-7%) rotate(3deg); }
+  }
   html { scroll-behavior: smooth; }
   .night-entry { transition: background-color .32s, color .24s; }
   details[open] > :is(.brief-spread,.directory-item-detail), .faq details[open] > p { animation: reveal-info .22s ease-out; }
@@ -117,3 +198,12 @@ button { font: inherit; color: inherit; padding: 0; background: transparent; bor
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+.journal-note {
+  max-width: 38rem;
+  margin: 2rem auto;
+  padding: 1rem 0;
+  border-block: 1px dashed var(--line-strong);
+  line-height: 1.85;
+}
+.journal-note a { white-space: nowrap; color: var(--link); font-weight: 600; }

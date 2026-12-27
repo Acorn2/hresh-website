@@ -104,7 +104,8 @@ function stop() {
   }
 }
 
-function switchView(showWall, index = activeIndex) {
+function switchView(showWall, index) {
+  const nextIndex = index ?? (wall ? activeIndex : walk.target());
   stop();
   wall = showWall;
   views.forEach((btn,i) => btn.setAttribute('aria-pressed', Boolean(i) === wall));
@@ -114,8 +115,8 @@ function switchView(showWall, index = activeIndex) {
     filter = '';
     paintMonths();
   }
-  select(index, true);
-  walk.jump(index);
+  select(nextIndex, true);
+  walk.jump(nextIndex);
   label();
 }
 
@@ -198,7 +199,7 @@ root.addEventListener('keydown', event => {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
   event.preventDefault();
   const delta = ['ArrowRight','ArrowUp'].includes(event.key) ? 1 : -1;
-  let i = activeIndex + delta;
+  let i = (wall ? activeIndex : walk.target()) + delta;
   while (entries[i] && wall && filter && entries[i].kind !== filter) i += delta;
   if (!entries[i]) return;
   stop();

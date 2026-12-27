@@ -4,23 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="赫什在武汉的生活手账。跟柯基二七散步，翻看从上海回武汉后的家常饭、聚会和写过的文章，逛逛用 AI 做的小工具，也给自己留下一页。" />
-    <meta name="keywords" content="Hresh赫什,赫什的人生小屋,独立开发者,个人网站,数字手账,人生时间线,AI工具,通辽宇宙知识库,ReadCover,摸鱼阅读器,收链LinkBox,儿童3D自然博物馆,聚会约朋友报名,宠物照护助手,DevNook" />
+    <meta name="keywords" content="Hresh赫什,赫什的人生小屋,独立开发者,个人网站,数字手账,人生时间线,AI工具,通辽宇宙知识库,伪装阅读器,ReadCover,收链LinkBox,儿童3D自然博物馆,聚会约朋友报名,宠物照护助手,DevNook" />
     <meta name="author" content="Hresh赫什" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="theme-color" content="#fff9ec" />
     <link rel="canonical" href="https://www.hreshhao.com/" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Hresh赫什" />
-    <meta property="og:title" content="赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账" />
-    <meta property="og:description" content="赫什在武汉的生活手账。跟柯基二七散步，翻看从上海回武汉后的家常饭、聚会和写过的文章，逛逛用 AI 做的小工具，也给自己留下一页。" />
-    <meta property="og:url" content="https://www.hreshhao.com/" />
-    <meta property="og:image" content="https://www.hreshhao.com/optimized/hresh-avatar-256.png" />
-    <meta property="og:image:alt" content="Hresh赫什与三花柯基二七头像" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账" />
-    <meta name="twitter:description" content="赫什在武汉的生活手账。跟柯基二七散步，翻看从上海回武汉后的家常饭、聚会和写过的文章，逛逛用 AI 做的小工具，也给自己留下一页。" />
-    <meta name="twitter:image" content="https://www.hreshhao.com/optimized/hresh-avatar-256.png" />
+    <!-- share head -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -33,13 +22,13 @@
             "url": "https://www.hreshhao.com/",
             "image": "https://www.hreshhao.com/optimized/hresh-avatar-256.png",
             "jobTitle": "独立开发者",
-            "description": "31 岁程序员与独立开发者，7 年累计 301 篇原创技术与产品文章（120.7 万+ 阅读），养着三花柯基「二七」，用 AI 把日常想法做成网站、iOS App、微信小程序与 macOS 效率工具。",
+            "description": "住在武汉的程序员与独立开发者，7 年累计 301 篇原创技术与产品文章（120.7 万+ 阅读），养着三花柯基「二七」，用 AI 把日常想法做成网站、iOS App、微信小程序与 macOS 效率工具。",
             "knowsAbout": [
               "AI 独立开发",
               "个人网站与数字手账",
               "效率工具",
               "通辽宇宙知识库",
-              "ReadCover 摸鱼阅读器",
+              "伪装阅读器 ReadCover",
               "收链 LinkBox",
               "儿童 3D 自然博物馆",
               "DevNook",
@@ -72,11 +61,11 @@
             "@id": "https://www.hreshhao.com/#webpage",
             "url": "https://www.hreshhao.com/",
             "name": "赫什的人生小屋｜Hresh赫什 · 独立开发者个人网站与 AI 工具数字手账",
-            "description": "翻开赫什的数字手账，浏览 2018–2026 人生年轮、三花柯基二七、301 篇原创文章与 23 件 AI 工具和实用小物。",
+            "description": "翻开赫什的数字手账，浏览 2018–2026 人生年轮、三花柯基二七、301 篇原创文章与 __PRODUCT_COUNT__ 件 AI 工具和实用小物。",
             "isPartOf": { "@id": "https://www.hreshhao.com/#website" },
             "about": { "@id": "https://www.hreshhao.com/#hresh" },
             "mainEntity": { "@id": "https://www.hreshhao.com/#hresh" },
-            "primaryImageOfPage": "https://www.hreshhao.com/optimized/hresh-avatar-256.png",
+            "primaryImageOfPage": "https://www.hreshhao.com/share/home.jpg",
             "inLanguage": "zh-CN"
           },
           {
@@ -104,7 +93,7 @@
     <script type="module" src="/src/timeline/index.js"></script>
     <script type="module" src="/src/homeMotion.js"></script>
     <script type="module" src="/src/wechatContact.js"></script>
-    <script>
+    <script type="module">
       function resolveLegacyHome() {
         const target = { '#desktop': '/', '#portfolio': '/products/', '#home': '/' }[location.hash];
         if (target) location.replace(target);
@@ -122,7 +111,8 @@
           <a class="tape" href="#timeline">✦ 2018–2026 持续记录</a>
           <h1>把走过的路、写过的字，<br>和<span>认真活过的痕迹<svg viewBox="0 0 256 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q120 -3 250 7Q122 6 56 16"/></svg></span><br>留下来。</h1>
           <p class="bio">我是赫什，住在武汉的程序员。写了 7 年博客，爱用 AI 做些小东西。下班后做饭、遛二七，偶尔骑车去东湖。</p>
-          <a class="friends" href="#album" aria-label="翻开二七的成长手账">
+          <p class="margin-note"><a href="#first-page">每个人的一生，都值得拥有一个网站。</a></p>
+          <a class="friends" href="/erqi/" aria-label="翻开二七的成长手账">
             <svg class="doodles" viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path fill="var(--bg-sky)" d="M17 209C-6 116 87 58 161 71S258 150 281 201S250 282 146 279S26 252 17 209"/>
               <g stroke="var(--accent)" stroke-width="3.5"><path d="M41 50l-11-9m23-4-5-13m-19 42-14-1M248 208l9-8m-3 20 15-3"/></g>
@@ -138,8 +128,8 @@
           </a>
           <div class="welcome-links">
             <a class="primary" href="#timeline">翻看我的年轮 <span aria-hidden="true">↓</span></a>
-            <a href="#album">认识二七 →</a>
-            <a href="#first-page">我也想记录 →</a>
+            <a href="/erqi/">认识二七 →</a>
+            <a href="#first-page" data-write>我也想记录 →</a>
           </div>
         </article>
         <article class="paper gashapon" aria-label="人生碎片扭蛋机">
@@ -184,13 +174,11 @@
                   <use href="#star" transform="translate(129 28) scale(1.37)"/>
                   <use href="#capsule" transform="translate(66 132) rotate(-42)" color="#62bdf8"/>
                   <use href="#capsule" transform="translate(191 127) rotate(32)" color="#ff887a"/>
-                  <!-- A tiny corgi peeks over the capsules. -->
-                  <path fill="#ec983d" d="M90 108Q78 55 94 69L113 86Q128 81 145 86L164 68Q179 59 169 110C200 173 59 170 90 108Z"/>
-                  <path fill="#ffb19a" stroke-width="1.8" d="M94 98l-2-19 12 11m48 0 12-12-1 20"/>
-                  <path fill="#fffaf0" stroke="none" d="M129 87c-7 1-5 22-17 28-9 6-17-2-23 5q-1 28 40 28t40-28c-10-6-16 3-25-5-10-7-9-28-15-28"/>
-                  <path d="M106 110q4-9 10-1m26 0q5-8 10 1m-33 12q6 7 10-1 4 8 10 1"/>
-                  <path fill="#203654" d="M125 116q4-2 8 0l-4 4Z"/>
-                  <path d="M101 118h5m46 0h5" stroke="#ff9a81" stroke-width="5"/>
+                </g>
+                <svg x="64" y="62" width="156" height="96" overflow="hidden">
+                  <image href="/optimized/hresh-corgi-arrive.png" width="156" height="142.6"/>
+                </svg>
+                <g filter="url(#pencil)">
                   <g class="capsules">
                     <use href="#capsule" transform="translate(77 163) rotate(33)" color="#ff8970"/>
                     <use href="#capsule" transform="translate(116 157) rotate(-28)" color="#ffd335"/>
@@ -244,7 +232,7 @@
           <li><strong>2018 – 2021 · 毕业、去上海与回武汉</strong><p>2018 年 7 月毕业后，我去上海当了程序员，第二年开始写技术博客。论工作机会，上海确实更好。不过我想跟女朋友在一起，2021 年 7 月就回了武汉。</p></li>
           <li><strong>2021 – 2022 · 回武汉学做饭</strong><p>回武汉跟女朋友一起生活，我才开始自己做饭。2022 年上半年还做过一阵美食视频号。<a href="#kitchen">看看我家的饭桌 →</a></p></li>
           <li id="erqi"><strong>2023 – 2024 · 家里多了个二七</strong><p>2023 年 4 月 27 日，帮朋友照顾一只三个月大的柯基，养着养着就成了自己的。第二年，二七请朋友们来家里吃饭。<a href="#party">看看那天的邀请函 →</a></p></li>
-          <li><strong>2025 – 2026 · 从写文章到做产品</strong><p>学着用 AI 之后，我开始把脑子里的想法做成产品。2025 年 6 月，第一个产品《通辽宇宙知识库》上线了。后来我还给朋友聚会、照顾二七做了小程序。<a href="#selected">聊聊做独立开发的体会 →</a></p></li>
+          <li><strong>2025 – 2026 · 从写文章到做产品</strong><p>学着用 AI 之后，我开始把脑子里的想法做成产品。2025 年 6 月，第一个产品《通辽宇宙知识库》上线了。后来，我还做了两个微信小程序，一个用来<a href="/products/better-gathering/">约朋友聚会</a>，另一个是给二七用的<a href="/products/pets-care-assistant/">宠物照护助手</a>。<a href="#selected">聊聊做独立开发的体会 →</a></p></li>
           <li><strong>2026 年底 · 给自己做个网站</strong><p>毕业 8 年，写了 7 年博客。这回，我想把这几年对我重要的事也记下来。<a href="#first-page">为什么想留下这些 →</a></p></li>
         </ol>
       </section>
@@ -265,7 +253,7 @@
               <h3>四月二十七号，叫你二七吧</h3>
               <p>朋友忙，我把这只三个月大的三花柯基接了回来，顺手拿当天的日期给它取了名。本来只是帮忙，养着养着就舍不得了。</p>
               <p>后来翻相册才发现，到家满一个月，拍到了它和小龙虾对视。又过了一个月，拍到了它在小风扇旁边眨眼。</p>
-              <a class="ink-link" href="#erqi">跟二七走回那一天 →</a>
+              <a class="ink-link" href="/erqi/">翻开二七的成长手账 →</a>
             </div>
           </article>
           <article id="kitchen">
@@ -338,7 +326,7 @@
             </div>
             <button type="button" class="action disguise" hidden>老板来了！</button>
           </div>
-          <a href="/products/readcover/">去体验 ReadCover ↗</a>
+          <a href="/products/readcover/">去体验伪装阅读器 ↗</a>
         </article>
         <article class="paper toy fireworks">
           <h2>
@@ -391,8 +379,8 @@
         </header>
         <div class="journal-note">
           <p>起初我觉得，AI 这么厉害，程序员干的活儿它差不多都能接手了，我得好好学着用 AI。用着用着才发现，脑子里那些想法，我自己就能做出来了。</p>
-          <p>我的第一个产品是《通辽宇宙知识库》。这是个公益项目，纯粹用爱发电。网站上线后，看到那么多人喜欢，我特别开心。自己还真把这件事做成了。</p>
-          <p>后来我又做了不少产品，大多数都没成功。上线了，没几个人用，说白了就是自嗨。现在要是有人问我，做独立开发者有什么心得，我会说，别光闷头写代码。开发只占一小部分，弄清楚谁真有这个需求，再想办法把产品推广给他们，才是大头。</p>
+          <p>我的第一个产品是<a href="/products/tongliao-universe/#story">《通辽宇宙知识库》</a>。这是个公益项目，纯粹用爱发电。网站上线后，看到那么多人喜欢，我特别开心。自己还真把这件事做成了。</p>
+          <p>后来也做过一些产品，上线了却没几个人用。现在再做产品，我会先想清楚，谁真有这个需求？我去哪儿找到他们？写代码其实只占一小部分。</p>
         </div>
         <div class="projects">
           <a class="feature" href="/products/tongliao-universe/">
@@ -405,7 +393,7 @@
             <picture data-cover="chain">
               <img src="/works/covers/linkbox-480.webp" srcset="/works/covers/linkbox-480.webp 480w, /works/covers/linkbox-960.webp 960w" sizes="(min-width:768px) min(28vw, 420px), 88vw" loading="lazy" width="480" height="270" alt="收链 LinkBox 作品封面 — iOS 本地网页链接收纳工具">
             </picture>
-            <div><small>iOS</small><h3>收链 / LinkBox</h3><p>先存下网页，回头再整理</p></div>
+            <div><small>iOS</small><h3>收链 / LinkBox</h3><p>从浏览器分享收藏，回头再整理</p></div>
           </a>
           <a class="feature" href="/products/nature-museum/">
             <picture data-cover="wings">
@@ -463,9 +451,16 @@
           <h2 id="about-title"><small>06 / POSTCARD</small>关于赫什</h2>
           <p>我是赫什，和二七一起住在这本手账里。我在知乎写做小工具的故事，在掘金和 CSDN 留技术笔记，也在 B 站顺着一句梗，翻找通辽宇宙里的老线索。</p>
           <div class="stickers">
-            <span>🐶 二七的家长</span><span>✍️ 写了 7 年博客</span>
+            <span class="erqi-parent">二七的家长</span><span>✍️ 写了 7 年博客</span>
             <span>🍳 朋友点菜，我做饭</span><span>🎬 通辽宇宙野生档案员</span>
           </div>
+          <aside class="now-note" id="now" aria-labelledby="now-title">
+            <header><h3 id="now-title">最近在忙什么</h3><time datetime="2026-12">更新于 2026.12</time></header>
+            <ul>
+              <li>开源了 <a href="/products/devnook/">本地开发助手 DevNook</a>，在 Mac 上找项目、查端口。</li>
+              <li>翻出二七小时候的照片，给它单独做了本<a href="/erqi/">成长手账</a>。</li>
+            </ul>
+          </aside>
           <nav id="contact" aria-label="联系与公开账号">
             <a class="wechat-contact" href="/wechat-qr.png">微信联系</a>
             <a href="https://www.zhihu.com/people/hao-an-kang" target="_blank" rel="noopener">知乎 ↗</a>
@@ -481,46 +476,33 @@
           <p>我觉得人生在世，总得留点痕迹。以前写技术博客，也有这层心思。</p>
           <p>我平时很少拍照。可一翻到那桌菜，我就记得，那天是二七到家一周年。给自己做个网站，把这样几个重要的日子记下来，就够了。</p>
           <p>也许以后，我还能和自己的孩子一起翻这个网站，看看我当年做过什么，也看看小时候的二七。想想就挺有意思。</p>
-          <button class="action" id="write-page" type="button" hidden>写下我的第一页 →</button>
-          <a class="wechat-contact" href="/wechat-qr.png">想做一本自己的离线手账？来聊聊 →</a>
+          <div class="letter-actions">
+            <button class="action" id="write-page" type="button" hidden>写下我的第一页 →</button>
+            <a href="/making-of/">我是怎么用 AI 做出这个网站的 →</a>
+            <a class="wechat-contact" href="/wechat-qr.png">也想有个自己的网站？来微信聊聊 →</a>
+          </div>
         </article>
       </section>
     </main>
     <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><div><a href="#about">关于赫什</a> · <a href="#contact" class="wechat-contact">联系我</a> · <a href="/products/">作品集</a> · <a href="/manuscripts/">产品拆解</a></div></footer>
     <!-- photo viewer -->
-    <dialog id="erqi-book" class="paper-dialog" aria-label="二七的成长手账">
-      <form method="dialog"><button aria-label="合上手账" autofocus>×</button></form>
-      <div class="book-pages" aria-live="polite" aria-atomic="true">
-        <!-- erqi pages -->
-      </div>
-      <div class="book-actions">
-        <button type="button" aria-label="上一页">←</button>
-        <a href="/album/">翻开生活相册</a>
-        <button type="button" class="book-write" hidden>写下我的第一页 →</button>
-        <button type="button" aria-label="下一页">→</button>
-      </div>
-    </dialog>
-    <dialog class="paper-dialog" id="editor" aria-labelledby="editor-title">
-      <form method="dialog"><button aria-label="关闭手账">×</button></form>
-      <h2 id="editor-title">我的第一页</h2>
-      <p>照片和文字只在本机处理，不会上传。请在刷新或离开前保存图片。</p>
-      <div class="editor-grid">
-        <form id="draft">
-          <label>哪一天？<input name="day" type="date" required autofocus></label>
-          <label>想记住什么？<textarea name="story" rows="3" maxlength="80" placeholder="那天，二七给朋友们发了张请柬。" required></textarea></label>
-          <label>选张照片（可选）<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-          <button type="button" id="remove-photo" hidden>移除照片</button>
-          <p role="status"></p>
-          <button class="action" type="submit">保存为 PNG ↓</button>
-        </form>
-        <canvas width="1080" height="1350" aria-label="手账图片预览"></canvas>
-      </div>
-    </dialog>
+    <!-- journal editor -->
     <dialog id="night-exhibit" aria-labelledby="night-title">
       <canvas aria-hidden="true"></canvas>
       <div class="sculpture" aria-hidden="true"><img hidden alt="秘密星河粒子雕塑预览"></div>
       <div class="night-bar">
-        <h2 id="night-title"><span aria-hidden="true">✦</span> 秘密星河 <small>· HRESH NIGHT EXHIBIT</small></h2>
+        <h2 id="night-title">
+          <svg class="night-erqi" viewBox="48 0 600 716" role="img" aria-label="戴着星星睡帽的二七">
+            <g stroke="#e7efff" stroke-width="11" stroke-linejoin="round">
+              <path fill="#5067b6" d="M246 208Q287 26 408 40Q518 47 546 201Q478 102 416 146L357 235Z"/>
+              <path fill="#d9e8ff" d="M224 196Q294 184 363 228L306 258Q261 231 211 232Q205 209 224 196Z"/>
+              <circle cx="548" cy="202" r="38" fill="#ffda70"/>
+            </g>
+            <path fill="#ffe296" d="m348 84 13 30 32 3-24 22 7 32-28-17-30 17 8-32-25-22 33-3Z"/>
+            <image href="/optimized/hresh-corgi-arrive.png" y="130" width="640" height="585"/>
+          </svg>
+          秘密星河 <small>· HRESH NIGHT EXHIBIT</small>
+        </h2>
         <button class="night-exit" type="button" autofocus>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
           开灯回手账
@@ -534,7 +516,7 @@
         <div class="art-list" role="group" aria-label="选择展品">
           <button type="button" data-work="/products/nature-museum/" data-note="儿童 3D 自然博物馆 · 与孩子一起转动蝴蝶标本"><span>01</span> 燕尾蝶</button>
           <button type="button" data-work="/products/tongliao-universe/" data-note="通辽宇宙知识库 · 顺着线索找回那期视频"><span>02</span> 星轨地球</button>
-          <button type="button" data-work="/products/linkbox/" data-note="收链 LinkBox · 先存下网页，回头再整理"><span>03</span> 光之链环</button>
+          <button type="button" data-work="/products/linkbox/" data-note="收链 LinkBox · 从浏览器分享收藏，回头再整理"><span>03</span> 光之链环</button>
           <button type="button" data-note="秘密星河守门员 · 拨动星砂给它挠挠下巴 ✨"><span>04</span> 星空柯基</button>
         </div>
         <div class="art-tools" hidden>
@@ -543,16 +525,6 @@
         </div>
       </div>
     </dialog>
-    <dialog class="contact-dialog" id="wechat-contact" aria-labelledby="wechat-title" aria-describedby="wechat-instructions">
-      <div class="contact-panel">
-        <form method="dialog">
-          <button type="submit" aria-label="关闭微信二维码" autofocus>×</button>
-        </form>
-        <h2 id="wechat-title">添加我的微信</h2>
-        <p id="wechat-instructions">用微信扫一扫添加好友。手机上可保存二维码，再从微信扫一扫的相册中选取。</p>
-        <img src="/wechat-qr.png" alt="Hresh 的微信好友二维码" width="430" height="430" loading="lazy">
-        <a href="/wechat-qr.png" download="hresh-wechat.png">保存二维码 <span aria-hidden="true">↓</span></a>
-      </div>
-    </dialog>
+    <!-- wechat contact -->
   </body>
 </html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<title>分享封面排版</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#1d2433; font:600 32px 'Space Grotesk','PingFang SC',sans-serif }
+main {
+  position:relative; overflow:hidden; width:1200px; height:630px;
+  background:radial-gradient(#774e2124 1.6px,transparent 2px) 0 0/26px 26px, #fff9ec;
+}
+main::before { content:''; position:absolute; inset:24px; border:3px solid; border-radius:40px }
+header,footer { position:absolute; left:78px; display:flex; align-items:center; gap:16px }
+header { top:72px }
+header img { width:72px; border-radius:50%; background:#f4d758; border:2px solid }
+header span { padding-left:22px; margin-left:6px; border-left:2px solid #adb4bb; font-size:26px; color:#165fae }
+footer { bottom:72px; font-size:30px; color:#165fae }
+footer::before { content:'↗'; font-size:30px }
+article { position:absolute; top:190px; left:78px }
+h1 { margin:0; font-size:70px; line-height:1.32; letter-spacing:-.04em }
+strong { font-weight:inherit; background:linear-gradient(transparent 70%, #f4d758 70%, #f4d758 93%, transparent 93%) }
+p { font-size:29px; margin:26px 0; color:#4c586b; font-weight:500 }
+figure { position:absolute; width:455px; height:455px; right:84px; top:97px; margin:0 }
+figure::before { content:''; position:absolute; inset:3%; background:#dceeff; border-radius:45% 56% 43% 54%; transform:rotate(-13deg) }
+.print { box-shadow:2px 8px 15px #291f1433; background:white; padding:15px 15px 36px; position:absolute; transform:rotate(5deg); width:92%; top:9%; left:5% }
+.print img { display:block; width:100%; aspect-ratio:1.22; object-fit:cover }
+.print::before {
+  content:''; position:absolute; width:40%; height:13%; top:-6%; left:30%; transform:rotate(-9deg);
+  background:repeating-linear-gradient(90deg,#fff3 0 3px,transparent 3px 12px),#ffda59eb
+}
+.star { position:absolute; font-size:94px; color:#ffda59; -webkit-text-stroke:4px #1d2433; right:-4%; top:-10%; transform:rotate(12deg) }
+.sticker { position:absolute; bottom:-6%; left:-13%; width:45%; filter:drop-shadow(0 5px 3px #1d243344) }
+.home:not(.tall) h1 { font-size:63px }
+.products:not(.tall) h1, .manuscripts:not(.tall) h1 { font-size:66px }
+.home .person { position:absolute; bottom:0; height:100%; left:-4% }
+.home .sticker { left:auto; bottom:0; right:-4%; width:59% }
+.home .star { right:10%; top:8% }
+.album figure::before { background:#f4d758 }
+.album .print { transform:rotate(-5deg) }
+.products .print, .manuscripts .print, .work .print { width:100%; left:0; top:20%; transform:rotate(4deg); padding-bottom:22px }
+.products .print img, .manuscripts .print img, .work .print img { aspect-ratio:auto }
+.products .print:first-child, .manuscripts .print:first-child { top:6%; left:-5%; transform:rotate(-10deg) }
+.products .print + .print, .manuscripts .print + .print { top:36%; left:7% }
+.tall { width:1080px; height:1440px }
+.tall header { top:96px; font-size:46px }
+.tall header span { font-size:36px }
+.tall header img { width:92px }
+.tall article { top:243px }
+.tall h1 { font-size:98px; line-height:1.25 }
+.tall p { font-size:40px; margin-top:32px }
+.tall figure { top:650px; right:210px; width:660px; height:660px }
+.tall footer { font-size:36px; bottom:72px }
+.tall.products figure, .tall.manuscripts figure { width:690px; right:195px; top:615px }
+.tall.erqi .sticker, .tall.making-of .sticker { bottom:0 }
+.tall.work figure { width:860px; right:110px; top:580px }
+.tall.work .print { transform:rotate(-3deg) }
+</style></head>
+<main></main>
+<script>
+const pages = {
+  home: ['人生手账','每个人的一生，','都值得拥有一个网站。','写给未来的自己，也留给以后的孩子。'],
+  'making-of': ['建站手记','我是怎么用 AI','做出这个网站的','从二七请客那天的一张照片说起。'],
+  erqi: ['二七的成长手账','我给我家柯基','做了一本成长手账','从二七到家那天，一直记到今天。'],
+  album: ['生活相册','回武汉以后，','我开始学着做饭','两个人的家常饭，朋友来时的一大桌。'],
+  products: ['作品集','一个普通程序员的','独立开发之路','看看我做的工具能帮你做什么。'],
+  manuscripts: ['产品拆解','从想法到上线，','那些产品取舍','从使用场景、交互设计到踩坑复盘。'],
+  'tongliao-universe': ['通辽宇宙知识库','只记得一句梗，','还能找到那期视频吗？','从地图、人物和语录，找回小约翰可汗的视频。'],
+  linkbox: ['收链 / LinkBox','来不及整理的网页，','先存进手机。','等有空了，再慢慢归类、去重。'],
+  'nature-museum': ['儿童 3D 自然博物馆','蝴蝶翅膀的背面，','也有花纹吗？','和孩子一起转动模型，翻到背面看一看。'],
+};
+const params = new URLSearchParams(location.search);
+const key = Object.hasOwn(pages, params.get('page')) ? params.get('page') : 'home';
+const [label, line1, line2, note] = pages[key];
+const print = path => '<div class="print"><img src="/'+path+'.jpg"></div>';
+const dog = '<img class="sticker" src="/optimized/hresh-corgi-sit.png">';
+const artwork = {
+  home: '<img class="person" src="/optimized/hresh-person-wave.png">' + dog,
+  'making-of': print('life/feast') + dog,
+  erqi: print('life/ears') + dog,
+  album: print('life/kitchen'),
+  products: print('works/covers/tongliao-universe') + print('works/covers/linkbox'),
+  manuscripts: print('works/covers/readcover') + print('works/covers/devnook'),
+}[key];
+const main = document.querySelector('main');
+main.className = (artwork ? key : 'work') + (params.has('portrait') ? ' tall' : '');
+main.innerHTML = `<header><img src="/optimized/hresh-avatar-256.png">Hresh赫什<span>${label}</span></header>
+  <article><h1>${line1}<br><strong>${line2}</strong></h1><p>${note}</p></article>
+  <figure>${artwork || print('works/covers/'+key)}<div class="star">✦</div></figure>
+  <footer>hreshhao.com/${key === 'home' ? '' : (artwork ? '' : 'products/') + key + '/'}</footer>`;
+</script>
+</html>

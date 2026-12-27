@@ -1,6 +1,6 @@
 import { manuscriptHref } from './manuscripts.js';
 import { portfolioProducts } from '../components/homeData.js';
-import { getProductHref, getProductLinkLabel } from './productPages.js';
+import { getProductHref, getProductLinkLabel, getProductPage } from './productPages.js';
 
 export function escapeHtml(value) {
   return String(value)
@@ -20,40 +20,108 @@ export function coverId(product) {
 }
 
 export function previewHref(product) {
-  const href = getProductHref(product);
-  return !href || product.directoryGroup === 'detours' ? '/products/#' + coverId(product) : href;
+  return getProductHref(product) || '/products/#' + coverId(product);
 }
 
-function renderDirectoryItem(product) {
-  const href = getProductHref(product);
-  const internal = href?.startsWith('/');
-  const status = product.status === '产品作品' ? '' : product.status;
-  const rowContent = `<picture data-proof="${escapeHtml(optimizedWebp(product.cover))}" data-caption="${escapeHtml(product.visualCaption || product.category)}" data-desc="${escapeHtml(product.description)}"><source type="image/webp" srcset="${escapeHtml(optimizedWebp(product.cover, 480))}" /><img src="${escapeHtml(product.cover)}" alt="${escapeHtml(`${product.name} 作品封面`)}" width="96" height="54" loading="lazy" /></picture>
-              <span class="directory-item-copy">
-                <strong>${escapeHtml(product.name)}</strong>
-                <span class="directory-item-meta">${escapeHtml(product.category)}</span>
-                ${status ? `<span class="directory-item-status${status === '代表作品' ? ' is-featured' : ''}">${escapeHtml(status)}</span>` : ''}
-              </span>`;
-  if (internal) {
-    return `<li><a class="directory-item directory-item-link" href="${escapeHtml(href)}">${rowContent}
-              <span class="directory-item-action" aria-hidden="true">详情 →</span>
-            </a></li>`;
-  }
+function renderScreens(product) {
+  const screens = product.screens;
+  if (!screens?.length) return '';
+  const photos = screens.map(([src, label, width, height]) => `<a class="screen" href="${escapeHtml(src)}" data-expand aria-label="放大查看${escapeHtml(label)}" style="--ratio: ${width} / ${height}">
+        <img${height >= width * 2 ? ' class="phone-screen"' : ''} loading="lazy" decoding="async" src="${escapeHtml(src)}" alt="${escapeHtml(label)}" width="${width}" height="${height}">
+      </a>`).join('');
+  const gallery = screens.length > 1
+    ? `<div class="screen-strip is-series" role="group" aria-label="${escapeHtml(product.name)}截图">
+      <div class="screen-track">${photos}</div>
+    </div>`
+    : `<div class="screen-strip">${photos}</div>`;
+  return `<figure class="work-screens">
+    ${gallery}
+    <figcaption><span>${escapeHtml(product.screenCaption || screens[0][1])}</span><a href="${escapeHtml(screens[0][0])}" data-expand>查看大图 ↗</a></figcaption>
+  </figure>`;
+}
 
-  const link = product.links?.[0];
+export function renderWorkExample(product) {
+  if (product.steps) {
+    return `<ol class="work-steps">${product.steps.map(([title, text]) =>
+      `<li><strong>${escapeHtml(title)}</strong>${escapeHtml(text)}</li>`).join('')}</ol>`;
+  }
+  const { video } = product;
+  if (!video) return renderScreens(product);
+  return `<figure class="work-screens">
+    <div class="screen-strip"><video controls playsinline preload="none" width="960" height="540"
+      aria-label="${escapeHtml(video.label)}" poster="${escapeHtml(video.poster)}" src="${escapeHtml(video.src)}"></video></div>
+    <figcaption>${escapeHtml(video.label)}<a href="${escapeHtml(video.src)}">打开样片 ↗</a></figcaption>
+  </figure>${renderScreens(product)}`;
+}
+
+export function renderNote(product) {
+  const { note } = product;
+  return note ? `<p class="work-note"><strong>${escapeHtml(note[0])}</strong>${escapeHtml(note[1])}</p>` : '';
+}
+
+export function getWebsite(links) {
+  return links.find(link => link.type === 'website' && new URL(link.href).pathname === '/')
+    || links.find(link => link.type === 'website');
+}
+
+// Keep the same destination, order and mini program code on the card and detail page.
+export function renderAccess(product, extra = '') {
+  const links = product.links || [];
+  const website = getWebsite(links);
+  const buttons = links.map(link => `<a class="button" href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">${escapeHtml(getProductLinkLabel(link))}<span aria-hidden="true">↗</span></a>`).join('');
+  const address = website ? `<a class="website-address" href="${escapeHtml(website.href)}" target="_blank" rel="noreferrer">${escapeHtml(website.href.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a>` : '';
+  const code = product.qr ? `<div class="mini-program-entry">
+    <a href="${escapeHtml(product.qr.src)}" data-expand data-code="${escapeHtml(product.qr.name)}" aria-label="查看${escapeHtml(product.qr.name)}微信小程序码">
+      <img src="${escapeHtml(product.qr.src)}" alt="${escapeHtml(product.qr.name)}微信小程序码" loading="lazy" width="128" height="128">
+      <span>微信小程序码</span>
+    </a>
+    <p><strong>${escapeHtml(product.qr.hint || '微信扫码打开')}</strong>微信搜索「${escapeHtml(product.qr.name)}」</p>
+  </div>` : '';
+  if (!buttons && !code) return '';
+  return `<div class="work-access">${buttons ? `<div class="web-entry"><div class="actions">${buttons}${extra}</div>${address}</div>` : ''}${code}</div>`;
+}
+
+function renderItem(product) {
+  const id = coverId(product);
+  const title = escapeHtml(product.name);
+  const shortName = escapeHtml(product.name.split(' / ')[0]);
   const story = manuscriptHref(product);
-  const actions = [
-    story && `<a href="${escapeHtml(story)}">看产品拆解 →</a>`,
-    href && link && `<a href="${escapeHtml(href)}" target="_blank" rel="noreferrer">${escapeHtml(getProductLinkLabel(link))} <span aria-hidden="true">↗</span></a>`,
+  const page = getProductPage(product.name);
+  const status = product.status === '产品作品' ? '' : `<span class="work-status">${escapeHtml(product.status)}</span>`;
+  // Keep the demo or installation action in reach; group supporting links below the example.
+  const links = product.links || [];
+  const secondary = links.filter((link, i) => i > 0 && ['github', 'upstream', 'download'].includes(link.type));
+  const more = [
+    page && `<a href="${page.path}">了解${shortName} →</a>`,
+    ...secondary.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noreferrer">${escapeHtml(getProductLinkLabel(link))} ↗</a>`),
+    story && `<a href="${story}">${story.includes('demo.html') ? shortName + '互动演示' : shortName + '使用步骤'} →</a>`,
+    page?.story && `<a href="${page.path}#story">${escapeHtml(page.story.title)} →</a>`,
+    product.related && `<a href="${escapeHtml(product.related.href)}">${escapeHtml(product.related.label)} →</a>`,
   ].filter(Boolean);
-  return `<li><details>
-            <summary class="directory-item directory-item-expand">${rowContent}
-              <span class="directory-item-action" aria-hidden="true"></span>
-            </summary>
-            <div class="directory-item-detail">
-              <p id="${coverId(product)}">${escapeHtml(product.description)}</p>${actions.map(action => `\n              ${action}`).join('')}
-            </div>
-          </details></li>`;
+  const content = [
+    product.noteBeforeAccess && renderNote(product),
+    renderAccess({ ...product, links: links.filter(link => !secondary.includes(link)) }),
+    renderWorkExample(product),
+    !product.noteBeforeAccess && renderNote(product),
+    more.length && `<footer class="work-more">${more.join('')}</footer>`,
+  ].filter(Boolean).join('\n    ');
+  return `<article class="work-card" id="${id}" aria-labelledby="${id}-name">
+    <header class="work-heading">
+      <img class="work-stamp" src="${optimizedWebp(product.cover, 480)}" width="96" height="54" loading="lazy" alt="">
+      <div><h3 tabindex="-1" id="${id}-name">${page ? `<a href="${page.path}">${title}</a>` : title}</h3>
+        <div class="work-meta">${escapeHtml(product.category)}${status}</div>
+      </div>
+    </header>
+    <p class="work-description">${escapeHtml(product.description)}</p>
+    ${content}
+  </article>`;
+}
+
+function renderIndexLink(product) {
+  return `<a class="directory-item" href="#${coverId(product)}">
+    <img src="${optimizedWebp(product.cover, 480)}" alt="" loading="lazy" width="96" height="54">
+    <span><strong>${escapeHtml(product.name)}</strong>${escapeHtml(product.pitch)}</span>
+  </a>`;
 }
 
 export const sections = [
@@ -61,19 +129,20 @@ export const sections = [
   { id: 'explore', label: '生活与探索' },
   { id: 'creation', label: 'AI 内容创作' },
   { id: 'cases', label: '实战案例' },
-  { id: 'detours', label: '走过的弯路' },
 ].map(group => ({
   ...group,
   products: portfolioProducts.filter(product => product.directoryGroup === group.id),
 }));
 
-export const directoryNav = sections.map(({ id, label }, index) => `<a href="#${id}"${index === 0 ? ' class="is-active"' : ''}>${label}</a>`).join('');
-export const directorySections = sections.map(({ id, label, products }) => `        <section class="directory-group" id="${id}" tabindex="-1" aria-labelledby="${id}-heading">
-          <h2 id="${id}-heading">${label} <span>${products.length} 项</span></h2>
-          <ul class="directory-list" role="list">
-            ${products.map(renderDirectoryItem).join('\n            ')}
-          </ul>
-        </section>`).join('\n');
+export const directoryNav = sections.map(({ id, label, products }) =>
+  `<a href="#${id}">${label}<small>${products.length}</small></a>`).join('');
+
+export const directorySections = sections.map(({ id, label, products }) => `
+  <section class="directory-group" id="${id}" aria-labelledby="${id}-heading">
+    <h2 id="${id}-heading">${label}</h2>
+    <nav class="directory-index" aria-label="${label}作品">${products.map(renderIndexLink).join('')}</nav>
+    <div class="work-sheets">${products.map(renderItem).join('\n')}</div>
+  </section>`).join('\n');
 
 function previewCard(product) {
   const destination = previewHref(product);
