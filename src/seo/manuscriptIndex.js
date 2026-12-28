@@ -79,7 +79,7 @@ export function renderManuscriptIndex() {
   <link rel="canonical" href="${canonical}">
   ${shareHead('manuscripts')}
   <script type="application/ld+json">${structuredData}</script>
-  <link rel="icon" href="/optimized/hresh-favicon.png"><link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="icon" href="/optimized/hresh-favicon.png"><link rel="stylesheet" href="/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="/site-shell.css"><link rel="stylesheet" href="/seo/product-page.css">
   <link rel="stylesheet" href="/manuscripts/index.css">
 </head><body>

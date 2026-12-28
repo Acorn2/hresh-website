@@ -58,13 +58,20 @@ const drawings = {
     <path fill="#ed7563" d="M91 43v28l7-8 7 6V43Z"/></g>`,
 };
 
+const photoSizes = { ball: [210, 280], feast: [262, 280], kitchen: [280, 210] };
+const artSizes = { 'corgi-sit': [640, 640], 'corgi-arrive': [640, 585] };
+
 export function picture(entry, { lazy = false } = {}) {
   const drawing = drawings[entry.art];
   const source = entry.photo ? `/life/${entry.photo}-small.jpg`
     : entry.cover ? `/works/covers/${entry.cover}-480.webp`
     : illustrations[entry.art] ?? `/optimized/hresh-${entry.art}.png`;
+  const [width, height] = entry.photo ? photoSizes[entry.photo]
+    : entry.cover ? [480, 270]
+    : artSizes[entry.art] ?? [];
+  const size = width && height ? ` width="${width}" height="${height}"` : '';
   const image = drawing ? `<svg viewBox="0 0 160 138" fill="none" stroke="#283142" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
     <path fill="#ffdb50" d="M136 5q1 12 12 13-11 1-12 13-1-12-11-13 10-1 11-13"/>${drawing}</svg>` :
-    `<img src="${source}"${lazy ? ' loading="lazy" fetchpriority="low"' : ''} alt="" draggable="false" />`;
+    `<img src="${source}"${size}${lazy ? ' loading="lazy" fetchpriority="low"' : ''} alt="" draggable="false" />`;
   return `<span aria-hidden="true" class="picture ${entry.photo || entry.cover ? 'cover' : entry.art}">${image}</span>`;
 }

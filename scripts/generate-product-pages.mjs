@@ -107,7 +107,7 @@ function renderProductsIndexPage() {
     <script type="module" src="/catalogue-preview.js"></script>
     <title>${escapeHtml(title)}</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2" />
     <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
@@ -244,7 +244,7 @@ function renderProductPage(page, product) {
     <script type="module" src="/catalogue-preview.js"></script>
     <title>${escapeHtml(page.title)}</title>
     <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png" />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2" />
     <link rel="stylesheet" href="/site-shell.css" />
     <link rel="stylesheet" href="/seo/product-page.css" />${showcase ? '\n    <link rel="stylesheet" href="/product-showcase.css"><script type="module" src="/works/showcase/player.js"></script>' : ''}${coverTransition}
   </head>

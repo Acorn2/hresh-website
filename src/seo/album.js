@@ -61,10 +61,24 @@ export function journalPhotos(key) {
   }));
 }
 
+const previewSizes = {
+  ball: [525, 700], bed: [525, 700], clams: [700, 393], claws: [526, 700],
+  crab: [700, 525], ears: [700, 527], feast: [654, 700], 'fried-rice': [525, 700],
+  kitchen: [700, 525], lotus: [700, 393], noodles: [700, 525], porridge: [700, 526],
+  'red-coat': [525, 700], rice: [700, 525], rolls: [700, 525], scooter: [526, 700],
+  skewers: [525, 700], smile: [613, 700], snow: [526, 700], soup: [700, 525],
+  steam: [700, 525], sunday: [700, 526], sunlight: [526, 700], wink: [526, 700],
+};
+
+function previewSize(id) {
+  const [width, height] = previewSizes[id];
+  return `width="${width}" height="${height}"`;
+}
+
 export const albumMarkup = `<div class="photo-wall">${kitchen.map(([id, date, title, alt], i) =>
   `<article class="snapshot">
     <a href="/life/${id}.jpg" data-date="${date}" aria-label="放大照片，${escapeHtml(title)}">
-      <img src="/life/${id}-preview.jpg" alt="${escapeHtml(alt)}"${i ? ' loading="lazy"' : ''}>
+      <img src="/life/${id}-preview.jpg" ${previewSize(id)} alt="${escapeHtml(alt)}"${i ? ' loading="lazy"' : ''}>
       <span class="caption">${escapeHtml(title)}</span>
     </a>
     <time datetime="${date.replaceAll('.', '-')}">${date}</time>
@@ -87,7 +101,7 @@ const photos = new Map([...portraits, ...kitchen].map(([id, ...fields]) => [id, 
 function print(id) {
   const [date, title, alt] = photos.get(id);
   return `<a class="keepsake" href="/life/${id}.jpg" data-date="${date}" aria-label="放大照片，${escapeHtml(title)}">
-    <img src="/life/${id}-preview.jpg" alt="${escapeHtml(alt)}" ${id === 'ears' ? 'fetchpriority="high"' : 'loading="lazy"'}>
+    <img src="/life/${id}-preview.jpg" ${previewSize(id)} alt="${escapeHtml(alt)}" ${id === 'ears' ? 'fetchpriority="high"' : 'loading="lazy"'}>
     <span>${escapeHtml(title)}</span>
   </a>`;
 }

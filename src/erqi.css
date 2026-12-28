@@ -46,7 +46,7 @@ dd { margin: .15rem 0 0; font: 650 1.05rem/1.4 var(--display); }
 .portrait .keepsake { width: min(72%, 21rem); rotate: 5deg; }
 .portrait .keepsake img { aspect-ratio: 4 / 3; }
 .portrait .keepsake::before { rotate: -10deg; }
-.sticker { position: absolute; left: 0; bottom: 1%; width: 32%; pointer-events: none; filter: drop-shadow(0 3px 2px #48331c40); }
+.sticker { position: absolute; left: 0; bottom: 1%; width: 32%; height: auto; pointer-events: none; filter: drop-shadow(0 3px 2px #48331c40); }
 .spark { position: absolute; right: 2%; top: 3%; width: 17%; pointer-events: none; }
 #memories { margin: 4rem auto 0; scroll-margin-top: 1rem; }
 .story-head { display: grid; justify-items: center; gap: .55rem; }

@@ -18,7 +18,7 @@ main { width: var(--shell-width); margin: 0 auto 3rem; }
   border: var(--paper-border); background: var(--bg-sky); border-radius: .7rem; box-shadow: var(--paper-shadow);
   font-size: .85rem; color: var(--muted); rotate: 1deg;
 }
-.erqi-entry img { width: 5rem; }
+.erqi-entry img { width: 5rem; height: auto; }
 .erqi-entry strong { display: block; font-size: 1rem; color: var(--link); }
 .erqi-entry:hover strong { text-decoration: underline; }
 .collection h2 { margin: 0; font-size: 1.25rem; }
