@@ -1,0 +1,45 @@
+main { width: min(54rem, 92%); margin: 0 auto 4rem; }
+.crumbs { color: var(--muted); font-size: .875rem; margin: 1rem 0 1.4rem; }
+.notebook {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.4rem;
+  padding: clamp(1.25rem, 4vw, 2.4rem); background: var(--panel);
+  border: var(--paper-border); box-shadow: var(--paper-shadow); border-radius: var(--radius-md);
+}
+.byline { color: var(--link); font: 650 .9rem/1.6 var(--display); }
+.notebook .byline { margin: 0; }
+h1 { margin: .45rem 0 0; font: 750 clamp(1.65rem, 4.3vw, 2.6rem)/1.35 var(--display); }
+h1 + p { margin: .85rem 0 0; max-width: 33em; }
+.notebook img { width: 19%; height: auto; object-fit: contain; }
+article .notebook img { width: 31%; transform: rotate(2deg); border-radius: var(--radius-sm); }
+h2 { margin: 2.25rem 0 .6rem; font-size: clamp(1.16rem, 3vw, 1.42rem); border-left: 4px solid var(--sun); padding-left: .7rem; }
+.bookmark {
+  display: grid; grid-template-columns: 20% 1fr auto; gap: 1.25rem; align-items: center;
+  padding: 1.15rem 0; text-decoration: none; border-bottom: 1px dashed var(--line-strong);
+}
+.bookmark img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: .65rem; }
+.bookmark h3 { margin: 0; font-size: 1.14rem; text-wrap: pretty; }
+.bookmark p { margin: .35rem 0 0; font-size: .95rem; color: var(--muted); }
+.bookmark span, .bookmark:hover h3, .prose a, .crumbs a:hover { color: var(--link); }
+.prose { max-width: 39rem; margin: 2rem auto; font-size: 1.06rem; line-height: 1.95; overflow-wrap: anywhere; }
+.prose p { margin: 1em 0; }
+.prose nav { margin-top: 2.4rem; padding-top: 1rem; border-top: 1px dashed var(--line-strong); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .95rem; }
+blockquote, pre { background: var(--bg-tint); padding: 1rem 1.2rem; margin: 1rem 0; border-radius: var(--radius-sm); }
+code { font: .92em/1.6 var(--mono); }
+pre { background: var(--bg-sky); white-space: pre-wrap; }
+.examples { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; margin: 1.6rem 0; }
+figure { margin: 0; max-width: 100%; }
+.phone { width: min(16rem, 85%); }
+figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+figure a { display: block; cursor: zoom-in; }
+figcaption { margin-top: .7rem; font-size: .86rem; color: var(--muted); line-height: 1.65; text-align: center; }
+@media (max-width: 36rem) {
+  .notebook { position: relative; display: block; }
+  .notebook img { position: absolute; right: .8rem; top: .5rem; width: 3.5rem; }
+  article .notebook img { display: none; }
+  h1 { font-size: 1.52rem; }
+  .bookmark { grid-template-columns: 23% 1fr; align-items: start; gap: .8rem; }
+  .bookmark h3 { font-size: 1.02rem; }
+  .bookmark p { font-size: .88rem; }
+  .bookmark span { display: none; }
+  .prose { font-size: 1rem; width: 96%; }
+}

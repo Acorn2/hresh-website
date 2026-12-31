@@ -3,7 +3,13 @@
 > 我是赫什，住在武汉的独立开发者。这里记录我用 AI 做的产品、写过的文章，还有我和三花柯基二七的生活。
 
 - [赫什的人生小屋](https://www.hreshhao.com/)
-- [我是怎么用 AI 做出这个网站的](https://www.hreshhao.com/making-of/)
+- [我怎么用 AI 把生活手账做成个人网站](https://www.hreshhao.com/making-of/)
+- [教程与开发手记](https://www.hreshhao.com/blog/)
+- [约朋友来家里吃饭，为什么要分两次问？](https://www.hreshhao.com/blog/gathering-invitation/)
+- [Mac 上查端口占用，怎么找到对应项目？](https://www.hreshhao.com/blog/mac-port-management/)
+- [把电脑上的 Chrome 书签带到 iPhone](https://www.hreshhao.com/blog/iphone-bookmark-management/)
+- [关掉整组标签页，明天怎么接着看？](https://www.hreshhao.com/blog/chrome-tab-management/)
+- [让 Codex 改产品文案，先把「免费」圈出来](https://www.hreshhao.com/blog/codex-chinese-editing/)
 - [二七的成长手账](https://www.hreshhao.com/erqi/)
 - [生活相册 · 赫什的厨房](https://www.hreshhao.com/album/)
 - [全部作品](https://www.hreshhao.com/products/)
@@ -24,7 +30,7 @@
 ## 公开作品
 
 - [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/)（在线博物馆）在浏览器里陪 2–10 岁孩子转动恐龙、动物和植物的 3D 模型，换个角度看细节。34 个展品免注册开放，可以先从三角龙看起。 [打开网站](https://naturemuseum.top/) · [九种恐龙的 3D 图鉴](https://naturemuseum.top/zh-CN/guides/dinosaurs-for-kids/)
-- [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/)（iPhone 应用）在 iPhone 上用「分享」把 Safari 或 Chrome 网页存进收链，不用重输网址。聊天里的链接可以粘贴，浏览器书签也能批量导入。 [App Store](https://apps.apple.com/cn/app/id6770172058)
+- [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/)（iPhone 应用）在 iPhone 上用「分享」把 Safari 或 Chrome 网页存进收链，不用重输网址。聊天里的链接可以粘贴，浏览器书签也能批量导入。 [App Store](https://apps.apple.com/us/app/linkbox-bookmark-manager/id6770172058)
 - [伪装阅读器 / ReadCover](https://www.hreshhao.com/products/readcover/)（网页阅读器）在电脑浏览器里用 Word 或 VS Code 界面阅读本地 TXT、EPUB。可用快捷键收起正文，阅读进度留在当前浏览器。 [打开网站](https://www.readcover.cn/)
 - [通辽宇宙知识库](https://www.hreshhao.com/products/tongliao-universe/)（资料查询网站）只记得一个人名、地名或梗？在通辽宇宙知识库里搜索线索，沿人物和国家档案找回小约翰可汗的《奇葩小国》《硬核狠人》等视频。 [打开网站](https://www.tongliaouniverse.cn/)
 - [标签页管家 / TabNest](https://www.hreshhao.com/products/tabnest/)（Chrome / Firefox 扩展）Chrome 或 Firefox 标签页太多时，用标签页管家按网站或窗口分组，找出重复页面。切换任务前保存整组网页，下次一起恢复。 [打开网站](https://www.hreshhao.org/tabnest/)

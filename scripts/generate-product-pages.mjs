@@ -1,3 +1,5 @@
+import { posts } from '../src/seo/blog.js';
+import { renderBlog } from '../src/seo/blogPages.js';
 import { shareControls, shareHead } from '../src/seo/share.js';
 import { manuscriptHref } from '../src/seo/manuscripts.js';
 import { renderManuscriptIndex } from '../src/seo/manuscriptIndex.js';
@@ -147,6 +149,11 @@ function renderStory(story) {
 
 function renderProductPage(page, product) {
   const showcase = renderShowcase(page.path);
+  const name = renderProductHeading(product.name, page.headingBreakBefore);
+  const heading = page.headingIntro
+    ? `<h1><span class="eyebrow">${escapeHtml(page.headingIntro)}</span> ${name}</h1>`
+    : `<p class="eyebrow">${escapeHtml(product.category)}</p>
+          <h1>${name}</h1>`;
   const coverKey = featuredCovers.get(page.path);
   const coverTransition = coverKey ? `
     <link rel="stylesheet" href="/cover-transition.css">
@@ -155,6 +162,9 @@ function renderProductPage(page, product) {
   const canonical = pageUrl(page.path);
   const image = `${siteUrl}${product.cover}`;
   const manuscript = manuscriptHref(product);
+  const reading = posts.filter(post => post.product === page.path).map(post =>
+    `<a class="read-manuscript" href="${post.path}">${escapeHtml(post.title)} →</a>`
+  ).join('');
   const stores = product.links?.filter(link => link.type === 'store').map(link => link.href);
   const app = {
     '@type': page.applicationType,
@@ -171,6 +181,11 @@ function renderProductPage(page, product) {
     image,
     url: primaryLink(product) || canonical,
     isAccessibleForFree: page.isAccessibleForFree,
+    offers: page.isAccessibleForFree === true ? {
+      '@type': 'Offer', price: 0,
+      url: stores?.[0] || product.links?.find(link => link.type === 'download')?.href || primaryLink(product),
+      description: product.note?.[1],
+    } : undefined,
     author: { '@id': `${siteUrl}/#hresh` },
     isBasedOn: product.links?.find((link) => link.type === 'upstream')?.href,
   };
@@ -254,8 +269,7 @@ function renderProductPage(page, product) {
       <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">作品集</a><span>/</span><span aria-current="page">${escapeHtml(product.name)}</span></nav>
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">${escapeHtml(product.category)}</p>
-          <h1>${renderProductHeading(product.name, page.headingBreakBefore)}</h1>
+          ${heading}
           <p class="lede">${escapeHtml(product.description)}</p>
           <p class="audience"><strong>适合谁：</strong>${escapeHtml(page.audience)}</p>
           ${product.noteBeforeAccess ? renderNote(product) + '\n          ' : ''}${renderAccess(product, showcase?.link)}${manuscript ? `
@@ -266,8 +280,8 @@ function renderProductPage(page, product) {
           <figcaption><span class="cover-label">${escapeHtml(product.visualCaption || product.category)}</span>${showcase?.controls || ''}</figcaption>
         </figure>
       </section>
-      <section class="content-block" aria-labelledby="capabilities-heading"><h2 id="capabilities-heading">怎么用</h2>
-        <ul class="capabilities">${capabilities}</ul>${guide}
+      <section class="content-block" aria-labelledby="capabilities-heading"><h2 id="capabilities-heading">${escapeHtml(page.usageHeading ?? '怎么用')}</h2>
+        <ul class="capabilities">${capabilities}</ul>${guide}${reading}
         ${product.noteBeforeAccess ? '' : renderNote(product) + '\n        '}${renderWorkExample(product)}
       </section>${renderStory(page.story)}
       <section class="content-block faq" aria-labelledby="faq-heading"><p class="eyebrow">FAQ</p><h2 id="faq-heading">常见问题</h2>${faqHtml}</section>
@@ -293,6 +307,11 @@ await Promise.all([
   writeFile(resolve('public/llms.txt'), llms(items)),
   writeFile(resolve(outputRoot, 'index.html'), renderProductsIndexPage()),
   writeFile(resolve('public/manuscripts/index.html'), renderManuscriptIndex()),
+  ...[null, ...posts].map(async post => {
+    const directory = resolve('public', (post?.path ?? '/blog/').slice(1));
+    await mkdir(directory, { recursive: true });
+    await writeFile(resolve(directory, 'index.html'), renderBlog(post));
+  }),
   ...items.map(async ({ page, product }) => {
     const directory = resolve(process.cwd(), 'public', page.path.replace(/^\//, ''));
     await mkdir(directory, { recursive: true });
@@ -300,4 +319,4 @@ await Promise.all([
   }),
 ]);
 
-console.log(`Generated products index + ${items.length} product pages.`);
+console.log(`Generated directory, ${items.length} product pages, blog index and ${posts.length} posts.`);

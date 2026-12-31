@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mac 上查端口占用，怎么找到对应项目？｜Hresh赫什</title>
+    <meta name="description" content="用一条只读命令找出监听端口的进程，再对照工作目录。遇到两个都叫 node 的进程，也能分清该回哪个终端。">
+    <meta name="author" content="Hresh赫什">
+    <meta name="theme-color" content="#fff9ec">
+    <link rel="canonical" href="https://www.hreshhao.com/blog/mac-port-management/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Hresh赫什">
+    <meta property="og:title" content="Mac 上查端口占用，怎么找到对应项目？｜Hresh赫什">
+    <meta property="og:description" content="用一条只读命令找出监听端口的进程，再对照工作目录。遇到两个都叫 node 的进程，也能分清该回哪个终端。">
+    <meta property="og:url" content="https://www.hreshhao.com/blog/mac-port-management/">
+    <meta property="og:image" content="https://www.hreshhao.com/works/covers/devnook.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.hreshhao.com/blog/mac-port-management/#article","name":"Mac 上查端口占用，怎么找到对应项目？","url":"https://www.hreshhao.com/blog/mac-port-management/","description":"用一条只读命令找出监听端口的进程，再对照工作目录。遇到两个都叫 node 的进程，也能分清该回哪个终端。","image":"https://www.hreshhao.com/works/covers/devnook.jpg","inLanguage":"zh-CN","author":{"@type":"Person","@id":"https://www.hreshhao.com/#hresh","name":"Hresh赫什","url":"https://www.hreshhao.com/"},"isPartOf":{"@id":"https://www.hreshhao.com/blog/#webpage"},"headline":"Mac 上查端口占用，怎么找到对应项目？","articleSection":"效率工具教程","mainEntityOfPage":"https://www.hreshhao.com/blog/mac-port-management/","about":{"@id":"https://www.hreshhao.com/products/devnook/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.hreshhao.com/"},{"@type":"ListItem","position":2,"name":"教程与开发手记","item":"https://www.hreshhao.com/blog/"},{"@type":"ListItem","position":3,"name":"Mac 上查端口占用，怎么找到对应项目？","item":"https://www.hreshhao.com/blog/mac-port-management/"}]}]}</script>
+    <link rel="icon" type="image/png" href="/optimized/hresh-favicon.png">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=2">
+    <link rel="stylesheet" href="/site-shell.css">
+    <link rel="stylesheet" href="/seo/blog.css">
+  </head>
+  <body>
+    <link rel="preload" as="image" href="/optimized/hresh-avatar-256.png"/><header class="site-masthead"><div class="masthead-inner"><script src="/erqi-top.js" defer=""></script><a class="site-wordmark" href="/" aria-label="Hresh赫什，返回首页"><img src="/optimized/hresh-avatar-256.png" width="42" height="42" alt="Hresh赫什头像"/>Hresh<span aria-hidden="true">.</span></a><nav aria-label="主导航"><a href="/#timeline">年轮</a><a href="/#life">生活</a><a href="/products/">作品</a><a href="/#journal" aria-current="location">字迹</a><a href="/#about">关于我</a></nav><div class="masthead-tools"><a class="source-link" href="https://github.com/Acorn2/hresh-website" target="_blank" rel="noopener" aria-label="查看本站 GitHub 开源仓库" title="查看本站开源源码">GitHub<span aria-hidden="true">↗</span></a></div></div></header>
+    <main>
+      <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/blog/">教程与开发手记</a> / <span aria-current="page">Mac 上查端口占用，怎么找到对应项目？</span></nav>
+      <article>
+      <header class="notebook">
+        <div><p class="byline">Hresh赫什 · 效率工具教程</p><h1>Mac 上查端口占用，怎么找到对应项目？</h1></div>
+        <img src="/works/covers/devnook-480.webp" width="480" height="270" alt="">
+      </header>
+      <div class="prose">
+        <p>第二个项目启动不了，终端里跳出 EADDRINUSE。查了一眼，占用端口的是 node。可手头两个项目都是 Node.js 写的，光看名字还是分不清。</p>
+      <h2>先把端口号换成报错里的那个</h2>
+      <p>下面用 3001 举例。如果你看到的是 3000，就把命令里的 3001 换成 3000。在 Mac 的终端运行这行命令，它只列出正在监听这个 TCP 端口的进程。</p>
+      <pre><code>lsof -nP -iTCP:3001 -sTCP:LISTEN</code></pre>
+      <p>先看 <code>COMMAND</code> 和 <code>PID</code> 两列。假设看到 <code>node 4821</code>，4821 就是这次要找的进程号。如果 IPv4、IPv6 各有一行，先对比 PID，同一个进程可能出现两次。</p>
+      <h2>顺着进程号找目录</h2>
+      <p>把下面的 4821 换成你刚查到的 PID。<code>cwd</code> 是进程当前的工作目录，看输出最右边的路径。</p>
+      <pre><code>lsof -a -p 4821 -d cwd</code></pre>
+      <p>如果路径是你上午在改的项目，回原来的终端核对启动命令。还要用它，就给新项目换个端口。确认旧服务可以停，再在它的终端按 Control + C。重新跑第一条命令，看看刚才的 PID 还在不在。</p>
+      <p>如果没输出，先核对端口和报错时间。进程可能已经退出，也可能当前账号看不到它。目录对不上时，先别凭一个 <code>node</code> 就把进程停了。</p>
+      <h2>同时开着好几个项目时</h2>
+      <p>在<a href="/products/devnook/">本地开发助手 DevNook</a> 的主窗口按 ⌘K，输入 3001，就能把端口、进程和目录放在一起对照。下面是一个示例项目。</p>
+      <div class="examples"><figure class="wide">
+        <a href="/works/screens/devnook-ports.webp" aria-label="查看原图，查看 3001 端口对应的进程和项目目录"><img src="/works/screens/devnook-ports.webp" alt="查看 3001 端口对应的进程和项目目录" width="1280" height="800" loading="lazy"></a>
+        <figcaption>查看 3001 端口对应的进程和项目目录</figcaption>
+      </figure></div>
+      <p>从 DevNook 启动的服务，可以接着翻运行记录。如果服务原来就在 IDE 里跑，查到它的位置后，还得回 IDE 看之前的日志。</p>
+        <nav aria-label="继续阅读"><a href="/blog/">← 翻回手记目录</a>
+          <a href="/products/devnook/">看看「本地开发助手」怎么用 →</a></nav>
+      </div>
+    </article>
+    </main>
+    <footer class="site-footer"><a href="/#journal">← 回到书桌与字迹</a><a href="/manuscripts/">看产品拆解和演示 →</a></footer>
+  </body>
+</html>

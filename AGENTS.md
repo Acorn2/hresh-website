@@ -55,3 +55,7 @@
 - **画风**沿用手绘彩铅的深色勾线、毛发笔触和纸上颗粒感。小尺寸也要保留辨识特征，避免用通用小狗表情、扁平简笔画或夸张的圆脸大头造型替代二七。
 - **动作参考**可对照[安静坐姿](public/optimized/hresh-corgi-sit.png)、[趴睡](public/optimized/hresh-corgi-nap.png)和奔跑的[第 1 帧](public/optimized/hresh-corgi-run-1.png)、[第 2 帧](public/optimized/hresh-corgi-run-2.png)、[第 3 帧](public/optimized/hresh-corgi-run-3.png)。动作切换时保持脸型、花色位置和体型连贯。睡帽、路牌等配饰要避开立耳、眼睛和口鼻，夜间粒子效果也要能分辨黑背、橙棕毛和白胸。
 - **验收**将新图与主图并排对照，再按桌面端和手机端的实际显示尺寸检查。动画要看起止姿势和中间关键帧，确认二七始终像同一只狗，动作自然、克制，不遮挡正文和操作入口。
+
+## 新产品推广渠道
+
+- 推广清单、提交模板、避坑要点与已提交台账维护在 [docs/product-launch-channels.md](docs/product-launch-channels.md)。上线新产品或补充提交时，先查该文档的已提交记录与待补队列，避免重复提交；实际发帖、提 Issue 或提 PR 前仍须获得用户明确授权。

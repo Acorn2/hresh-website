@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { parse } from 'parse5';
 import { portfolioProducts } from '../src/components/homeData.js';
 import { productPages } from '../src/seo/productPages.js';
+import { posts } from '../src/seo/blog.js';
 import { sitePages, siteUrl } from '../src/seo/site.js';
 
 const read = path => readFileSync('dist' + path, 'utf8');
@@ -26,6 +27,8 @@ check(new Set(paths).size === paths.length, 'Duplicate page path');
 check(new Set(portfolioProducts.map(p => p.name)).size === portfolioProducts.length, 'Duplicate product name');
 sameItems(readdirSync('dist/products', { recursive: true }).filter(f => f.endsWith('.html')),
   ['index.html', ...productPages.map(p => p.path.slice('/products/'.length) + 'index.html')], 'Unexpected or missing product HTML');
+sameItems(readdirSync('dist/blog', { recursive: true }).filter(f => f.endsWith('.html')),
+  ['index.html', ...posts.map(post => post.path.slice('/blog/'.length) + 'index.html')], 'Unexpected or missing blog HTML');
 sameItems([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), paths.map(absolute), 'Sitemap');
 check(read('/robots.txt').includes('Sitemap: ' + absolute('/sitemap.xml')), 'robots.txt sitemap');
 const llms = read('/llms.txt');
@@ -104,14 +107,43 @@ for (const path of paths) {
     sameItems(graph.find(o => o['@type'] === 'ItemList').itemListElement.map(o => o.name),
       portfolioProducts.map(p => p.name), 'Directory schema');
   }
+  if (path === '/blog/') {
+    const list = graph.find(o => o['@type'] === 'CollectionPage')?.mainEntity?.itemListElement ?? [];
+    const bookmarks = tags('a').filter(a => hasClass(a, 'bookmark'));
+    sameItems(bookmarks.map(a => attr(a, 'href')), [...posts.map(p => p.path), '/making-of/'], 'Blog index');
+    check(list.length === bookmarks.length && bookmarks.every((a, i) =>
+      list[i].url === absolute(attr(a, 'href')) && list[i].position === i + 1 &&
+      list[i].name === sitePages[attr(a, 'href')] && text(a).includes(list[i].name)), 'Blog list schema');
+  }
+  const post = posts.find(p => p.path === path);
+  if (post) {
+    const article = graph.find(o => o['@type'] === 'BlogPosting');
+    check(article?.headline === post.title && text(tags('h1')[0]) === post.title &&
+      article.mainEntityOfPage === url && article.description === desc && article.about?.['@id'] === absolute(post.product) + '#app',
+      path + ' stale article schema');
+    check(tags('article').length === 1 && tags('figure').every(fig => !attr(fig, 'data-screen')),
+      path + ' missing article or unresolved figure');
+    check(links.has(post.product) && links.has('/blog/'), path + ' missing product or index link');
+  }
   const page = productPages.find(p => p.path === path);
   if (!page) continue;
   const name = page.productName;
-  check(tags('h1').some(h => text(h).trim() === name) && llms.includes(`[${name}](${url})`), path + ' mismatched product name');
+  const heading = page.headingIntro ? `${page.headingIntro} ${name}` : name;
+  check(tags('h1').some(h => text(h).trim() === heading) && llms.includes(`[${name}](${url})`), path + ' mismatched product name');
+  check(tags('h2').some(h => attr(h, 'id') === 'capabilities-heading' && text(h) === (page.usageHeading ?? '怎么用')),
+    path + ' mismatched usage heading');
   const product = portfolioProducts.find(p => p.name === name);
   const app = graph.find(o => o['@id'] === url + '#app');
   check(app?.name === name.split(' / ')[0] && app?.description === product.description && desc === page.description,
     path + ' stale app metadata');
+  if (page.isAccessibleForFree === true) {
+    const offer = app?.offers;
+    check(offer?.['@type'] === 'Offer' && offer.price === 0 && offer.description?.includes('免费') &&
+      nodes.some(n => hasClass(n, 'work-note') && text(n).includes(offer.description)) &&
+      offer.url && tags('a').some(a => attr(a, 'href') === offer.url), path + ' invalid or undisclosed free offer');
+  } else {
+    check(!app?.offers, path + ' unverified offer');
+  }
   sameItems((app?.screenshot ?? []).map(img => img.contentUrl), tags('img')
     .filter(img => hasClass(img.parentNode, 'screen')).map(img => absolute(attr(img, 'src'))), path + ' screenshots');
   const questions = graph.find(o => o['@type'] === 'FAQPage')?.mainEntity ?? [];
@@ -130,6 +162,10 @@ for (const path of paths) {
 }
 for (const [from, to, id] of fragments) {
   check(pages.get(to).ids.has(id), `${from} broken anchor ${to}#${id}`);
+}
+check(pages.get('/').links.has('/blog/'), 'Missing homepage link to blog');
+for (const post of posts) {
+  check(pages.get(post.product)?.links.has(post.path), post.product + ' missing tutorial link ' + post.path);
 }
 const reachable = new Set(['/']);
 for (const path of reachable) pages.get(path).links.forEach(link => reachable.add(link));

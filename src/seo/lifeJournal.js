@@ -2,7 +2,7 @@ import { portfolioProducts } from '../components/homeData.js';
 import { coverId, escapeHtml, optimizedWebp, previewHref } from './portfolioDirectory.js';
 
 const stories = [
-  ['2026-12 · 建站手记', '我是怎么用 AI 做出这个网站的', '/making-of/'],
+  ['2026-12 · 建站手记', '我怎么用 AI 把生活手账做成个人网站', '/making-of/'],
   ['2026-10 · 知乎', '我用 AI 帮阿姨做海报，差点把自己做成了“人肉接口”', 'https://zhuanlan.zhihu.com/p/2095568413053694567'],
   ['手记拆解', '只记得一个人名，怎么找回那期视频？', '/manuscripts/demo.html#tongliao'],
   ['2026-10 · 知乎', '给孩子做自然科普网站，我为什么没让它一打开就讲解？', 'https://zhuanlan.zhihu.com/p/2091561829629805726'],

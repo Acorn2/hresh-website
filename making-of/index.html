@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>我是怎么用 AI 做出这个网站的｜Hresh赫什</title>
-    <meta name="description" content="从二七到家一周年的那桌饭说起，聊聊我怎么挑照片、补故事、用 AI 做出自己的人生手账。">
+    <title>我怎么用 AI 把生活手账做成个人网站｜Hresh赫什</title>
+    <meta name="description" content="从二七请客的一桌饭说起，聊聊我怎么挑照片、写年轮、用 AI 做个人网站。附一段可以直接试的提示词，以及发布前检查图片和链接的方法。">
     <link rel="canonical" href="https://www.hreshhao.com/making-of/">
     <!-- share head -->
     <meta name="theme-color" content="#fff9ec">
@@ -23,7 +23,7 @@
         <header class="opening">
           <div>
             <p class="byline">赫什的建站手记 <time datetime="2026-12">2026.12</time></p>
-            <h1>我是怎么用 AI<br>做出这个网站的</h1>
+            <h1>我怎么用 AI 把生活手账做成个人网站</h1>
             <p>看这张照片，你能猜到那天请客的是谁吗？</p>
             <p>是我家柯基二七。那天它到家整一年，我用它的口吻写了封<a href="/erqi/#invite">邀请函</a>，喊朋友们来家里吃饭。拍照的时候，倒把请客的那位落在了镜头外。</p>
           </div>
@@ -56,6 +56,18 @@
             <blockquote>请把这三段故事按发生的顺序排成一个网页。照片和文字放在一起，手机上从上往下读。请给我一个能在电脑上直接打开的 HTML 文件，先别发布。照片用同一文件夹里的原图，告诉我怎么给文件起名。</blockquote>
             <p>拿到页面后，自己从头翻一遍。哪张照片应该放大，哪两段其实讲的是同一件事，哪句话读着不像你，就指给 AI 看，一次改一处。</p>
           </section>
+          <section>
+            <h2>首页放不下的，给它单独留一页</h2>
+            <p>收链在首页只占一张小卡片，上面写着「在 iPhone 上先收藏网页，回头再整理」。可真要用起来，第一步就可能卡住。有人打开分享面板，找不到「收链」怎么办？</p>
+            <p>在<a href="/products/linkbox/">收链的作品页</a>，我放了两张手机截图，又加了一条问答，告诉你怎么从「更多」里找它。想先看看点哪里，还能跟着<a href="/manuscripts/demo.html#linkbox">互动演示</a>走一遍。这样，来翻年轮的人可以继续往下读，想用工具的人也有地方找答案。</p>
+          </section>
+          <section>
+            <h2>发出去之前，先关掉脚本看一眼</h2>
+            <p>试着关掉浏览器里的 JavaScript，再打开这页。二七请客的照片还在，上面那段提示词也能读。虽然「复制提示词」按钮不见了，选中文字，一样可以复制。</p>
+            <p>这本手账用 Vite 构建。每件作品的名字、介绍和截图写在一份清单里，构建时生成各自的 HTML 页面。哪怕别人只收到一条作品链接，也能直接看到它能做什么、从哪里开始用。</p>
+            <p>如果你也用 Vite，跑完 <code>npm run build</code>，把生成的 <code>dist</code> 目录交给静态网站托管服务就行。</p>
+            <p>先用预览地址，在手机上直接打开其中一篇文章。点开照片能看清吗？从这页能回到首页吗？再给每一页起个能看出内容的标题。比如把「相册」写成<a href="/album/">「赫什的厨房」</a>，下次翻浏览器记录时，一眼就能找到那桌饭。</p>
+          </section>
           <aside aria-labelledby="try-title">
             <h2 id="try-title">从你手机里挑一张照片吧</h2>
             <p>想想那天还有什么事，是只看照片猜不到的？写下一句话，就有了第一页。一时不知道怎么写，也可以让 AI 先问你。</p>
@@ -70,7 +82,7 @@
         </div>
       </article>
     </main>
-    <footer class="site-footer"><a href="/#first-page">← 回到给你的信</a><a href="/erqi/">翻开二七的成长手账 →</a></footer>
+    <footer class="site-footer"><a href="/#first-page">← 回到给你的信</a><a href="/blog/">更多教程与开发手记 →</a></footer>
     <!-- journal editor -->
     <!-- wechat contact -->
   </body>

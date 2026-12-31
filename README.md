@@ -22,6 +22,8 @@ npm run preview
 - `src/timeline/` 维护首页「我的年轮」。拖动长卷、进度条或点站牌可以跟着二七散步，切到 108 个月点阵可按类别翻看同一组回忆。
 - 首页保留精选照片。`album/index.html` 展示厨房与聚餐照片，并链接到 `erqi/index.html` 的二七成长手账。手账按时间线串起二七的照片和到家一周年的请柬。三页共用 `src/photoViewer.js` 看大图，首页、二七手账和建站手记共用 `src/journalEditor.js` 在本机导出 PNG。
 - 首页「最近在忙什么」在 `index.html` 的 `#now`，有新近况时手动同步月份和内容。`making-of/index.html` 是建站手记，首页和手记共用 `src/seo/wechatContact.js` 的微信弹窗。
+- 首页「书桌与字迹」链接到 `/blog/`。原创文章在 `src/seo/blog.js` 维护，`product` 关联作品详情地址，正文里的 `data-screen` 填该作品 `screens` 的下标，从 0 起算。目录复用原建站手记地址。修改后运行 `npm run build`，由 `src/seo/blogPages.js` 配合生成脚本输出 `public/blog/`、作品页回链、站点地图和阅读索引。
+- 应用的免费入口需先核对发布情况。在作品介绍的 `note` 写明免费范围和付费条件，再在 `src/seo/productPages.js` 标记 `isAccessibleForFree: true`，构建时会生成对应的零价 Offer。没有核实的价格和评分留空。
 - 精选作品的开发手记写在 `src/seo/productPages.js` 的 `story`。修改后运行 `npm run build` 重新生成页面。
 - `src/seo/journalEditor.js` 提供纪念卡表单，`src/journalCard.js` 绘制卡片。到家当天算第 1 天。浏览器无法直接读取 HEIC 或 HEIF 时，`src/heif.worker.js` 按需加载本站的 libheif-js。更新依赖时同步核对 `public/libheif-license.txt` 和构建版解码。
 - `src/seo/share.js`、`public/share.js` 和 `public/share.css` 负责分享预览和页头入口。首页、二七、相册、建站手记、作品目录与产品拆解的 6 张横图与 9 张竖图（含 3 件精选作品竖图）存放在 `public/share/`，三件精选作品的横图沿用 `public/works/covers/`。在开发站打开 `/scripts/share-covers.html?page=erqi`，用 `home`、`erqi`、`album`、`making-of`、`products`、`manuscripts` 替换页名，加 `&portrait` 可查看竖版，竖版还支持精选作品的路径末段。按 1 倍像素密度将 main 元素导出为 JPEG，横图为 `<页名>.jpg`（1200 × 630），竖图为 `<页名>-portrait.jpg`（1080 × 1440）。
