@@ -106,52 +106,21 @@ test -f dist/products/pets-care-assistant/index.html
 
 ## 4. 配置 Nginx
 
-创建或替换站点配置。当前项目对应的配置文件为 `hreshhao.conf`，个人网站的静态根目录必须指向 `/my/projects/hresh-website/dist`：
+当前站点配置文件为 `hreshhao.conf`，默认静态根目录为 `/my/projects/hresh-website/dist`。
 
 ```bash
 sudo nano /etc/nginx/conf.d/hreshhao.conf
 ```
 
-个人网站的关键配置如下。若同一个配置文件还承载其他项目代理，请保留那些 `location`，只替换个人网站对应部分：
+以 [scripts/hreshhao.conf](../scripts/hreshhao.conf) 为准，先和服务器配置逐段对比。这个域名还提供独立项目、API 和 WebSocket，合并时保留服务器上的证书、代理和各项目路径。静态页面保留 `try_files $uri $uri/ =404`，不要让所有不存在的地址都回到首页。
 
-```nginx
-server {
-    listen 80;
-    listen [::]:80;
+### 4.1 合并目录页的永久跳转
 
-    server_name hreshhao.com www.hreshhao.com;
-
-    root /my/projects/hresh-website/dist;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    # 静态资源缓存；带 hash 的 Vite 资源可以长缓存。
-    location ~* \.(?:css|js|mjs|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|wasm|glb|mp3|json)$ {
-      try_files $uri =404;
-      expires 7d;
-      add_header Cache-Control "public, max-age=604800" always;
-    }
-
-    # 站点从同源加载页面和资源。
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self'" always;
-
-    gzip on;
-    gzip_vary on;
-    gzip_min_length 1024;
-    gzip_types text/plain text/css application/javascript application/json application/manifest+json image/svg+xml text/xml application/xml;
-
-    # 不让 Nginx 返回隐藏文件；必要时可按需放开特定文件。
-    location ~ /\. {
-        deny all;
-    }
-}
-```
+- 将文件开头的 `map` 放在 `http` 上下文，与两个 `server` 同级。通常 `conf.d/*.conf` 已包含在 `http` 中。两个站点块都应指向同一份 `dist`，同时切换发布目录。
+- 合并 80 和 443 的 `if (-f $hresh_index_file)` 及 `/products` 的查询参数处理。80 的判断要放在原有无条件跳转之前。只上传 `dist` 不会改变 Nginx 规则。
+- 仅对浏览器以 GET 或 HEAD 明确访问的公开目录页 `index.html` 做一次 301，保留原查询串。使用原始 `$request_uri` 区分用户请求与 Nginx 内部索引查找，避免访问 `/` 时循环跳转。新建一级目录或修改文章、作品路径格式时，同步核对 `map`。
+- 原有 `/desktop/index.html`、`/prototypes/linkbox-manuscript/index.html` 和 `/manuscripts/demo.html` 保留原入口。旧原型页需要一同发布相邻的 `redirect.js`，以便在现有脚本策略下保留参数和锚点。
+- 上线前备份原配置。若验收发现异常，恢复备份并重新执行 `nginx -t`，通过后再重载。301 可能被浏览器缓存，复测使用 curl 或新会话。
 
 启用配置并检查：
 
@@ -160,15 +129,15 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-如果配置文件来自本地电脑，可先上传到服务器临时目录，再覆盖正式配置。上传后先检查文件开头，确认没有出现 `g_format`、`_format` 等截断内容：
+如果使用本地配置，可先上传到服务器临时目录。检查差异并备份后，只合并本次需要的规则，避免覆盖同域的其他项目。
 
 ```bash
 scp /本地路径/hreshhao.conf 用户名@服务器IP:/tmp/hreshhao.conf
 ssh 用户名@服务器IP
-sudo cp /etc/nginx/conf.d/hreshhao.conf /etc/nginx/conf.d/hreshhao.conf.bak
-sudo cp /tmp/hreshhao.conf /etc/nginx/conf.d/hreshhao.conf
-sudo nginx -t
-sudo systemctl reload nginx
+sudo diff -u /etc/nginx/conf.d/hreshhao.conf /tmp/hreshhao.conf
+sudo cp /etc/nginx/conf.d/hreshhao.conf /etc/nginx/conf.d/hreshhao.conf.$(date +%Y%m%d-%H%M%S).bak
+sudo nano /etc/nginx/conf.d/hreshhao.conf
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 如果系统启用了默认站点，访问 IP 时仍显示 Nginx 欢迎页，可以停用默认站点后重新检查：
@@ -183,13 +152,16 @@ sudo systemctl reload nginx
 
 ## 5. 部署后的验收
 
-先在服务器本机检查响应：
+先在本地构建，再运行 `npm run check:redirects`。默认使用临时 Vite 预览，检查所有公开目录的跳转、参数和目标页 canonical。正式部署后在项目根目录执行以下检查，验证实际生效的 Nginx 规则。
 
 ```bash
-curl -fsSL https://www.hreshhao.com/ | grep -F 'id="root"'
-curl -fsSL https://www.hreshhao.com/products/ | grep -F '<h1>作品集</h1>'
-curl -fsSL 'https://www.hreshhao.com/products/readcover?utm_source=share' | grep -F '<h1>ReadCover / 阅读掩护</h1>'
+npm run check:redirects -- https://www.hreshhao.com
+curl -sSI 'http://hreshhao.com/products/linkbox/index.html?utm_source=share'
+curl -sSI 'https://www.hreshhao.com/products/linkbox/?utm_source=share'
+curl -sSI 'https://www.hreshhao.com/products/not-a-real-product/index.html'
 ```
+
+第一条 curl 应直接返回 301，Location 为 `https://www.hreshhao.com/products/linkbox/?utm_source=share`。后两条应分别返回 200 和 404。浏览器另测 `/index.html?from=card#journal` 是否落到「书桌与字迹」，以及 `/products/linkbox/index.html#faq-heading` 的问答能否展开。
 
 在桌面和手机浏览器各走一遍以下路径。
 
@@ -211,16 +183,7 @@ curl -fsSL 'https://www.hreshhao.com/products/readcover?utm_source=share' | grep
 
 证书私钥只能保留在服务器证书目录，不能提交到 Git、上传到 `public/` 或写入文档。
 
-典型的 HTTP 跳转配置如下，证书配置由证书服务或 Certbot 生成后再合并：
-
-```nginx
-server {
-    listen 80;
-    listen [::]:80;
-    server_name hreshhao.com www.hreshhao.com;
-    return 301 https://www.hreshhao.com$request_uri;
-}
-```
+80 端口使用 [站点配置中的 HTTP 跳转规则](../scripts/hreshhao.conf)。普通 HTTP 请求仍跳转至 HTTPS 的 www 主站，公开目录的 `index.html` 请求直接跳转到最终目录地址。
 
 配置完成后：
 
@@ -284,7 +247,7 @@ sudo nginx -T | sed -n '/server_name hreshhao.com/,/^[[:space:]]*}/p'
 
 ### 产品链接打开后显示首页
 
-检查对应的 `dist/products/<slug>/index.html` 是否存在，以及 Nginx 是否先匹配静态目录。用产品页的标题或 H1 验收响应内容，首页回退也可能返回 HTTP 200。
+检查对应的 `dist/products/<slug>/index.html` 是否存在，以及 Nginx 是否先匹配静态目录。核对目标页的 canonical 和 H1，避免首页回退掩盖错误。
 
 ### 修改后浏览器仍显示旧页面
 

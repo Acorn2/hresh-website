@@ -15,10 +15,19 @@ import { getProductHref, productPages } from './src/seo/productPages.js';
 function staticDirectoryIndex() {
   const directories = new Set([...Object.keys(sitePages).filter(path => path !== '/' && path.endsWith('/')), ...productPages.map(page => page.path)]);
   function serveDirectoryIndex(server) {
-    server.middlewares.use((request, _response, next) => {
+    server.middlewares.use((request, response, next) => {
       const url = request.url;
       if (!url) return next();
       const pathname = url.split('?', 1)[0];
+      // Only redirect explicit requests. The directory rewrite below must stay internal.
+      if ((request.method === 'GET' || request.method === 'HEAD') && pathname.endsWith('/index.html')) {
+        const target = pathname.slice(0, -'index.html'.length);
+        if (target === '/' || directories.has(target)) {
+          response.writeHead(301, { Location: target + url.slice(pathname.length) });
+          response.end();
+          return;
+        }
+      }
       const directory = pathname.endsWith('/') ? pathname : `${pathname}/`;
       if (directories.has(directory)) {
         request.url = `${directory}index.html${url.slice(pathname.length)}`;
