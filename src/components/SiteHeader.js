@@ -1,13 +1,13 @@
 import { createElement as h } from 'react';
 
-export default function SiteHeader({ section }) {
+export default function SiteHeader({ section, share = true, sharePortrait }) {
   const nav = [
     ['/', '首页', section === 'home'],
     ['/products/', '作品集', section === 'directory' || section === 'product'],
     ['/diary/', '生活随记', section === 'diary'],
     ['/album/', '相册', section === 'album' || section === 'erqi'],
     ['/blog/', '开发手记', section === 'blog' || section === 'manuscripts' || section === 'making-of'],
-    ['/examples/', '建站示例', section === 'examples'],
+    ['/examples/', '个人网站示例', section === 'examples'],
   ];
   return h('header', { className: 'site-masthead' }, h('div', { className: 'masthead-inner' },
     h('script', { src: '/erqi-top.js', defer: true }),
@@ -22,11 +22,16 @@ export default function SiteHeader({ section }) {
         'aria-label': '查看本站 GitHub 开源仓库', title: '查看本站开源源码',
       },
         'GitHub', h('span', { 'aria-hidden': true }, '↗')),
-      section === 'home' && h('button', {
-        type: 'button', className: 'night-entry', hidden: true, 'aria-label': '夜间彩蛋',
-        'aria-haspopup': 'dialog', 'aria-controls': 'night-exhibit',
+      share && h('button', {
+        type: 'button', className: 'share-entry', hidden: true,
+        title: '分享这一页', 'aria-label': '分享这一页',
+        'aria-haspopup': 'dialog', 'aria-controls': 'share-page',
+        'data-portrait': sharePortrait && `/share/${sharePortrait}-portrait.jpg`,
       },
-        h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true },
-          h('path', { d: 'M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2M18 1l1.2 3.8L23 6l-3.8 1.2L18 11l-1.2-3.8L13 6l3.8-1.2Z' })),
-        h('span', null, '夜间彩蛋')))));
+        h('svg', {
+          viewBox: '0 0 24 24', width: 22, height: 22, 'aria-hidden': true,
+          fill: 'none', stroke: 'currentColor', strokeWidth: 1.9,
+          strokeLinecap: 'round', strokeLinejoin: 'round',
+        }, h('path', { d: 'M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3' }))),
+      share && h('script', { src: '/share.js', defer: true }))));
 }

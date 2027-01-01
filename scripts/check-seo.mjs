@@ -56,6 +56,7 @@ const descriptions = new Set();
 const recommended = new Set();
 const assets = new Set();
 const fragments = [];
+const mainNav = ['/', '/products/', '/diary/', '/album/', '/blog/', '/examples/'];
 for (const path of paths) {
   const html = read(path.endsWith('/') ? path + 'index.html' : path);
   const nodes = [...elements(parse(html, { scriptingEnabled: false }))];
@@ -73,6 +74,20 @@ for (const path of paths) {
   check(!/noindex/i.test(content('robots')), path + ' marked noindex');
   sameItems(tags('link').filter(n => attr(n, 'rel') === 'canonical').map(n => attr(n, 'href')), [url], path + ' canonical');
   check(content('og:url') === url && content('og:image'), path + ' sharing metadata');
+  const isStandalone = path === '/manuscripts/demo.html' || exampleDemos.some(demo => demo.path === path);
+  if (!isStandalone) {
+    const header = tags('header').find(node => hasClass(node, 'site-masthead'));
+    const items = header ? [...elements(header)] : [];
+    const nav = items.find(node => node.tagName === 'nav');
+    const links = nav ? [...elements(nav)].filter(node => node.tagName === 'a') : [];
+    check(links.map(node => attr(node, 'href')).join(' ') === mainNav.join(' '), path + ' main navigation order');
+    const section = path === '/erqi/' ? '/album/'
+      : ['/manuscripts/', '/making-of/'].includes(path) ? '/blog/'
+      : mainNav.find(href => href !== '/' && path.startsWith(href)) ?? '/';
+    sameItems(links.filter(node => attr(node, 'aria-current')).map(node => attr(node, 'href')), [section], path + ' current navigation item');
+    check(items.filter(node => node.tagName === 'button' && hasClass(node, 'share-entry')).length === 1
+      && tags('script').filter(node => attr(node, 'src') === '/share.js').length === 1, path + ' shared header controls');
+  }
   const graph = tags('script').filter(n => attr(n, 'type') === 'application/ld+json').flatMap(n => {
     const json = JSON.parse(text(n));
     return json['@graph'] || [json];
@@ -98,6 +113,7 @@ for (const path of paths) {
     if (n.tagName === 'a' || n.tagName === 'link') inspect(attr(n, 'href'), n.tagName === 'a');
     inspect(attr(n, 'src'));
     inspect(attr(n, 'poster'));
+    if (hasClass(n, 'share-entry')) inspect(attr(n, 'data-portrait'));
     for (const item of attr(n, 'srcset')?.split(',') || []) inspect(item.trim().split(/\s+/)[0]);
   }
   for (const obj of graph) {

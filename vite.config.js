@@ -145,7 +145,7 @@ export default defineConfig({
           const section = making ? 'making-of' : album || erqi ? 'album' : 'home';
           const key = erqi ? 'erqi' : section;
           const metadata = key === 'home' ? '' : journalHead(key, making ? undefined : journalPhotos(key));
-          html = html.replace('<!-- site masthead -->', () => renderToStaticMarkup(createElement(SiteHeader, { section })))
+          html = html.replace('<!-- site masthead -->', () => renderToStaticMarkup(createElement(SiteHeader, { section, sharePortrait: key })))
             .replace('<!-- share head -->', () => shareHead(key) + metadata)
             .replace('<!-- party invitation -->', () => invitation)
             .replace('<!-- photo viewer -->', () => viewer)

@@ -1,8 +1,6 @@
 const dataNode = document.getElementById('examples-data');
-const frame = document.getElementById('demo-frame');
+let frame = document.getElementById('demo-frame');
 const canvas = document.getElementById('stage-canvas');
-const personaTitle = document.getElementById('stage-persona');
-const styleLabel = document.getElementById('stage-style');
 const openFull = document.getElementById('open-full-demo');
 const prepHeading = document.getElementById('prep-heading');
 const prepTagline = document.getElementById('prep-tagline');
@@ -14,6 +12,12 @@ if (dataNode && frame && tabs.length) {
   const demos = JSON.parse(dataNode.textContent);
   const bySlug = new Map(demos.map((item) => [item.slug, item]));
 
+  tabs[0].parentElement.setAttribute('role', 'tablist');
+  for (const tab of tabs) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', canvas.id);
+  }
+
   function selectDemo(slug, updateHash = true) {
     const demo = bySlug.get(slug) || demos[0];
     for (const tab of tabs) {
@@ -21,15 +25,22 @@ if (dataNode && frame && tabs.length) {
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
     }
+    if (updateHash && location.hash !== `#${demo.slug}`) {
+      history.pushState(null, '', `#${demo.slug}`);
+    }
+
     const embedSrc = `${demo.path}?embed=1`;
     if (frame.getAttribute('src') !== embedSrc) {
-      frame.setAttribute('src', embedSrc);
+      // A new browsing context keeps iframe navigation out of the gallery's Back stack.
+      const nextFrame = frame.cloneNode(false);
+      nextFrame.setAttribute('src', embedSrc);
+      frame.replaceWith(nextFrame);
+      frame = nextFrame;
     }
     frame.setAttribute('title', `${demo.title}预览`);
-    personaTitle.textContent = demo.persona;
-    styleLabel.textContent = demo.styleLabel;
+    canvas.setAttribute('aria-labelledby', demo.slug);
     openFull.setAttribute('href', demo.path);
-    openFull.textContent = `全屏逛${demo.role}示例 ↗`;
+    openFull.setAttribute('aria-label', `全屏浏览${demo.role}示例`);
     prepHeading.textContent = `${demo.role}建站，只需准备这 3 样`;
     prepTagline.textContent = demo.tagline;
     prepList.replaceChildren(...demo.prepItems.map((text) => {
@@ -37,9 +48,6 @@ if (dataNode && frame && tabs.length) {
       li.textContent = text;
       return li;
     }));
-    if (updateHash && location.hash !== `#${demo.slug}`) {
-      history.replaceState(null, '', `#${demo.slug}`);
-    }
   }
 
   for (const tab of tabs) {
@@ -69,10 +77,7 @@ if (dataNode && frame && tabs.length) {
     });
   }
 
-  const initial = location.hash.slice(1);
-  if (bySlug.has(initial)) selectDemo(initial, false);
-  window.addEventListener('hashchange', () => {
-    const hash = location.hash.slice(1);
-    if (bySlug.has(hash)) selectDemo(hash, false);
-  });
+  const syncFromHash = () => selectDemo(location.hash.slice(1), false);
+  syncFromHash();
+  window.addEventListener('hashchange', syncFromHash);
 }

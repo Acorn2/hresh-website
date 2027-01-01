@@ -24,10 +24,10 @@
 
 - **随手翻一页**，试试首页的扭蛋机，看看会抽到一张老照片、一篇旧文章，还是一个小工具。去[客厅](https://www.hreshhao.com/#works)还能试试阅读伪装、放烟花、抽通辽宇宙线索。
 - **想读点近况**，可以翻翻[生活随记](https://www.hreshhao.com/diary/)和[开发手记](https://www.hreshhao.com/blog/)。前者写日常见闻，后者记录做产品的过程和工具用法。[关于我](https://www.hreshhao.com/#about)里有最近在忙的事和公开账号。
-- **点开[夜间彩蛋](https://www.hreshhao.com/#night-exhibit)**，左右滑动或按方向键，在燕尾蝶、星轨地球、光之链环和星空柯基之间切换。触摸夜空可以吹散星砂，按 Esc 或点「开灯回手账」回到原来的位置。
+- **在首页页脚点开[夜间彩蛋](https://www.hreshhao.com/#night-exhibit)**，左右滑动或按方向键，在燕尾蝶、星轨地球、光之链环和星空柯基之间切换。触摸夜空可以吹散星砂，按 Esc 或点「开灯回手账」回到原来的位置。
 - **想给自己留一页**，在[首页底部](https://www.hreshhao.com/#first-page)点「写下我的第一页」，或在二七手账里点「做张陪伴卡」。选好日期、写几句话，可以再加一张照片，预览后保存为 1080 × 1350 的 PNG。制卡在浏览器内完成，默认不附网站署名。
 
-如果你也在做个人网站，可以看看[建站示例](https://www.hreshhao.com/examples/)。设计师、摄影师、养宠人和自由职业者各有一份虚构样例，可以切换预览，也可以全屏打开。
+如果你也在做个人网站，可以看看[个人网站示例](https://www.hreshhao.com/examples/)。设计师、摄影师、养宠人和自由职业者各有一份虚构样例，可以切换预览，也可以全屏打开。
 
 ## 在本地运行
 
@@ -67,8 +67,10 @@ npm run preview
 | 夜间彩蛋 | [展厅控制](src/homeMotion.js)、[粒子造型](src/lib/particleForms.js)和[渲染](src/lib/particleStage.js)。替换展品时一起核对首页展签、详情链接和静帧 |
 | 生活相册与二七手账 | [相册](album/index.html)、[成长手账](erqi/index.html)、[照片与故事](src/seo/album.js)和[大图浏览](src/photoViewer.js) |
 | 纪念卡 | [表单](src/seo/journalEditor.js)、[编辑与导出](src/journalEditor.js)、[卡片绘制](src/journalCard.js)和 [HEIC 解码](src/heif.worker.js) |
-| 建站手记与示例 | [建站手记](making-of/index.html)、[示例数据](src/seo/examples.js)、[页面模板](src/seo/examplePages.js)、[预览切换](public/examples-gallery.js)与[示例样式](public/examples/demos.css) |
+| 建站手记与示例 | [建站手记](making-of/index.html)、[示例数据](src/seo/examples.js)、[页面模板](src/seo/examplePages.js)、[预览切换](public/examples-gallery.js)、[展厅样式](public/seo/examples.css)与[示例样式](public/examples/demos.css) |
 | 产品拆解与互动演示 | [拆解数据](src/seo/manuscripts.js)和[目录模板](src/seo/manuscriptIndex.js)。[互动演示页](public/manuscripts/demo.html)为手写页面 |
+
+[建站示例配图](public/examples/images/)以 WebP 保存在本地。替换照片时，在[页面模板](src/seo/examplePages.js)的 `photos` 中同步摄影者和 Unsplash 原图链接，并检查桌面和手机上的取景。
 
 生成脚本会写入 `public/products/`、`public/blog/`、`public/diary/`、`public/examples/` 下的页面及 `public/manuscripts/index.html`。新增非产品页面时核对[站点清单](src/seo/site.js)。[搜索文件脚本](scripts/search-files.mjs)生成 `public/sitemap.xml` 和 `public/llms.txt`，无需手改。改名或下架后要检查旧静态页是否仍然存在。
 

@@ -1,9 +1,6 @@
 import { sitePages, siteUrl } from './site.js';
 import { escapeHtml } from './portfolioDirectory.js';
 
-export const shareControls = `<link rel="stylesheet" href="/share.css">
-    <script defer src="/share.js"></script>`;
-
 const pages = {
   home: ['每个人的一生，都值得拥有一个网站｜Hresh赫什', '我是赫什，在武汉写程序、做饭、遛二七。来看看我做的小工具，翻翻我的生活手账。', '赫什和柯基二七的人生小屋'],
   'making-of': ['我怎么用 AI 把生活手账做成个人网站｜Hresh赫什', '一张没有二七的照片，为什么进了二七的成长手账？从那桌周年饭聊起。', '二七请客那天的餐桌和建站手记'],
@@ -31,8 +28,7 @@ export function shareHead(key) {
     <meta name="twitter:title" content="${title}">
     <meta name="twitter:description" content="${description}">
     <meta name="twitter:image" content="${image}">
-    <meta name="twitter:image:alt" content="${alt}">
-    ${shareControls}`;
+    <meta name="twitter:image:alt" content="${alt}">`;
 }
 
 export function journalHead(key, photos) {

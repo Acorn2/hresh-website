@@ -1,26 +1,23 @@
 (() => {
-  const tools = document.querySelector('.masthead-tools');
+  const open = document.querySelector('.masthead-tools .share-entry');
   const dialog = document.createElement('dialog');
-  if (!tools || !dialog.showModal) return;
-  const canonical = document.querySelector('link[rel=canonical]').href;
+  const canonical = document.querySelector('link[rel=canonical]')?.href;
+  const cover = document.querySelector('meta[property="og:image"]')?.content;
+  if (!open || !dialog.showModal || !canonical || !cover) return;
+
   let url = canonical;
-  const title = document.querySelector('meta[property="og:title"]').content;
+  const title = document.querySelector('meta[property="og:title"]')?.content || document.title;
   const key = new URL(url).pathname.split('/').filter(Boolean).pop() || 'home';
-  const wide = new URL(document.querySelector('meta[property="og:image"]').content).pathname;
-  const open = document.createElement('button');
-  open.className = 'share-entry';
-  open.type = 'button';
-  open.title = '分享这一页';
-  open.setAttribute('aria-label', open.title);
-  open.setAttribute('aria-haspopup', 'dialog');
-  open.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>`;
-  tools.insertBefore(open, tools.querySelector('.night-entry'));
+  const coverUrl = new URL(cover, canonical);
+  const wide = coverUrl.origin === new URL(canonical).origin
+    ? coverUrl.pathname + coverUrl.search : coverUrl.href;
+  const portraitSrc = open.dataset.portrait;
+
   dialog.id = 'share-page';
   dialog.setAttribute('aria-labelledby', 'share-heading');
   dialog.innerHTML = `<form method="dialog"><h2 id="share-heading">分享这一页</h2>
       <button autofocus aria-label="关闭分享">×</button></form>
-    <div role="group" aria-label="封面尺寸">
+    <div role="group" aria-label="封面尺寸"${portraitSrc ? '' : ' hidden'}>
       <button type="button" aria-pressed="true">竖版海报</button>
       <button type="button" aria-pressed="false">横版封面</button>
     </div>
@@ -41,15 +38,16 @@
   const status = dialog.querySelector('[role=status]');
   fallback.value = url;
   function ready() {
-    download.hidden = false;
-    status.textContent = '也可以长按图片保存，或复制本页链接。';
+    img.hidden = false;
+    download.hidden = new URL(download.href).origin !== location.origin;
+    status.textContent = download.hidden ? '可以长按图片保存，或复制本页链接。' : '也可以长按图片保存，或复制本页链接。';
   }
   function display(vertical) {
     fallback.hidden = true;
     portrait.setAttribute('aria-pressed', String(vertical));
     landscape.setAttribute('aria-pressed', String(!vertical));
-    img.alt = title + (vertical ? '竖版海报' : '横版封面');
-    const src = vertical ? '/share/' + key + '-portrait.jpg' : wide;
+    img.alt = title + (vertical ? '竖版海报' : '分享封面');
+    const src = vertical ? portraitSrc : wide;
     const ext = src.match(/\.[a-z0-9]+$/i)?.[0] || '.jpg';
     download.href = src;
     download.download = key + (vertical ? '-portrait' : '') + ext;
@@ -63,7 +61,10 @@
     if (img.complete && img.naturalWidth > 0) ready();
   }
   img.onload = ready;
-  img.onerror = () => { status.textContent = '图片加载失败，可以先复制链接。'; };
+  img.onerror = () => {
+    img.hidden = true;
+    status.textContent = '图片加载失败，可以先复制链接。';
+  };
   download.onclick = () => { status.textContent = '已请求下载。如未保存，请长按图片。'; };
   let pressedBackdrop = false;
   open.onclick = () => {
@@ -71,7 +72,7 @@
     url = key === 'products' && target?.matches('.work-card, .directory-group')
       ? canonical + location.hash : canonical;
     fallback.value = url;
-    display(true);
+    display(Boolean(portraitSrc));
     dialog.showModal();
   };
   dialog.addEventListener('close', () => open.focus({ preventScroll: true }));
@@ -100,4 +101,5 @@
       if (error.name !== 'AbortError') status.textContent = '分享未完成，请复制链接。';
     }
   };
+  open.hidden = false;
 })();

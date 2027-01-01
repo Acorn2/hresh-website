@@ -195,7 +195,7 @@ export function renderDiary(entry = null, options = {}) {
     <link rel="stylesheet" href="/seo/diary.css">
   </head>
   <body>
-    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'diary' }))}
+    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'diary', share: !isPrivate }))}
     <main>
       <nav class="crumbs" aria-label="面包屑">${crumbs.map((href, i) => i === crumbs.length - 1
         ? `<span aria-current="page">${esc(title)}</span>`

@@ -615,6 +615,15 @@
 }
 
 /* Secret gallery — the dialog owns the entire night sky. */
+.night-entry {
+  min-height: 44px; border-radius: var(--radius-pill); padding: 0 .85rem;
+  background: var(--sun); color: var(--ink); border: 1.5px solid; box-shadow: 1px 2px currentColor;
+  font-size: .9rem; font-weight: 650;
+}
+.night-entry:not([hidden]) { display: inline-flex; align-items: center; gap: .5rem; }
+.night-entry svg { width: 20px; height: 20px; fill: currentColor; }
+.night-entry:hover { background: #ffe887; }
+.night-entry:active { transform: translateY(2px); box-shadow: none; }
 html:has(#night-exhibit[open]) { overflow: hidden; overscroll-behavior: none; }
 #night-exhibit {
   --tone: #96deff; --aura: #143b78; --glass: #10244399;

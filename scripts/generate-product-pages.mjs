@@ -4,7 +4,7 @@ import { diaryEntries, diaryPath } from '../src/seo/diary.js';
 import { renderDiary } from '../src/seo/diaryPages.js';
 import { exampleDemos } from '../src/seo/examples.js';
 import { renderExampleDemo, renderExamplesIndex } from '../src/seo/examplePages.js';
-import { shareControls, shareHead } from '../src/seo/share.js';
+import { shareHead } from '../src/seo/share.js';
 import { manuscriptHref } from '../src/seo/manuscripts.js';
 import { renderManuscriptIndex } from '../src/seo/manuscriptIndex.js';
 import { renderShowcase } from '../src/seo/productShowcase.js';
@@ -118,7 +118,7 @@ function renderProductsIndexPage() {
     <link rel="stylesheet" href="/seo/product-page.css" />
   </head>
   <body>
-    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'directory' }))}
+    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'directory', sharePortrait: 'products' }))}
     <main>
       <header class="directory-header">
         <h1>作品集</h1>
@@ -159,6 +159,7 @@ function renderProductPage(page, product) {
     : `<p class="eyebrow">${escapeHtml(product.category)}</p>
           <h1>${name}</h1>`;
   const coverKey = featuredCovers.get(page.path);
+  const sharePortrait = coverKey ? page.path.split('/').at(-2) : undefined;
   const coverTransition = coverKey ? `
     <link rel="stylesheet" href="/cover-transition.css">
     <script async src="/cover-transition.js" blocking="render"></script>
@@ -257,8 +258,7 @@ function renderProductPage(page, product) {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
-    <meta name="twitter:image" content="${image}" />${coverKey ? `
-    ${shareControls}` : ''}
+    <meta name="twitter:image" content="${image}" />
     <script type="application/ld+json">${escapeJson(structuredData)}</script>
     <script type="module" src="/catalogue-preview.js"></script>
     <title>${escapeHtml(page.title)}</title>
@@ -268,7 +268,7 @@ function renderProductPage(page, product) {
     <link rel="stylesheet" href="/seo/product-page.css" />${showcase ? '\n    <link rel="stylesheet" href="/product-showcase.css"><script type="module" src="/works/showcase/player.js"></script>' : ''}${coverTransition}
   </head>
   <body>
-    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'product' }))}
+    ${renderToStaticMarkup(createElement(SiteHeader, { section: 'product', sharePortrait }))}
     <main>
       <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/products/">作品集</a><span>/</span><span aria-current="page">${escapeHtml(product.name)}</span></nav>
       <section class="hero">

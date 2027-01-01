@@ -83,7 +83,7 @@ export function renderManuscriptIndex() {
   <link rel="stylesheet" href="/site-shell.css"><link rel="stylesheet" href="/seo/product-page.css">
   <link rel="stylesheet" href="/manuscripts/index.css">
 </head><body>
-  ${renderToStaticMarkup(createElement(SiteHeader,{section:'manuscripts'}))}
+  ${renderToStaticMarkup(createElement(SiteHeader, { section: 'manuscripts', sharePortrait: 'manuscripts' }))}
   <main class="brief-index"><header><h1>产品拆解</h1><a href="/making-of/">翻开建站手记 →</a><a href="/blog/">教程与开发手记 →</a><a href="/products/">直接看作品集 →</a></header>${groups}</main>
   <footer class="site-footer"><span>© Hresh赫什 · 赫什的人生小屋</span><div><a href="/">返回首页</a> · <a href="/#about">关于赫什</a> · <a href="/#contact">联系我</a> · <a href="/products/">作品集</a></div></footer>
   <script src="/manuscripts/index-navigation.js"></script>
