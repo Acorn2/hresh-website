@@ -164,7 +164,7 @@ const scenes = ['explore', 'tools', 'creation'].map(id => {
     const index = dailyPicks.indexOf(coverId(product));
     return index < 0 ? dailyPicks.length : index;
   };
-  return { ...group, label: '生活与日常', products: [...group.products].sort((a, b) => rank(a) - rank(b)) };
+  return { ...group, products: [...group.products].sort((a, b) => rank(a) - rank(b)) };
 });
 
 function previewGrid({ id, products }) {

@@ -39,7 +39,7 @@ main { width: var(--shell-width); margin: 0 auto 3rem; }
 }
 .snapshot:nth-child(3n + 2) a::before { rotate: 4deg; background-color: #ffafa2da; }
 .snapshot:nth-child(3n) a::before { background-color: #9fd3f7df; }
-.snapshot img { width: 100%; display: block; aspect-ratio: 6/5; object-fit: cover; }
+.snapshot img { width: 100%; height: auto; display: block; aspect-ratio: 6/5; object-fit: cover; }
 .snapshot .caption { display: block; font-size: 1.16rem; font-weight: 650; padding: .8rem .2rem 0; }
 .snapshot .caption::after { content: '⤢'; float: right; color: var(--link); }
 .snapshot a[data-date]:is(:hover,:focus-visible) { rotate: 0deg; box-shadow: var(--shadow); }

@@ -1,5 +1,9 @@
 import { posts } from '../src/seo/blog.js';
 import { renderBlog } from '../src/seo/blogPages.js';
+import { diaryEntries, diaryPath } from '../src/seo/diary.js';
+import { renderDiary } from '../src/seo/diaryPages.js';
+import { exampleDemos } from '../src/seo/examples.js';
+import { renderExampleDemo, renderExamplesIndex } from '../src/seo/examplePages.js';
 import { shareControls, shareHead } from '../src/seo/share.js';
 import { manuscriptHref } from '../src/seo/manuscripts.js';
 import { renderManuscriptIndex } from '../src/seo/manuscriptIndex.js';
@@ -312,6 +316,16 @@ await Promise.all([
     await mkdir(directory, { recursive: true });
     await writeFile(resolve(directory, 'index.html'), renderBlog(post));
   }),
+  ...[null, ...diaryEntries].map(async entry => {
+    const directory = resolve('public', (entry ? diaryPath(entry) : '/diary/').slice(1));
+    await mkdir(directory, { recursive: true });
+    await writeFile(resolve(directory, 'index.html'), renderDiary(entry));
+  }),
+  ...[null, ...exampleDemos].map(async demo => {
+    const directory = resolve('public', (demo ? demo.path : '/examples/').slice(1));
+    await mkdir(directory, { recursive: true });
+    await writeFile(resolve(directory, 'index.html'), demo ? renderExampleDemo(demo) : renderExamplesIndex());
+  }),
   ...items.map(async ({ page, product }) => {
     const directory = resolve(process.cwd(), 'public', page.path.replace(/^\//, ''));
     await mkdir(directory, { recursive: true });
@@ -319,4 +333,4 @@ await Promise.all([
   }),
 ]);
 
-console.log(`Generated directory, ${items.length} product pages, blog index and ${posts.length} posts.`);
+console.log(`Generated directory, ${items.length} product pages, blog index, ${posts.length} posts, diary index, ${diaryEntries.length} diary entries and ${exampleDemos.length} persona examples.`);

@@ -4,6 +4,8 @@ import { parse } from 'parse5';
 import { portfolioProducts } from '../src/components/homeData.js';
 import { productPages } from '../src/seo/productPages.js';
 import { posts } from '../src/seo/blog.js';
+import { diaryEntries, diaryPath } from '../src/seo/diary.js';
+import { exampleDemos } from '../src/seo/examples.js';
 import { sitePages, siteUrl } from '../src/seo/site.js';
 
 const read = path => readFileSync('dist' + path, 'utf8');
@@ -29,6 +31,10 @@ sameItems(readdirSync('dist/products', { recursive: true }).filter(f => f.endsWi
   ['index.html', ...productPages.map(p => p.path.slice('/products/'.length) + 'index.html')], 'Unexpected or missing product HTML');
 sameItems(readdirSync('dist/blog', { recursive: true }).filter(f => f.endsWith('.html')),
   ['index.html', ...posts.map(post => post.path.slice('/blog/'.length) + 'index.html')], 'Unexpected or missing blog HTML');
+sameItems(readdirSync('dist/diary', { recursive: true }).filter(f => f.endsWith('.html')),
+  ['index.html', ...diaryEntries.map(entry => entry.slug + '/index.html')], 'Unexpected or missing diary HTML');
+sameItems(readdirSync('dist/examples', { recursive: true }).filter(f => f.endsWith('.html')),
+  ['index.html', ...exampleDemos.map(demo => demo.slug + '/index.html')], 'Unexpected or missing examples HTML');
 sameItems([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), paths.map(absolute), 'Sitemap');
 check(read('/robots.txt').includes('Sitemap: ' + absolute('/sitemap.xml')), 'robots.txt sitemap');
 const llms = read('/llms.txt');
@@ -115,6 +121,22 @@ for (const path of paths) {
       list[i].url === absolute(attr(a, 'href')) && list[i].position === i + 1 &&
       list[i].name === sitePages[attr(a, 'href')] && text(a).includes(list[i].name)), 'Blog list schema');
   }
+  if (path === '/diary/') {
+    const list = graph.find(o => o['@type'] === 'CollectionPage')?.mainEntity?.itemListElement ?? [];
+    const cards = tags('a').filter(a => hasClass(a, 'diary-card'));
+    sameItems(cards.map(a => attr(a, 'href')), diaryEntries.map(diaryPath), 'Diary index');
+    check(list.length === cards.length && cards.every((a, i) =>
+      list[i].url === absolute(attr(a, 'href')) && list[i].position === i + 1 &&
+      list[i].name === sitePages[attr(a, 'href')] && text(a).includes(list[i].name)), 'Diary list schema');
+  }
+  const diaryEntry = diaryEntries.find(entry => diaryPath(entry) === path);
+  if (diaryEntry) {
+    const article = graph.find(o => o['@type'] === 'BlogPosting');
+    check(article?.headline === diaryEntry.title && text(tags('h1')[0]) === diaryEntry.title &&
+      article.mainEntityOfPage === url && article.description === desc && article.datePublished === diaryEntry.date,
+      path + ' stale diary schema');
+    check(links.has('/diary/'), path + ' missing diary index link');
+  }
   const post = posts.find(p => p.path === path);
   if (post) {
     const article = graph.find(o => o['@type'] === 'BlogPosting');
@@ -164,6 +186,8 @@ for (const [from, to, id] of fragments) {
   check(pages.get(to).ids.has(id), `${from} broken anchor ${to}#${id}`);
 }
 check(pages.get('/').links.has('/blog/'), 'Missing homepage link to blog');
+check(pages.get('/').links.has('/diary/'), 'Missing homepage link to diary');
+check(pages.get('/').links.has('/examples/'), 'Missing homepage link to examples');
 for (const post of posts) {
   check(pages.get(post.product)?.links.has(post.path), post.product + ' missing tutorial link ' + post.path);
 }

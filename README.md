@@ -1,55 +1,123 @@
-# Hresh赫什个人网站
+# 赫什的人生小屋
 
-赫什的人生小屋。首页默认打开暖昼手账，可以点开柯基二七的成长手账、随机翻阅人生碎片、体验三张互动卡，或按生活场景浏览作品。点击「夜间彩蛋」或打开 `/#night-exhibit` 进入秘密星河，看燕尾蝶、星轨地球、光之链环与星空柯基。点击夜空吹散星砂，横滑、左右方向键或底部按钮切换展品。前三件可进入详情。按 Esc 或开灯回到手账。沿着年轮可翻到 22 件作品、两组写作书签、生活相册和个人明信片。点击首页的「我也想记录」或二七手账里的「做张陪伴卡」，可以选择日常一刻、宠物陪伴或人生节点，预览后保存 1080 × 1350 的 PNG。照片和文字仅在当前页面处理，站点署名默认关闭。
+[![Hresh赫什和柯基二七的手账封面，点击进入个人网站](public/share/home.jpg)](https://www.hreshhao.com/)
 
-## Development
+嗨，我是赫什。这是我独立开发的个人网站。我住在武汉，写技术博客，也用 AI 做些自己用得上的小工具。下班后做饭、遛二七，偶尔骑车去东湖。
+
+在我家柯基[二七的成长手账](https://www.hreshhao.com/erqi/)里，有一张照片连狗都没拍到，只有一桌菜。整理照片时，我以为那天是给它过生日，翻出[当年的请柬](https://www.hreshhao.com/erqi/#invite)才想起来，那天是它到家一周年。二七请客，我掌勺。
+
+这张照片也收进了[厨房相册](https://www.hreshhao.com/album/)。过几年再翻，我想记得那天做了什么菜，也想记得为什么请大家来吃这顿饭。这就是我给自己做这个网站的原因。
+
+**[翻看我的年轮](https://www.hreshhao.com/#timeline) · [看看我的作品](https://www.hreshhao.com/#selected) · [读建站手记](https://www.hreshhao.com/making-of/)**
+
+## 逛逛小屋
+
+从「翻看我的年轮」出发，可以跟着二七散步，点路牌读一段经历，也可以切到月份点阵按类别翻阅。想先看我做了什么，点「看看我的作品」就能找到这三件代表作。
+
+| 作品 | 可以试试 |
+| --- | --- |
+| [通辽宇宙知识库](https://www.hreshhao.com/products/tongliao-universe/) | 输入还记得的一句梗，找回那期视频。 |
+| [收链 / LinkBox](https://www.hreshhao.com/products/linkbox/) | 在 iPhone 浏览器里分享网页给收链，先保存，回头再整理。 |
+| [儿童 3D 自然博物馆](https://www.hreshhao.com/products/nature-museum/) | 和孩子一起转动蝴蝶标本，换个角度看翅膀。 |
+
+想找其他工具，可以去[作品集](https://www.hreshhao.com/products/)按用途挑选，或打开[产品拆解](https://www.hreshhao.com/manuscripts/)跟着示例操作。
+
+- **随手翻一页**，试试首页的扭蛋机，看看会抽到一张老照片、一篇旧文章，还是一个小工具。去[客厅](https://www.hreshhao.com/#works)还能试试阅读伪装、放烟花、抽通辽宇宙线索。
+- **想读点近况**，可以翻翻[生活随记](https://www.hreshhao.com/diary/)和[开发手记](https://www.hreshhao.com/blog/)。前者写日常见闻，后者记录做产品的过程和工具用法。[关于我](https://www.hreshhao.com/#about)里有最近在忙的事和公开账号。
+- **点开[夜间彩蛋](https://www.hreshhao.com/#night-exhibit)**，左右滑动或按方向键，在燕尾蝶、星轨地球、光之链环和星空柯基之间切换。触摸夜空可以吹散星砂，按 Esc 或点「开灯回手账」回到原来的位置。
+- **想给自己留一页**，在[首页底部](https://www.hreshhao.com/#first-page)点「写下我的第一页」，或在二七手账里点「做张陪伴卡」。选好日期、写几句话，可以再加一张照片，预览后保存为 1080 × 1350 的 PNG。制卡在浏览器内完成，默认不附网站署名。
+
+如果你也在做个人网站，可以看看[建站示例](https://www.hreshhao.com/examples/)。设计师、摄影师、养宠人和自由职业者各有一份虚构样例，可以切换预览，也可以全屏打开。
+
+## 在本地运行
+
+建议使用 Node.js 22.12 或更高版本和 npm。在项目根目录按[锁文件](package-lock.json)安装依赖并启动开发站。
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-构建并在本机预览静态站点：
+开发站默认使用 `http://localhost:5171/`，实际地址以 Vite 的终端输出为准。浏览和构建公开页面无需配置七牛云。
+
+### 构建与检查
 
 ```bash
 npm run build
+npm run check:redirects
 npm run preview
 ```
 
-## Project Structure
+- `npm run build` 生成静态页面、构建 `dist/`，最后自动执行 `npm run check:seo`。单独运行后者只检查已有构建中的页面、结构化数据、内链、锚点和本地资源，不验证外站是否可用。
+- `npm run check:redirects` 默认临时启动本地预览，检查 `index.html` 到目录网址的 301 跳转、查询参数保留、规范网址和旧路径。
+- `npm run preview` 用于核对最近一次构建。部署时只需提供 `dist/` 中的静态文件，详见[阿里云部署说明](docs/deploy-alicloud.md)。
 
-- `index.html` 与 `public/studio.css` 维护首页，`vite.config.js` 在开发和构建时写入导航、作品总数和精选作品的结构化数据。
-- `src/timeline/` 维护首页「我的年轮」。拖动长卷、进度条或点站牌可以跟着二七散步，切到 108 个月点阵可按类别翻看同一组回忆。
-- 首页保留精选照片。`album/index.html` 展示厨房与聚餐照片，并链接到 `erqi/index.html` 的二七成长手账。手账按时间线串起二七的照片和到家一周年的请柬。三页共用 `src/photoViewer.js` 看大图，首页、二七手账和建站手记共用 `src/journalEditor.js` 在本机导出 PNG。
-- 首页「最近在忙什么」在 `index.html` 的 `#now`，有新近况时手动同步月份和内容。`making-of/index.html` 是建站手记，首页和手记共用 `src/seo/wechatContact.js` 的微信弹窗。
-- 首页「书桌与字迹」链接到 `/blog/`。原创文章在 `src/seo/blog.js` 维护，`product` 关联作品详情地址，正文里的 `data-screen` 填该作品 `screens` 的下标，从 0 起算。目录复用原建站手记地址。修改后运行 `npm run build`，由 `src/seo/blogPages.js` 配合生成脚本输出 `public/blog/`、作品页回链、站点地图和阅读索引。
-- 应用的免费入口需先核对发布情况。在作品介绍的 `note` 写明免费范围和付费条件，再在 `src/seo/productPages.js` 标记 `isAccessibleForFree: true`，构建时会生成对应的零价 Offer。没有核实的价格和评分留空。
-- 精选作品的开发手记写在 `src/seo/productPages.js` 的 `story`。修改后运行 `npm run build` 重新生成页面。
-- `src/seo/journalEditor.js` 提供纪念卡表单，`src/journalCard.js` 绘制卡片。到家当天算第 1 天。浏览器无法直接读取 HEIC 或 HEIF 时，`src/heif.worker.js` 按需加载本站的 libheif-js。更新依赖时同步核对 `public/libheif-license.txt` 和构建版解码。
-- `src/seo/share.js`、`public/share.js` 和 `public/share.css` 负责分享预览和页头入口。首页、二七、相册、建站手记、作品目录与产品拆解的 6 张横图与 9 张竖图（含 3 件精选作品竖图）存放在 `public/share/`，三件精选作品的横图沿用 `public/works/covers/`。在开发站打开 `/scripts/share-covers.html?page=erqi`，用 `home`、`erqi`、`album`、`making-of`、`products`、`manuscripts` 替换页名，加 `&portrait` 可查看竖版，竖版还支持精选作品的路径末段。按 1 倍像素密度将 main 元素导出为 JPEG，横图为 `<页名>.jpg`（1200 × 630），竖图为 `<页名>-portrait.jpg`（1080 × 1440）。
-- 增加照片时将去除拍摄元数据的网页大图和预览图保存为 `public/life/<id>.jpg`、`public/life/<id>-preview.jpg`，在 `src/seo/album.js` 的 `kitchen` 或 `portraits` 清单中登记。拍摄日期不明确时留空。手账的故事顺序由 `memories` 决定，可按照片 ID 引用两份清单中的照片。
-- `src/workshop.js` 处理人生碎片扭蛋机和三张客厅体验卡。`src/seo/lifeJournal.js` 维护文章书签和扭蛋选目。
-- `src/homeMotion.js` 管理首页模态展厅，控制切换和暂停。`src/lib/particleForms.js` 定义四种造型，`src/lib/particleStage.js` 负责 WebGL 渲染。无 WebGL 时使用 `public/works/showcase/particles-*.webp` 静帧或 `public/optimized/hresh-corgi-sit.png` 原图。
-- `public/works/covers/` 存放 16∶9 作品封面。每件作品的 `<名称>.jpg` 用于分享和图片回退，`<名称>-480.webp` 和 `<名称>-960.webp` 分别用于小图与大图。更新封面时同步检查 `homeData.js` 中的 `cover`、`pitch` 和 `visualCaption`，以及首页精选的 `srcset`。
-- `src/seo/productShowcase.js`、`public/product-showcase.css` 与 `public/works/showcase/` 提供通辽宇宙、收链、DevNook、自然博物馆、ReadCover 和组局记的详情页演示。点「播放演示」后加载对应素材，可以暂停、重播或切回封面。
-- `src/components/homeData.js` 维护每件作品的用途、使用条件、公开链接及微信小程序码。目录和详情共用 `src/seo/portfolioDirectory.js` 的入口与示例。小程序码直接使用项目提供的正式图片。
-- `public/works/screens/` 存放作品截图和示例。每条 `screens` 记录依次填写图片路径、说明、原图宽度和高度。设计稿与示例数据在图注中标明，更新素材时同步尺寸，避免加载时页面跳动。
-- `src/components/SiteHeader.js` 与 `public/site-shell.css`：站点导航与视觉基础。
-- `src/seo/manuscripts.js` 与 `public/manuscripts/`：产品拆解与互动演示。
-- `public/catalogue-preview.js` 处理宽屏点选、手机跨分类查找、链接定位、图片放大和小程序码保存。目录和详情页在桌面端将连续的竖图两张并排，横图单独展示。手机端每次展示一张。可通过左右滑动、翻页按钮或方向键切换。无脚本时完整展示各分类和全部截图，图片链接直接打开原图。
-- `desktop/index.html`：原桌面地址返回首页。
-- `src/seo/productPages.js` 维护详情页摘要、常见问题和下一步推荐。`related` 按使用场景填写站内路径和一句推荐理由，可以链接到生活手账。仅供展示的作品在 `homeData.js` 标注 `directoryOnly: true`。
-- `src/seo/site.js` 维护站点域名与非产品页面清单。`scripts/search-files.mjs` 根据页面清单和公开产品生成站点地图及 AI 阅读索引。没有可靠修改日期时省略 `lastmod`。
-- `npm run build` 完成后自动运行 `npm run check:seo`，也可以单独检查现有 `dist/` 的页面元数据、结构化数据、内链、锚点、图片、作品入口与推荐覆盖。此检查不请求外部网站。
-- `scripts/generate-product-pages.mjs`: 构建前生成静态产品页、作品目录和手稿目录。
-- `public/`: 当前首页、作品集、独立产品页和 Skills 使用的静态资源。
+## 改网站时从哪里开始
 
-## Updating The Homepage
+首页入口是根目录的 [index.html](index.html)。[Vite 配置](vite.config.js)在开发和构建时注入共享导航、手账内容和精选作品的结构化数据。共享导航由 React 渲染成静态 HTML，浏览器端交互由各页的 JavaScript 模块处理。
 
-产品信息集中维护在 `src/components/homeData.js`。更新首页精选时，在 `index.html` 同步检查作品链接、封面、短介绍以及手记入口。替换展品时要同步检查 `index.html` 中的展签、作品路径、粒子造型和静帧。公开链接仅在确认可访问后再补充，避免把未上线产品误导为公开服务。
+**修改生成页请从源文件入手。** `npm run dev` 和 `npm run build` 启动前都会运行[页面生成脚本](scripts/generate-product-pages.mjs)。开发服务已经启动时，修改生成页的数据或模板后，可执行 `node scripts/generate-product-pages.mjs` 并刷新页面。
 
-## 致谢与二次开发说明
+| 要修改的内容 | 编辑位置 |
+| --- | --- |
+| 首页问候、简介、代表作、近况和联系方式 | [index.html](index.html) 与 [public/studio.css](public/studio.css)。更新 `#now` 时一起改月份和内容 |
+| 全站导航、首页章节高亮、二七返回顶部 | [SiteHeader.js](src/components/SiteHeader.js)、[site-shell.css](public/site-shell.css)、[life.js](src/life.js)、[erqi-top.js](public/erqi-top.js) |
+| 年轮、散步路线与月份点阵 | [时间线数据](src/timeline/data.js)与[交互实现](src/timeline/)。新增年份时核对月份范围和首页无脚本时间线 |
+| 人生碎片、书桌书签与客厅玩具 | [lifeJournal.js](src/seo/lifeJournal.js) 与 [workshop.js](src/workshop.js) |
+| 夜间彩蛋 | [展厅控制](src/homeMotion.js)、[粒子造型](src/lib/particleForms.js)和[渲染](src/lib/particleStage.js)。替换展品时一起核对首页展签、详情链接和静帧 |
+| 生活相册与二七手账 | [相册](album/index.html)、[成长手账](erqi/index.html)、[照片与故事](src/seo/album.js)和[大图浏览](src/photoViewer.js) |
+| 纪念卡 | [表单](src/seo/journalEditor.js)、[编辑与导出](src/journalEditor.js)、[卡片绘制](src/journalCard.js)和 [HEIC 解码](src/heif.worker.js) |
+| 建站手记与示例 | [建站手记](making-of/index.html)、[示例数据](src/seo/examples.js)、[页面模板](src/seo/examplePages.js)、[预览切换](public/examples-gallery.js)与[示例样式](public/examples/demos.css) |
+| 产品拆解与互动演示 | [拆解数据](src/seo/manuscripts.js)和[目录模板](src/seo/manuscriptIndex.js)。[互动演示页](public/manuscripts/demo.html)为手写页面 |
 
-本网站的视觉设计语言、部分页面结构与交互思路参考了 [Esther Design System](https://github.com/esthersjw/esther-design-system)，并在此基础上结合 Hresh 赫什的品牌与产品内容进行了二次开发。网站中的 Hresh 品牌、头像、产品资料和新增业务代码不代表原作者制作、授权、合作或背书。
+生成脚本会写入 `public/products/`、`public/blog/`、`public/diary/`、`public/examples/` 下的页面及 `public/manuscripts/index.html`。新增非产品页面时核对[站点清单](src/seo/site.js)。[搜索文件脚本](scripts/search-files.mjs)生成 `public/sitemap.xml` 和 `public/llms.txt`，无需手改。改名或下架后要检查旧静态页是否仍然存在。
 
-上游项目采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 发布。对参考或改编上游内容的分发，应保留来源署名、许可证链接并说明修改；该许可证包含非商业限制。当前网站包含 App Store 产品和其他产品展示，若网站用于商业推广或产生商业收益，应先取得原作者对相关使用范围的明确许可。
+### 新增或更新作品
+
+1. 在[作品数据](src/components/homeData.js)填写用途、使用条件、公开入口、封面和截图。仅在目录展示的作品设为 `directoryOnly: true`，不生成独立详情页。
+2. 有独立页的作品在[详情页配置](src/seo/productPages.js)中按名称关联，填写摘要、真实问答、`relatedHeading` 和 `related`。开发故事写在 `story`。核实免费范围并写明付费条件后，再决定是否设为 `isAccessibleForFree: true`。
+3. 首页精选在 [index.html](index.html) 的 `#selected` 中维护。保留 `a.feature` 的标记和有效详情路径，核对封面 `srcset`、`data-cover` 与生成脚本的 `featuredCovers`。首页分类和完整目录共用[目录配置](src/seo/portfolioDirectory.js)。
+4. 构建后检查目录、详情页、相关文章和站点地图。用桌面和手机分别试一次切图、放大、返回和主要使用入口。没有 JavaScript 时也应能打开作品及公开链接。
+
+<details>
+<summary>封面、截图和分享图规格</summary>
+
+- [作品封面](public/works/covers/)使用 16∶9，保留 `<名称>.jpg`、`<名称>-480.webp` 和 `<名称>-960.webp`。同步检查 `cover`、`pitch` 和 `visualCaption`。
+- [作品截图](public/works/screens/)优先使用真实界面的 WebP。每项 `screens` 依次填路径、画面说明、实际像素宽度和高度。示例数据在图注中标明。桌面端连续竖图两张并排，横图单张，手机端一次一张。交互见 [catalogue-preview.js](public/catalogue-preview.js)。
+- 详情页演示由 [productShowcase.js](src/seo/productShowcase.js)配置，素材在 [public/works/showcase/](public/works/showcase/)。访客点击「播放演示」后加载。
+- 分享信息见 [share.js](src/seo/share.js)，前端入口见 [public/share.js](public/share.js)。开发站打开 `/scripts/share-covers.html?page=erqi` 预览，追加 `&portrait` 切换竖版。按 1 倍像素密度将 `main` 导出到 [public/share/](public/share/)，横图为 `<页名>.jpg`（1200 × 630），竖图为 `<页名>-portrait.jpg`（1080 × 1440）。精选作品的横图沿用作品封面。
+
+</details>
+
+### 写文章、随记与照片说明
+
+- **开发手记**写在 [blog.js](src/seo/blog.js)，由 [blogPages.js](src/seo/blogPages.js)生成。用 `product` 关联作品详情路径，正文中的 `data-screen` 填作品 `screens` 的下标，从 0 开始。
+- **公开随记**写在 [diary.js](src/seo/diary.js) 的 `diaryEntries` 中，按文件开头的字段说明填写。每篇有独立的 `/diary/<slug>/` 路径，可只写文字。列表和正文模板见 [diaryPages.js](src/seo/diaryPages.js)。
+- **相册与成长手账**使用 [public/life/](public/life/) 中已清除拍摄元数据的 `<id>.jpg` 和 `<id>-preview.jpg`。在 [album.js](src/seo/album.js) 的 `kitchen` 或 `portraits` 登记照片，在 `previewSizes` 填预览图实际宽高。日期不明就留空，`memories` 决定成长故事的顺序。
+
+<details>
+<summary>私密随记与图片处理</summary>
+
+私密条目放在 `src/seo/diary.private.js`，导出数组 `privateDiaryEntries`。使用与公开随记相同的字段，`slug` 不能与公开条目重复。开发站会合并展示并标注「私密」。**含私密内容时只在本机访问开发站**，对外演示请使用公开构建的预览。
+
+[图片处理脚本](scripts/upload-diary-image.mjs)需要 Python 3 和 Pillow。以下示例只在本机试处理图片，替换日期、标识和图片路径后运行。
+
+```bash
+node scripts/upload-diary-image.mjs --private --dry-run --date 2027-01-01 --slug example ./photo.jpg
+```
+
+- 保留 `--private` 并去掉 `--dry-run`，图片会保存到 `.private-diary/media/`。私密文件和媒体目录均由 Git 忽略，公开构建只读取公开随记。
+- **去掉 `--private` 会切换到七牛云模式**。脚本从 `.env.local` 读取 `QINIU_*` 配置，公开模式下即使试运行也需要这些配置。确认照片可以公开后再执行实际上传。
+- 正式处理后，将输出的图片信息填入随记的 `photos`，补写 `alt` 和必要的图注。脚本不会自动修改随记正文。
+
+</details>
+
+## 维护检查
+
+- 修改导航或共享样式后，在桌面和手机宽度检查首页、作品集、手记与详情页。核对「翻看我的年轮」到 `#timeline`、「看看我的作品」到 `#selected`，以及顶部「作品集」到 `/products/`。
+- 修改公开简介、经历或作品资料后，按 [AGENTS.md](AGENTS.md) 中的同步流程更新本地工作台。独立运行网站不依赖工作台。
+- 页面入口、命令或内容来源发生变化时，同步更新本页对应段落。作品总数以作品集为准，近期动态在首页维护。
+
+## 第三方依赖与字体
+
+项目使用的开发工具和运行库见 [package.json](package.json)。自托管字体的许可文件保存在 [public/fonts/](public/fonts/)，HEIC 图片解码库的许可见 [libheif-license.txt](public/libheif-license.txt)。

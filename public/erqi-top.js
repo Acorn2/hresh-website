@@ -26,7 +26,7 @@
 
   // Measure the fixed resting position, independent of the animated transform.
   // Only controls in the viewport participate in scroll-time hit testing.
-  const controls = 'a[href], button, summary, input, select, textarea, [role="button"], .walk-controls, .screen-controls';
+  const controls = 'a[href], button, summary, input, label, select, textarea, [role="button"], .walk-controls, .screen-controls';
   const prose = 'p, li, h1, h2, h3, h4, h5, h6, figcaption, blockquote, dt, dd, td, th, pre';
   const visible = new Set(), textBlocks = new Set();
   let observedSelector = controls;

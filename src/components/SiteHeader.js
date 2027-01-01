@@ -1,13 +1,13 @@
 import { createElement as h } from 'react';
 
 export default function SiteHeader({ section }) {
-  const home = section === 'home' ? '' : '/';
   const nav = [
-    [home + '#timeline', '年轮', false],
-    [home + '#life', '生活', section === 'album'],
-    ['/products/', '作品', section === 'directory' || section === 'product'],
-    [home + '#journal', '字迹', section === 'manuscripts'],
-    [home + '#about', '关于我', section === 'making-of'],
+    ['/', '首页', section === 'home'],
+    ['/products/', '作品集', section === 'directory' || section === 'product'],
+    ['/diary/', '生活随记', section === 'diary'],
+    ['/album/', '相册', section === 'album' || section === 'erqi'],
+    ['/blog/', '开发手记', section === 'blog' || section === 'manuscripts' || section === 'making-of'],
+    ['/examples/', '建站示例', section === 'examples'],
   ];
   return h('header', { className: 'site-masthead' }, h('div', { className: 'masthead-inner' },
     h('script', { src: '/erqi-top.js', defer: true }),

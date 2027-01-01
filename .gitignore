@@ -5,6 +5,9 @@ dist/
 archive/
 .env.local
 .env.*.local
+.env.prod
+src/seo/diary.private.js
+.private-diary/
 docs/images/
 docs/memoir/
 .tmp/

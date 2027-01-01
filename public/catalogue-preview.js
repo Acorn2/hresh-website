@@ -202,7 +202,7 @@ function installViewer() {
     const link = event.target.closest('a[data-expand]');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const group = link.closest('figure')?.querySelectorAll('.screen');
+    const group = (link.closest('.diary-photos') || link.closest('figure'))?.querySelectorAll('.screen');
     slides = group?.length ? [...group] : [link];
     const index = slides.findIndex(slide => slide.href === link.href);
     show(index < 0 ? 0 : index);

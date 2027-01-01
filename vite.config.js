@@ -1,6 +1,8 @@
 import { sitePages, siteUrl } from './src/seo/site.js';
 import { shareHead, journalHead } from './src/seo/share.js';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { defineConfig } from 'vite';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -11,6 +13,78 @@ import SiteHeader from './src/components/SiteHeader.js';
 import { journalBookmarks, fragmentCards, pageCount } from './src/seo/lifeJournal.js';
 import { sections, workshopPreview, workshopPick } from './src/seo/portfolioDirectory.js';
 import { getProductHref, productPages } from './src/seo/productPages.js';
+import { renderDiary } from './src/seo/diaryPages.js';
+
+const privateMediaTypes = {
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+};
+
+async function loadDevDiaryEntries() {
+  const publicPath = resolve(process.cwd(), 'src/seo/diary.js');
+  const privatePath = resolve(process.cwd(), 'src/seo/diary.private.js');
+  const { diaryEntries } = await import(`${pathToFileURL(publicPath).href}?t=${statSync(publicPath).mtimeMs}`);
+  const publicSlugs = new Set(diaryEntries.map((entry) => entry.slug));
+  let privateEntries = [];
+  if (existsSync(privatePath)) {
+    const mod = await import(`${pathToFileURL(privatePath).href}?t=${statSync(privatePath).mtimeMs}`);
+    privateEntries = (mod.privateDiaryEntries ?? []).map((entry) => {
+      if (publicSlugs.has(entry.slug)) {
+        throw new Error(`Private diary slug conflicts with public diary: ${entry.slug}`);
+      }
+      return { ...entry, visibility: 'private' };
+    });
+  }
+  return [...diaryEntries, ...privateEntries];
+}
+
+function serveDevPrivateDiary(server) {
+  const mediaRoot = resolve(process.cwd(), '.private-diary/media');
+  server.middlewares.use(async (request, response, next) => {
+    const url = request.url;
+    if (!url || (request.method !== 'GET' && request.method !== 'HEAD')) return next();
+    const pathname = url.split('?', 1)[0];
+
+    if (pathname.startsWith('/private-diary/')) {
+      const relative = decodeURIComponent(pathname.slice('/private-diary/'.length));
+      const target = resolve(mediaRoot, relative);
+      if (!target.startsWith(mediaRoot + sep) || !existsSync(target) || !statSync(target).isFile()) {
+        response.statusCode = 404;
+        response.end('Not Found');
+        return;
+      }
+      const mime = privateMediaTypes[extname(target).toLowerCase()] || 'application/octet-stream';
+      response.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' });
+      if (request.method === 'GET') response.end(readFileSync(target));
+      else response.end();
+      return;
+    }
+
+    if (pathname === '/diary' || pathname === '/diary/' || /^\/diary\/[a-z0-9-]+\/?$/.test(pathname)) {
+      try {
+        const entries = await loadDevDiaryEntries();
+        if (pathname === '/diary' || pathname === '/diary/') {
+          const html = renderDiary(null, { entries, includePrivate: true });
+          response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+          response.end(request.method === 'GET' ? html : undefined);
+          return;
+        }
+        const slug = pathname.slice('/diary/'.length).replace(/\/$/, '');
+        const matched = entries.find((item) => item.slug === slug);
+        if (!matched) return next();
+        const html = renderDiary(matched, { entries, includePrivate: true });
+        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        response.end(request.method === 'GET' ? html : undefined);
+        return;
+      } catch (error) {
+        return next(error);
+      }
+    }
+    next();
+  });
+}
 
 function staticDirectoryIndex() {
   const directories = new Set([...Object.keys(sitePages).filter(path => path !== '/' && path.endsWith('/')), ...productPages.map(page => page.path)]);
@@ -19,18 +93,25 @@ function staticDirectoryIndex() {
       const url = request.url;
       if (!url) return next();
       const pathname = url.split('?', 1)[0];
-      // Only redirect explicit requests. The directory rewrite below must stay internal.
-      if ((request.method === 'GET' || request.method === 'HEAD') && pathname.endsWith('/index.html')) {
+      const query = url.slice(pathname.length);
+      const isHtmlProxy = new URLSearchParams(query).has('html-proxy');
+      // Only redirect explicit requests. Keep Vite's internal html-proxy modules intact,
+      // and recover browsers that cached an earlier 301 from /index.html?html-proxy.
+      if (isHtmlProxy && (pathname === '/' || directories.has(pathname))) {
+        request.url = `${pathname}index.html${query}`;
+        return next();
+      }
+      if (!isHtmlProxy && (request.method === 'GET' || request.method === 'HEAD') && pathname.endsWith('/index.html')) {
         const target = pathname.slice(0, -'index.html'.length);
         if (target === '/' || directories.has(target)) {
-          response.writeHead(301, { Location: target + url.slice(pathname.length) });
+          response.writeHead(301, { Location: target + query, 'Cache-Control': 'no-store' });
           response.end();
           return;
         }
       }
       const directory = pathname.endsWith('/') ? pathname : `${pathname}/`;
       if (directories.has(directory)) {
-        request.url = `${directory}index.html${url.slice(pathname.length)}`;
+        request.url = `${directory}index.html${query}`;
       }
       next();
     });
@@ -38,7 +119,10 @@ function staticDirectoryIndex() {
 
   return {
     name: 'static-directory-index',
-    configureServer: serveDirectoryIndex,
+    configureServer(server) {
+      serveDevPrivateDiary(server);
+      serveDirectoryIndex(server);
+    },
     configurePreviewServer: serveDirectoryIndex,
   };
 }

@@ -46,7 +46,7 @@
             "@id": "https://www.hreshhao.com/#website",
             "name": "Hresh赫什",
             "alternateName": "赫什的人生小屋",
-            "description": "Hresh赫什（独立开发者）的个人网站与数字手账：记录 2018–2026 人生年轮、三花柯基二七、技术写作与 AI 实用小物作品集。",
+            "description": "Hresh赫什（独立开发者）的个人网站与数字手账：记录 2018 年起的人生年轮、三花柯基二七、随记、技术写作与 AI 实用小物作品集。",
             "url": "https://www.hreshhao.com/",
             "publisher": { "@id": "https://www.hreshhao.com/#hresh" },
             "inLanguage": "zh-CN",
@@ -60,7 +60,7 @@
             "@id": "https://www.hreshhao.com/#webpage",
             "url": "https://www.hreshhao.com/",
             "name": "Hresh赫什｜独立开发者的作品集与生活手账",
-            "description": "翻开赫什的数字手账，浏览 2018–2026 人生年轮、三花柯基二七、301 篇原创文章与 __PRODUCT_COUNT__ 件 AI 工具和实用小物。",
+            "description": "翻开赫什的数字手账，浏览 2018 年起的人生年轮、三花柯基二七、随记、301 篇原创文章与 __PRODUCT_COUNT__ 件 AI 工具和实用小物。",
             "isPartOf": { "@id": "https://www.hreshhao.com/#website" },
             "about": { "@id": "https://www.hreshhao.com/#hresh" },
             "mainEntity": { "@id": "https://www.hreshhao.com/#hresh" },
@@ -106,14 +106,23 @@
   </head>
   <body>
     <!-- site masthead -->
-    <main>
+    <main id="top">
+      <nav class="home-rail" aria-label="首页章节导航">
+        <a href="#top" aria-current="location"><span>小屋</span></a>
+        <a href="#timeline"><span>年轮</span></a>
+        <a href="#life"><span>生活</span></a>
+        <a href="#works"><span>玩具</span></a>
+        <a href="#selected"><span>代表作</span></a>
+        <a href="#journal"><span>书桌</span></a>
+        <a href="#about"><span>关于我</span></a>
+      </nav>
       <section class="frame bento-hero" aria-label="赫什的人生小屋">
         <article class="paper welcome">
-          <h1 class="byline">Hresh赫什的人生小屋</h1>
-          <a class="tape" href="#timeline">✦ 2018–2026 持续记录</a>
-          <p class="motto">把走过的路、写过的字，<br>和<span>认真活过的痕迹<svg viewBox="0 0 256 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q120 -3 250 7Q122 6 56 16"/></svg></span><br>留下来。</p>
-          <p class="bio">我是赫什，住在武汉的独立开发者。写了 7 年博客，喜欢用 AI 做些小工具。下班后做饭、遛二七，偶尔骑车去东湖。</p>
-          <p class="margin-note"><a href="#first-page">每个人的一生，都值得拥有一个网站。</a></p>
+          <p class="byline">Hresh赫什的人生小屋</p>
+          <span class="tape">✦ 2018 至今</span>
+          <h1 class="greeting">嗨，我是<span>赫什<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10Q55 -1 117 5Q77 6 32 12"/></svg></span>。</h1>
+          <p class="bio">我住在武汉，是一名独立开发者。<br>写了 7 年博客，也用 AI 做小工具。<br>下班后做饭、遛二七，偶尔骑车去东湖。</p>
+          <p class="motto">把走过的路、<wbr>写过的字，<br>和认真活过的<wbr>痕迹留下来。</p>
           <a class="friends" href="/erqi/" aria-label="翻开二七的成长手账">
             <svg class="doodles" viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path fill="var(--bg-sky)" d="M17 209C-6 116 87 58 161 71S258 150 281 201S250 282 146 279S26 252 17 209"/>
@@ -130,9 +139,7 @@
           </a>
           <div class="welcome-links">
             <a class="primary" href="#timeline">翻看我的年轮 <span aria-hidden="true">↓</span></a>
-            <a href="/products/">看看我的作品 →</a>
-            <a href="/erqi/">认识二七 →</a>
-            <a href="#first-page" data-write>我也想记录 →</a>
+            <a href="#selected">看看我的作品 <span aria-hidden="true">↓</span></a>
           </div>
         </article>
         <article class="paper gashapon" aria-label="人生碎片扭蛋机">
@@ -424,7 +431,10 @@
       <section class="frame band" id="journal" aria-labelledby="notes-title">
         <header class="section-head">
           <h2 id="notes-title"><small>05 / JOURNAL</small>书桌与字迹</h2>
-          <a href="/blog/">教程与开发手记 <span aria-hidden="true">→</span></a>
+          <div class="section-links">
+            <a href="/diary/">随记 <span aria-hidden="true">→</span></a>
+            <a href="/blog/">教程与开发手记 <span aria-hidden="true">→</span></a>
+          </div>
         </header>
         <div class="journal-note">
           <p>刚当程序员那会儿，还没有现在这样的 AI。我边学边做，碰到问题，解决了就顺手把过程写成博客。那时还想当个技术博主，结果也没做起来。倒是这些笔记，一写就是这么多年。</p>
@@ -467,8 +477,9 @@
             <span>🍳 朋友点菜，我做饭</span><span>🎬 通辽宇宙野生档案员</span>
           </div>
           <aside class="now-note" id="now" aria-labelledby="now-title">
-            <header><h3 id="now-title">最近在忙什么</h3><time datetime="2026-12">更新于 2026.12</time></header>
+            <header><h3 id="now-title">最近在忙什么</h3><time datetime="2027-01">更新于 2027.01</time></header>
             <ul>
+              <li>给网站添了<a href="/diary/">随记</a>栏目，把有意思的时刻和感触慢慢留下来。</li>
               <li>开源了 <a href="/products/devnook/">本地开发助手 DevNook</a>，在 Mac 上找项目、查端口。</li>
               <li>翻出二七小时候的照片，给它单独做了本<a href="/erqi/">成长手账</a>。</li>
             </ul>
@@ -490,7 +501,8 @@
           <p>也许以后，我还能和自己的孩子一起翻这个网站，看看我当年做过什么，也看看小时候的二七。想想就挺有意思。</p>
           <div class="letter-actions">
             <button class="action" id="write-page" type="button" hidden>写下我的第一页 →</button>
-            <a href="/making-of/">我怎么用 AI 把生活手账做成个人网站 →</a>
+            <a href="/examples/">看看不同身份的个人网站长什么样 →</a>
+            <a href="/making-of/">我怎么用 AI 把生活手账做成个人网站&nbsp;→</a>
             <a class="wechat-contact" href="/wechat-qr.png">也想有个自己的网站？来微信聊聊 →</a>
           </div>
         </article>
